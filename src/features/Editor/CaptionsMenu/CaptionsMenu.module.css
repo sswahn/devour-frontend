@@ -1,10 +1,10 @@
 /* Editor Caption Menu Form */
 
 .captionsMenu {
-  align-items: center; /* Vertically centers the div text with the button */
+ /* align-items: center; /* Vertically centers the div text with the button 
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start; /* Aligns button & div to the left */
+  justify-content: flex-start;  Aligns button & div to the left */
   left: 50%;
   position: fixed;
   top: 48px;
@@ -13,6 +13,12 @@
   z-index: 350;
 }
 
+.menu {
+  display: flex;
+  justify-content: space-between;
+}
+
+/*
 .captionsMenu > :first-child {
   flex: 0 0 100%;
   width: 100%;
@@ -22,8 +28,10 @@
 .captionsMenu > div {
   flex: 0 1 auto;
   width: auto;
-  margin: 0; /* Removes any default browser margins (especially on buttons) */
+  margin: 0; /* Removes any default browser margins (especially on buttons) 
 }
+
+*/
 
 .liveCaptions {
   bottom: 16px;
@@ -34,3 +42,4 @@
   word-break: break-word;
   z-index: 300;
 }
+
