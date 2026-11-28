@@ -10,7 +10,7 @@ function FontColorButton({ openDropdown }) {
 
   return (
     <button id="color" className={styles.fontColorButton} onClick={onClick} type="button" aria-label="font color">
-      <FontIcon />
+      <FontIcon size={16} />
       <div></div>
     </button>
   )
