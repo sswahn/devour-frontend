@@ -10,7 +10,7 @@ function CaptionTimeButton({ setCaptionTimeIsOpen }) {
   
   return (
     <button className={styles.captionTimeButton} onClick={onClick} type="button" arial-label="edit caption time">
-      <ClockIcon />
+      <ClockIcon size={16} />
     </button>
   )
 }
