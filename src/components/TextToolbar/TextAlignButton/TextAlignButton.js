@@ -12,7 +12,7 @@ function TextAlignButton({ openDropdown }) {
 
   return (
     <button id="textAlign" className={styles.textAlignButton} onClick={onClick} type="button" aria-label="text alignment">
-      <AlignLeftIcon />
+      <AlignLeftIcon size={16} />
     </button>
   )
 }
