@@ -46,11 +46,11 @@ function TextToolbar({ style, setStyle }) {
       <PositionButton openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} setFontSize={setStyle} />}
+          {/* activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} setFontSize={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'color' && <ColorPicker color={style.color} onChange={val => setStyle(prev => ({ ...prev, color: val }))} />}
           {activeDropdown === 'backgroundColor' && <ColorPicker color={style.backgroundColor} onChange={val => setStyle(prev => ({ ...prev, backgroundColor: val }))} />}
-          {activeDropdown === 'position' && <CartesianPlane />}
+          {activeDropdown === 'position' && <CartesianPlane /> */}
         </Dropdown>
       }
     </div>
