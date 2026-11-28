@@ -10,7 +10,7 @@ function BoldButton({ fontWeight, setFontWeight }) {
   
   return (
     <button className={`${styles.boldButton} ${fontWeight === 'bold' ? styles.isActive : ''} `} onClick={onClick} type="button" aria-label="bold">
-      <BoldIcon />
+      <BoldIcon size={16} />
     </button>
   )
 }
