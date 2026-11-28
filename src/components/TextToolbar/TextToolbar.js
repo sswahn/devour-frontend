@@ -35,7 +35,7 @@ function TextToolbar({ style, setStyle }) {
   // still need line spacing; consider: stroke, strikethrough, , bulleted list, numbered list, font family
   
   return (
-    <div className={styles.textToolbar}>
+    <Fragment>
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
@@ -53,7 +53,7 @@ function TextToolbar({ style, setStyle }) {
           {activeDropdown === 'position' && <CartesianPlane /> */}
         </Dropdown>
       }
-    </div>
+    </Fragment>
   )
 }
 
