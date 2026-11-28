@@ -10,7 +10,7 @@ function ItalicButton({ fontStyle, setFontStyle }) {
   
   return (
     <button className={`${styles.italicButton} ${fontStyle === 'italic' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="italic">
-      <ItalicIcon />
+      <ItalicIcon size={16} />
     </button>
   )
 }
