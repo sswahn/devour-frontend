@@ -191,9 +191,11 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           error={errors.text}
           onChange={updateActiveCaption}
           required />
-        <CaptionTimeButton setCaptionTimeIsOpen={setCaptionTimeIsOpen} />
+        <div className={styles.menu}>
+          <CaptionTimeButton setCaptionTimeIsOpen={setCaptionTimeIsOpen} />
+          <TextToolbar style={activeCaption.style} setStyle={updateActiveCaptionStyle} />
+        </div>
         {captionTimeIsOpen && <CaptionTime activeCaption={activeCaption} updateActiveCaption={updateActiveCaption} errors={errors} />}
-        <TextToolbar style={activeCaption.style} setStyle={updateActiveCaptionStyle} />
       </section>
       {activeCaption?.text && 
         <figcaption className={styles.liveCaptions} style={activeCaption.style}>
