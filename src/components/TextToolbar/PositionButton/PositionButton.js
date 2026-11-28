@@ -12,7 +12,7 @@ function PositionButton({ openDropdown }) {
   
   return (
     <button id="position" className={styles.positionButton} onClick={onClick} type="button" aria-label="open cartesian plane">
-      <ArrowsUpDownLeftRightIcon />
+      <ArrowsUpDownLeftRightIcon size={16} />
     </button>
   )
 }
