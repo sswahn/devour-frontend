@@ -1,7 +1,7 @@
 /* TextToolbar Dropdown */
 
 .dropdown {
-  background-color: gray; 
+  background: rgba(0, 0, 0, 0.5);
   border-radius: 3px;
   left: 50%;
   min-height: 100px;
