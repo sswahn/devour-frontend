@@ -194,12 +194,6 @@ img, video {
   display: block;
 }
 
-input[type="range"] {
-  accent-color: var(--accent);
-  background: transparent;
-  cursor: pointer;
-}
-
 input,
 progress,
 select {
