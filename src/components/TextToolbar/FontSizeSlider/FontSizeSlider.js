@@ -15,7 +15,7 @@ function FontSizeSlider({ fontSize, setFontSize }) {
       </label>
       <input 
         id="font-size-slider"
-        value={fontSize}
+        value={parseInt(fontSize)}
         onChange={onChange} 
         type="range" 
         name="fontSize" 
