@@ -3,3 +3,7 @@
 .fontSizeSlider {
   width: 100%;
 }
+
+.fontSizeSlider input {
+  width: 100%;
+}
