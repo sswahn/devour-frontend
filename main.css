@@ -1104,9 +1104,7 @@ img, video {
 }
 
 input[type="range"] {
-  -webkit-appearance: none;
   accent-color: var(--accent);
-  appearance: none;
   background: transparent;
   cursor: pointer;
 }
