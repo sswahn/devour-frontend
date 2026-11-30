@@ -199,7 +199,6 @@ input[type="range"] {
   appearance: none;
   background: var(--accent);
   cursor: pointer;
-  width: 100%;
 }
 
 input,
