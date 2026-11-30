@@ -5,9 +5,23 @@
   width: 100%; /* 360px; */
   height: 100%; /* 360px; */
   border: 1px solid #9ca3af;
+ /* 
   background: #fff linear-gradient(to right, #cbd5e1 1px, transparent 1px),
     linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
   background-size: var(--step) var(--step);
+  */
+ /* Major grid lines (every 5 units) + Minor grid lines (every 1 unit) */
+  background-image:
+    linear-gradient(to right, #64748b 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, #64748b 1.5px, transparent 1.5px),
+    linear-gradient(to right, #94a3b8 1px, transparent 1px),
+    linear-gradient(to bottom, #94a3b8 1px, transparent 1px);
+  background-size: 
+    var(--major-step) var(--major-step),
+    var(--major-step) var(--major-step),
+    var(--step) var(--step),
+    var(--step) var(--step);
+  
   user-select: none;
   touch-action: none;
 
