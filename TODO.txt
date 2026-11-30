@@ -1,4 +1,5 @@
-timer flashes when camera stops.
+color palette should remember previous selection,
+color and background color, each their own.
 
 For AI code review:
 Look at:
