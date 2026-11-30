@@ -4,7 +4,7 @@ export const DEFAULT_TEXT_STYLE = {
   bottom: '16px',
   color: '#ffffff',
   // fontFamily: '',
-  fontSize: 16,
+  fontSize: '16px',
   fontStyle: 'normal',
   fontWeight: 'normal',
   left: '8px',
