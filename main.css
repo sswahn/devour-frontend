@@ -1103,6 +1103,14 @@ img, video {
   display: block;
 }
 
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--accent);
+  cursor: pointer;
+  width: 100%;
+}
+
 input,
 progress,
 select {
