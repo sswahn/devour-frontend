@@ -22,7 +22,7 @@ function RecordTimer({ mode, setIsExpired }) {
     const timeRemaining = Math.max(0, Math.ceil(MAX_DURATION - totalDuration))
     setTimer(timeRemaining)
     setIsExpired(timeRemaining === 0)
-  }, [footage, mode])
+  }, [footage])
 
   useEffect(() => {
     if (mode !== 'on') {
