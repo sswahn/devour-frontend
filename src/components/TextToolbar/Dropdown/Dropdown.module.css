@@ -13,5 +13,5 @@
   position: fixed;
   transform: translateX(-50%);
   top: calc(100% + 8px);
-  width: calc(100% - 16px);
+  width: 100%;
 }
