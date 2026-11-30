@@ -1080,12 +1080,6 @@ button {
   user-select: none;
 }
 
-/* Flagged for deletion: 
-button:focus {
-  background: initial;
-}
-*/
-
 @media (pointer: fine) {
   button:hover {
     background: var(--gray);
