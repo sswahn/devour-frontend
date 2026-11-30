@@ -34,7 +34,7 @@
   --purple: #663399; /* rebeccapurple */
   --purple-alt: #8a2be2;
 
-  --complementary: orange;
+  --complementary: var(--purple);
 
   /* Typography */
 
