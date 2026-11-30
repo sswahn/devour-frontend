@@ -10,6 +10,8 @@
   background-size: var(--step) var(--step);
   user-select: none;
   touch-action: none;
+
+  min-height: 360px;
 }
 
 .axisX, 
