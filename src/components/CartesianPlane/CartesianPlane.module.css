@@ -2,8 +2,8 @@
   --r: 10;
   --step: calc(100% / (var(--r) * 2));
   position: relative;
-  width: 360px;
-  height: 360px;
+  width: fit-content; /* 360px; */
+  height: fit-content; /* 360px; */
   border: 1px solid #9ca3af;
   background: #fff linear-gradient(to right, #cbd5e1 1px, transparent 1px),
     linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
