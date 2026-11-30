@@ -3,7 +3,7 @@ import styles from './FontSizeSlider.module.css'
 function FontSizeSlider({ fontSize, setFontSize }) {
 
   const onChange = event => {
-    setFontSize(prev => ({ ...prev, fontSize: event.target.value }))
+    setFontSize(prev => ({ ...prev, fontSize: `${event.target.value }px`))
   }
 
   // consider adding line height slider as well.
@@ -11,7 +11,7 @@ function FontSizeSlider({ fontSize, setFontSize }) {
   return (
     <div className={styles.fontSizeSlider}>
       <label htmlFor="font-size-slider">
-        {`Font Size: ${fontSize}px`}
+        {`Font Size: ${fontSize}`}
       </label>
       <input 
         id="font-size-slider"
@@ -21,7 +21,7 @@ function FontSizeSlider({ fontSize, setFontSize }) {
         name="fontSize" 
         min="12" 
         max="48" 
-        aria-valuetext={`${fontSize} pixels`} />
+        aria-valuetext={fontSize} />
     </div>
   )
 }
