@@ -12,6 +12,7 @@
   touch-action: none;
 
   min-height: 360px;
+  z-index: 999;
 }
 
 .axisX, 
