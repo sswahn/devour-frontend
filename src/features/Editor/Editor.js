@@ -87,9 +87,9 @@ function Editor({ openCamera, openPublisher }) {
       {captionsMenuIsOpen &&
         <CaptionsMenu videoRef={videoRef} closeCaptionsMenu={closeCaptionsMenu} />
       }
-      {/*cardsMenuIsOpen &&
+      {cardsMenuIsOpen &&
         <CardsMenu videoRef={videoRef} closeCardsMenu={closeCardsMenu} />
-      */}
+      }
       {loading && <LoadingSpinner />}
     </figure>
   )
