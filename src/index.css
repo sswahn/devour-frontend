@@ -196,8 +196,9 @@ img, video {
 
 input[type="range"] {
   -webkit-appearance: none;
+  accent-color: var(--accent);
   appearance: none;
-  background: var(--accent);
+  background: transparent;
   cursor: pointer;
 }
 
