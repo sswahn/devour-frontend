@@ -5,9 +5,5 @@
 }
 
 .fontSizeSlider input {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  width: 100%;
+
 }
