@@ -60,8 +60,6 @@ function Editor({ openCamera, openPublisher }) {
     setCardsMenuIsOpen(false)
   }
 
-  // clicking video should toggle pause/play?
-
   return (
     <figure className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
