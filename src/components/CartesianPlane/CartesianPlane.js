@@ -8,10 +8,31 @@ const DEFAULT_PADDING = {
   left: 8
 }
 
+const getRatio = (value, start, end) => {
+  const match = value.match(/calc\((\d+)px \+ ([\d.]+) \* \(100% - \d+px\)\)/)
+
+  if (match) {
+    return parseFloat(match[2])
+  }
+
+  if (value === `${start}px`) {
+    return 0
+  }
+
+  if (value === `calc(100% - ${end}px)`) {
+    return 1
+  }
+  
+  return 0
+}
+
 function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_PADDING }) {
+  const xRatio = getRatio(position.left, padding.left, padding.right)
+  const yRatio = getRatio(position.top, padding.top, padding.bottom)
+
   const initialPosition = {
-    x: -range,
-    y: -range
+    x: xRatio * (range * 2) - range,
+    y: range - yRatio * (range * 2)
   }
 
   const [pt, setPt] = useState(initialPosition)
@@ -97,8 +118,13 @@ function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_P
         const xRatio = (s.x + range) / (range * 2)
         const yRatio = (range - s.y) / (range * 2)
 
-        const left = `calc(${padding.left}px + ${xRatio} * (100% - ${padding.left + padding.right}px))`
-        const top = `calc(${padding.top}px + ${yRatio} * (100% - ${padding.top + padding.bottom}px))`
+        const left =
+          `calc(${padding.left}px + ` +
+          `${xRatio} * (100% - ${padding.left + padding.right}px))`
+
+        const top =
+          `calc(${padding.top}px + ` +
+          `${yRatio} * (100% - ${padding.top + padding.bottom}px))`
 
         setPosition(prev => ({
           ...prev,
