@@ -76,28 +76,29 @@ function ColorPicker({ color = '#3B82F6', onChange }) {
   })
   const [copied, setCopied] = useState(false)
 
-  const swatchRef = useRef(null);
-  const isDragging = useRef(false);
+  const swatchRef = useRef(null)
+  const isDragging = useRef(false)
 
   const updateColor = useCallback((newHsv) => {
-    setHsv(newHsv);
-    const hex = rgbToHex(hsvToRgb(newHsv.h, newHsv.s, newHsv.v));
-    setHexInput(hex);
-    if (onChange) onChange(hex);
-  }, [onChange]);
+    setHsv(newHsv)
+    const hex = rgbToHex(hsvToRgb(newHsv.h, newHsv.s, newHsv.v))
+    setHexInput(hex)
+    if (onChange) {
+      onChange(hex)
+    }
+  }, [onChange])
 
   const handleSwatchMove = useCallback((clientX, clientY) => {
     if (!swatchRef.current) {
       return
     }
-    const rect = swatchRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
-
-    const s = Math.round((x / rect.width) * 100);
-    const v = Math.round(100 - (y / rect.height) * 100);
-    updateColor({ ...hsv, s, v });
-  }, [hsv, updateColor]);
+    const rect = swatchRef.current.getBoundingClientRect()
+    const x = Math.max(0, Math.min(clientX - rect.left, rect.width))
+    const y = Math.max(0, Math.min(clientY - rect.top, rect.height))
+    const s = Math.round((x / rect.width) * 100)
+    const v = Math.round(100 - (y / rect.height) * 100)
+    updateColor({ ...hsv, s, v })
+  }, [hsv, updateColor])
 
   useEffect(() => {
     const onPointerMove = event => {
@@ -126,34 +127,36 @@ function ColorPicker({ color = '#3B82F6', onChange }) {
     }
   }, [handleSwatchMove])
 
-  const handlePointerDown = (e) => {
-    isDragging.current = true;
-    const clientX = e.touches ? e.touches.clientX : e.clientX;
-    const clientY = e.touches ? e.touches.clientY : e.clientY;
-    handleSwatchMove(clientX, clientY);
-  };
+  const handlePointerDown = event => {
+    isDragging.current = true
+    const clientX = event.touches ? event.touches.clientX : event.clientX
+    const clientY = event.touches ? event.touches.clientY : event.clientY
+    handleSwatchMove(clientX, clientY)
+  }
 
-  const handleHexChange = (e) => {
-    let val = e.target.value;
-    if (!val.startsWith('#')) val = '#' + val;
-    setHexInput(val.toUpperCase());
+  const handleHexChange = event => {
+    let val = event.target.value
+    if (!val.startsWith('#')) val = '#' + val
+    setHexInput(val.toUpperCase())
 
-    const rgb = hexToRgb(val);
+    const rgb = hexToRgb(val)
     if (rgb) {
-      const newHsv = rgbToHsv(rgb);
-      setHsv(newHsv);
-      if (onChange) onChange(val.toUpperCase());
+      const newHsv = rgbToHsv(rgb)
+      setHsv(newHsv)
+      if (onChange) {
+        onChange(val.toUpperCase())
+      }
     }
-  };
+  }
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(hexInput);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+    navigator.clipboard.writeText(hexInput)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
-  const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v));
-  const pureHueHex = `hsl(${hsv.h}, 100%, 50%)`;
+  const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
+  const pureHueHex = `hsl(${hsv.h}, 100%, 50%)`
 
   return (
     <div className={styles.colorPicker}>
