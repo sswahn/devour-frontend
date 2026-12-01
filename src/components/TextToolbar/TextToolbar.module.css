@@ -3,5 +3,4 @@
 .textToolbar {
   display: flex;
   justify-content: space-between;
-  position: relative;
 }
