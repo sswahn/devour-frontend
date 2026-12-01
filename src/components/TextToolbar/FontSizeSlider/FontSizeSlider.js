@@ -1,9 +1,9 @@
 import styles from './FontSizeSlider.module.css'
 
-function FontSizeSlider({ fontSize, setFontSize }) {
+function FontSizeSlider({ fontSize, setFontSize, lineHeight, setLineHeight }) {
 
-  const onChange = event => {
-    setFontSize(prev => ({ ...prev, fontSize: `${event.target.value}px` }))
+  const onChange = ({ target: { id, value} }) => {
+    setFontSize(prev => ({ ...prev, [id]: `${value}px` }))
   }
 
   // consider adding line height slider as well.
@@ -11,11 +11,11 @@ function FontSizeSlider({ fontSize, setFontSize }) {
   return (
     <div className={styles.fontSizeSlider}>
       <div>
-        <label htmlFor="font-size-slider">
+        <label htmlFor="fontSize">
           {`Font Size: ${fontSize}`}
         </label>
         <input 
-          id="font-size-slider"
+          id="fontSize"
           value={parseInt(fontSize)}
           onChange={onChange} 
           type="range" 
@@ -25,11 +25,11 @@ function FontSizeSlider({ fontSize, setFontSize }) {
           aria-valuetext={fontSize} />
       </div>
       <div>
-        <label htmlFor="line-height-slider">
+        <label htmlFor="lineHeight">
           {`Line Height: ${lineHeight}`}
         </label>
         <input 
-          id="line-height-slider"
+          id="lineHeight"
           value={parseInt(lineHeight)}
           onChange={onChange} 
           type="range" 
