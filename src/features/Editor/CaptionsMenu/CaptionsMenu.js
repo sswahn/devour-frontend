@@ -136,17 +136,15 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption)
-      // validation needs rework: start/end are Numbers
-      const text = validate.caption.text(activeCaption.text.trim())
-      const data = {
+      // validation needs rework: start/end must be Numbers
+      createCaption({
         id: activeCaption.id,
-        text: text,
-        start: Number(activeCaption.start.toFixed(2)), // validate.caption.start(activeCaption.start),
-        end: Number(activeCaption.end.toFixed(2)), // validate.caption.end(activeCaption.end.trim()),
+        text: validate.caption.text(activeCaption.text.trim()), // text and segments should hold same value
+        start: validate.caption.start(activeCaption.start), // validate number here dont create, .toFixed is unnecessary here
+        end: validate.caption.end(activeCaption.end), // same here
         style: activeCaption.style,
-        segments: normalizeSegments(text, activeCaption.segments)
-      }
-      createCaption(data)
+        segments: normalizeSegments(activeCaption.text, activeCaption.segments)
+      })
       setActiveCaption({
         id: crypto.randomUUID(),
         text: '',
