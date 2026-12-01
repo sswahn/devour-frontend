@@ -205,8 +205,12 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           onChange={updateActiveCaption} 
           errors={errors} />
       </section>
-
-      {/* If you pass data/saveData from the parent, then this can be displayed outside this component (which feels correct): */}
+      {/* 
+        If you pass data/saveData from the parent, then this can be displayed outside this component (which feels correct): 
+        Also, Cards will use this, so another reason to move ficCaption out.
+        Then you could display captions and cards in the same component, so they dont even have to validate,
+        It just plays them consecutively across the same timeline.
+      */}
       {activeCaption?.text && 
         <figcaption className={styles.liveCaptions} style={activeCaption.style}>
           {renderCaption(activeCaption)}
