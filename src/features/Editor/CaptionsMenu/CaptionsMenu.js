@@ -110,7 +110,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       throw new Error('Caption start time must be a non-negative number.')
     }
     if (caption.start >= caption.end) {
-      throw new Error('Caption start time must be before end time.')
+      throw new Error('Caption start time must be before caption end time.')
     }
     if (caption.end > videoRef.current.duration) {
       throw new Error('Caption end time exceeds the video duration.')
