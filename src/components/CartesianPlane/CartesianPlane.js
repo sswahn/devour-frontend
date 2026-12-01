@@ -12,7 +12,7 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     const left = ((x + range) / (range * 2)) * 100
     const top = ((range - y) / (range * 2)) * 100
   
-    setStyle(prev => ({
+    setPosition(prev => ({
       ...prev,
       left: `${left}%`,
       top: `${top}%`
