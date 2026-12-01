@@ -5,7 +5,7 @@ function UnderlineButton({ textDecoration, setTextDecoration }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    setTextDecoration(prev => ({ ...prev, textDecoration: prev.textDecoration === 'underline' ? 'normal' : 'underline' }))
+    setTextDecoration(prev => ({ ...prev, textDecoration: prev.textDecoration === 'underline' ? 'none' : 'underline' }))
   }
   
   return (
