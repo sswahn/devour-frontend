@@ -6,6 +6,9 @@ import styles from './AlignText.module.css'
 function AlignText({ textAlign, setTextAlign }) {
 
   const onClick = event => {
+
+    console.log('clicked: ', event.target.id)
+    
     navigator.vibrate?.(50)
     setTextAlign(prev => ({ ...prev, textAlign: event.target.id }))
   }
