@@ -7,6 +7,8 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
   const sim = useRef({ x: 3, y: 4, tx: 3, ty: 4, vx: 0, vy: 0, drag: false })
 
   const updatePosition = (x, y) => {
+    sim.current.tx = x
+    sim.current.ty = y
     const left = ((x + range) / (range * 2)) * 100
     const top = ((range - y) / (range * 2)) * 100
   
@@ -23,18 +25,20 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     }
     const { left, top, width, height } = ref.current.getBoundingClientRect()
     const clamp = v => Math.max(-range, Math.min(range, v))
-    sim.current.tx = clamp(((event.clientX - left) / width) * 2 * range - range)
-    sim.current.ty = clamp(range - ((event.clientY - top) / height) * 2 * range)
+    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
+    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
+    updatePosition(x, y)
   }
 
-  const onPointerMove = (e) => {
+  const onPointerMove = event => {
     if (!sim.current.drag) {
       return
     }
     const { left, top, width, height } = ref.current.getBoundingClientRect()
-    const clamp = (v) => Math.max(-range, Math.min(range, v))
-    sim.current.tx = clamp(((e.clientX - left) / width) * 2 * range - range)
-    sim.current.ty = clamp(range - ((e.clientY - top) / height) * 2 * range)
+    const clamp = v => Math.max(-range, Math.min(range, v))
+    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
+    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
+    updatePosition(x, y)
   }
 
     useEffect(() => {
