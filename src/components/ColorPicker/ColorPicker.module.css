@@ -7,8 +7,6 @@
 
 .colorPicker div:first-child {
   margin-bottom: 8px;
-
-  border: 1px dashed red;
 }
 
 .swatch {
