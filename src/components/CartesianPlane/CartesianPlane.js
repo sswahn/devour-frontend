@@ -99,11 +99,8 @@ function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_P
 
       // Spring stiffness (0.14) and damping (0.76)
       // create weighted inertia.
-     // s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
-    //  s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
-      
-      s.vx = (s.vx + (s.tx - s.x) * 0.08) * 0.85
-      s.vy = (s.vy + (s.ty - s.y) * 0.08) * 0.85
+      s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
+      s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
 
       s.x += s.vx
       s.y += s.vy
