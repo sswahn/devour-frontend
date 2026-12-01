@@ -18,6 +18,7 @@ import styles from './CaptionsMenu.module.css'
   // consider keypress (enter/esxapq) and focus controls.
   // if designed for mobile it may not need
 
+// function Menu({ videoRef, closeMenu }) {
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
   const [activeCaption, setActiveCaption] = useState(() => {
@@ -202,6 +203,8 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           onChange={updateActiveCaption} 
           errors={errors} />
       </section>
+
+      {/* If you pass data/saveData from the parent, then this can be displayed outside this component (which feels correct): */}
       {activeCaption?.text && 
         <figcaption className={styles.liveCaptions} style={activeCaption.style}>
           {renderCaption(activeCaption)}
