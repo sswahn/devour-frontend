@@ -1,4 +1,5 @@
 import { useState, useEffect, Fragment } from  'react'
+import CaptionTimeButton from './CaptionTimeButton/CaptionTimeButton'
 import BoldButton from './BoldButton/BoldButton'
 import ItalicButton from './ItalicButton/ItalicButton'
 import UnderlineButton from './UnderlineButton/UnderlineButton'
@@ -9,6 +10,7 @@ import BackgroundColorButton from './BackgroundColorButton/BackgroundColorButton
 import TextAlignButton from './TextAlignButton/TextAlignButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
+import CaptionTime from './CaptionTime/CaptionTime'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import AlignText from './AlignText/AlignText'
 import ColorPicker from '../ColorPicker/ColorPicker'
@@ -39,6 +41,8 @@ function TextToolbar({ style, setStyle }) {
   
   return (
     <Fragment>
+      <CaptionTimeButton  />
+    
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
@@ -50,6 +54,7 @@ function TextToolbar({ style, setStyle }) {
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
+          {activeDropdown === 'captionTime' && <CaptionTime />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'color' && <ColorPicker color={style.color} onChange={val => setStyle(prev => ({ ...prev, color: val }))} />}
