@@ -1,13 +1,10 @@
 .colorPicker {
-  width: 288px;
-  padding: 16px;
-  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e7eb;
+  padding: 16px;
   user-select: none;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  box-sizing: border-box;
+  width: 100%; /* 288px; */
 }
 
 .swatch {
