@@ -14,17 +14,17 @@ function AlignText({ textAlign, setTextAlign }) {
     <menu className={styles.alignText}>
       <li>
         <button id="left" className={textAlign === 'left' ? styles.isActive : undefined} onClick={onClick} type="button" aria-label="align left">
-          <AlignLeftIcon />
+          <AlignLeftIcon /> <span>Align left</span>
         </button>
       </li>
       <li>
         <button id="center" className={textAlign === 'center' ? styles.isActive : undefined} onClick={onClick} type="button" aria-label="align center">
-          <AlignCenterIcon />
+          <AlignCenterIcon /> <span>Align center</span>
         </button>
       </li>
       <li>
         <button id="right" className={textAlign === 'right' ? styles.isActive : undefined} onClick={onClick} type="button" aria-label="align right">
-          <AlignRightIcon />
+          <AlignRightIcon /> <span>Align right</span>
         </button>
       </li>
     </menu>
