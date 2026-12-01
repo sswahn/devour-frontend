@@ -9,7 +9,7 @@ function FontSizeButton({ openDropdown }) {
   }
 
   return (
-    <button id="fontSize" className={styles.fontSizeButton} onClick={onClick} type="button" aria-label="font size">
+    <button id="fontSize" className={`${styles.fontSizeButton} ${activeDropdown === 'fontSize' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="font size">
       <TextHeightIcon size={16} />
     </button>
   )
