@@ -50,7 +50,7 @@ function TextToolbar({ style, setStyle }) {
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'color' && <ColorPicker color={style.color} onChange={val => setStyle(prev => ({ ...prev, color: val }))} />}
           {activeDropdown === 'backgroundColor' && <ColorPicker color={style.backgroundColor} onChange={val => setStyle(prev => ({ ...prev, backgroundColor: val }))} />}
-          {activeDropdown === 'position' && <CartesianPlane />}
+          {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
     </Fragment>
