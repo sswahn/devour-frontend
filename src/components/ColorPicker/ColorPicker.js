@@ -100,29 +100,31 @@ function ColorPicker({ color = '#3B82F6', onChange }) {
   }, [hsv, updateColor]);
 
   useEffect(() => {
-    const onPointerMove = (e) => {
-      if (!isDragging.current) return;
-      const clientX = e.touches ? e.touches.clientX : e.clientX;
-      const clientY = e.touches ? e.touches.clientY : e.clientY;
-      handleSwatchMove(clientX, clientY);
-    };
+    const onPointerMove = event => {
+      if (!isDragging.current) {
+        return
+      }
+      const clientX = event.touches ? event.touches.clientX : event.clientX
+      const clientY = event.touches ? event.touches.clientY : event.clientY
+      handleSwatchMove(clientX, clientY)
+    }
 
     const onPointerUp = () => {
-      isDragging.current = false;
-    };
+      isDragging.current = false
+    }
 
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
-    window.addEventListener('touchmove', onPointerMove);
-    window.addEventListener('touchend', onPointerUp);
+    window.addEventListener('mousemove', onPointerMove)
+    window.addEventListener('mouseup', onPointerUp)
+    window.addEventListener('touchmove', onPointerMove)
+    window.addEventListener('touchend', onPointerUp)
 
     return () => {
-      window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('mouseup', onPointerUp);
-      window.removeEventListener('touchmove', onPointerMove);
-      window.removeEventListener('touchend', onPointerUp);
-    };
-  }, [handleSwatchMove]);
+      window.removeEventListener('mousemove', onPointerMove)
+      window.removeEventListener('mouseup', onPointerUp)
+      window.removeEventListener('touchmove', onPointerMove)
+      window.removeEventListener('touchend', onPointerUp)
+    }
+  }, [handleSwatchMove])
 
   const handlePointerDown = (e) => {
     isDragging.current = true;
