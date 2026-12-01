@@ -1,28 +1,30 @@
-import { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './CartesianPlane.module.css'
 
-function CartesianPlane({ position, setPosition, range = 10 }) {
-  const cssToCartesian = (value, axis) => {
-    const percentage = parseFloat(value)
-    if (axis === 'x') {
-      return (percentage / 100) * 2 * range - range
-    }
-    return range - (percentage / 100) * 2 * range
+const DEFAULT_PADDING = {
+  top: 16,
+  right: 8,
+  bottom: 16,
+  left: 8
+}
+
+function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_PADDING }) {
+  const initialPosition = {
+    x: -range,
+    y: -range
   }
 
-  const x = cssToCartesian(position.left, 'x')
-  const y = cssToCartesian(position.top, 'y')
+  const [pt, setPt] = useState(initialPosition)
 
-  const [pt, setPt] = useState({ x, y })
   const sim = useRef({
-    x,
-    y,
-    tx: x,
-    ty: y,
+    ...initialPosition,
+    tx: initialPosition.x,
+    ty: initialPosition.y,
     vx: 0,
     vy: 0,
     drag: false
   })
+
   const ref = useRef(null)
 
   const updatePosition = (x, y) => {
@@ -31,10 +33,20 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
   }
 
   const getCoordinates = event => {
-    const { left, top, width, height } = ref.current.getBoundingClientRect()
-    const clamp = value => Math.max(-range, Math.min(range, value))
-    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
-    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
+    const { left, top, width, height } =
+      ref.current.getBoundingClientRect()
+
+    const clamp = value =>
+      Math.max(-range, Math.min(range, value))
+
+    const x = clamp(
+      ((event.clientX - left) / width) * 2 * range - range
+    )
+
+    const y = clamp(
+      range - ((event.clientY - top) / height) * 2 * range
+    )
+
     return { x, y }
   }
 
@@ -42,7 +54,9 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     if (event.target !== event.currentTarget) {
       return
     }
+
     const { x, y } = getCoordinates(event)
+
     updatePosition(x, y)
   }
 
@@ -50,7 +64,9 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     if (!sim.current.drag) {
       return
     }
+
     const { x, y } = getCoordinates(event)
+
     updatePosition(x, y)
   }
 
@@ -60,6 +76,8 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     const tick = () => {
       const s = sim.current
 
+      // Spring stiffness (0.14) and damping (0.76)
+      // create weighted inertia.
       s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
       s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
 
@@ -76,13 +94,16 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
 
         setPt({ x, y })
 
-        const left = ((s.x + range) / (range * 2)) * 100
-        const top = ((range - s.y) / (range * 2)) * 100
+        const xRatio = (s.x + range) / (range * 2)
+        const yRatio = (range - s.y) / (range * 2)
+
+        const left = `calc(${padding.left}px + ${xRatio} * (100% - ${padding.left + padding.right}px))`
+        const top = `calc(${padding.top}px + ${yRatio} * (100% - ${padding.top + padding.bottom}px))`
 
         setPosition(prev => ({
           ...prev,
-          left: `${left}%`,
-          top: `${top}%`
+          left,
+          top
         }))
       }
 
@@ -91,10 +112,8 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
 
     id = requestAnimationFrame(tick)
 
-    return () => {
-      cancelAnimationFrame(id)
-    }
-  }, [range, setPosition])
+    return () => cancelAnimationFrame(id)
+  }, [range, padding, setPosition])
 
   return (
     <div
@@ -104,16 +123,19 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => (sim.current.drag = false)}
-      onPointerLeave={() => (sim.current.drag = false)}>
+      onPointerLeave={() => (sim.current.drag = false)}
+    >
       <div className={styles.axisX} />
       <div className={styles.axisY} />
+
       <div
         className={styles.point}
         style={{ '--x': pt.x, '--y': pt.y }}
         onPointerDown={event => {
           event.currentTarget.setPointerCapture(event.pointerId)
           sim.current.drag = true
-        }}>
+        }}
+      >
         <span className={styles.label}>
           ({pt.x}, {pt.y})
         </span>
