@@ -189,6 +189,11 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           value={activeCaption.text}
           error={errors.text}
           onChange={updateActiveCaption} />
+        {/* 
+            Toolbar should be refactored - the Dropdown component is suspect. 
+            Drilling all those props through to CaptionTime is questionable.
+            Also CaptionsMenu should just be Menu or TextMenu, because Cards also uses it.
+        */}
         <TextToolbar 
           style={activeCaption.style} 
           setStyle={updateActiveCaptionStyle} 
