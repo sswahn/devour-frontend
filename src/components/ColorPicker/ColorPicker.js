@@ -64,12 +64,12 @@ function rgbToHsv({ r, g, b }) {
 }
 
 // --- Main Component ---
-function ColorPicker({ initialColor = '#3B82F6', onChange }) {
+function ColorPicker({ color = '#3B82F6', onChange }) {
   const [hsv, setHsv] = useState(() => {
-    const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 };
+    const rgb = hexToRgb(color) || { r: 59, g: 130, b: 246 };
     return rgbToHsv(rgb);
   })
-  const [hexInput, setHexInput] = useState(initialColor.toUpperCase());
+  const [hexInput, setHexInput] = useState(color.toUpperCase());
   const [copied, setCopied] = useState(false);
 
   const swatchRef = useRef(null);
@@ -83,7 +83,9 @@ function ColorPicker({ initialColor = '#3B82F6', onChange }) {
   }, [onChange]);
 
   const handleSwatchMove = useCallback((clientX, clientY) => {
-    if (!swatchRef.current) return;
+    if (!swatchRef.current) {
+      return
+    }
     const rect = swatchRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
     const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
