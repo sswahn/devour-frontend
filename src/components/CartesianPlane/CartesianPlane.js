@@ -14,7 +14,6 @@ function CartesianPlane({ range = 10 }) {
     const clamp = v => Math.max(-range, Math.min(range, v))
     sim.current.tx = clamp(((event.clientX - left) / width) * 2 * range - range)
     sim.current.ty = clamp(range - ((event.clientY - top) / height) * 2 * range)
-    sim.current.drag = true
   }
 
   const onPointerMove = (e) => {
