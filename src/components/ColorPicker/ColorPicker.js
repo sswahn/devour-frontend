@@ -66,11 +66,15 @@ function rgbToHsv({ r, g, b }) {
 // --- Main Component ---
 function ColorPicker({ color = '#3B82F6', onChange }) {
   const [hsv, setHsv] = useState(() => {
-    const rgb = hexToRgb(color) || { r: 59, g: 130, b: 246 };
-    return rgbToHsv(rgb);
+    const initialColor = color === 'transparent' ? '#3B82F6' : color
+    const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 }
+    return rgbToHsv(rgb)
   })
-  const [hexInput, setHexInput] = useState(color.toUpperCase());
-  const [copied, setCopied] = useState(false);
+  const [hexInput, setHexInput] = useState(() => {
+    const initialColor = color === 'transparent' ? '#3B82F6' : color
+    return initialColor.toUpperCase()
+  })
+  const [copied, setCopied] = useState(false)
 
   const swatchRef = useRef(null);
   const isDragging = useRef(false);
