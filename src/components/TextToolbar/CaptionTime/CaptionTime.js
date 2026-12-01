@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Input from '../../../../components/Input/Input'
+import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
 function CaptionTime({ start, end, onChange, errors }) {
