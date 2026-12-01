@@ -1,7 +1,7 @@
 import PaletteIcon from '../../Icons/PaletteIcon/PaletteIcon'
 import styles from './BackgroundColorButton.module.css'
 
-function BackgroundColorButton({ openDropdown }) {
+function BackgroundColorButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
