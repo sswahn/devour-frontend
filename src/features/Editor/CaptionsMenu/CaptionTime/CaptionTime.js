@@ -13,7 +13,7 @@ function CaptionTime({ activeCaption, updateActiveCaption, errors }) {
         type="number" 
         step="any"
         label="Start"
-        value={activeCaption.start.toFixed(2)} // get default value from timeline
+        value={activeCaption.start.toFixed(2)}
         error={errors.start}
         onChange={updateActiveCaption}
         required />
@@ -23,7 +23,7 @@ function CaptionTime({ activeCaption, updateActiveCaption, errors }) {
         type="number" 
         step="any"
         label="End"
-        value={activeCaption.end.toFixed(2)} // get default value from timeline and add 3 or 4 seconds by default
+        value={activeCaption.end.toFixed(2)}
         error={errors.end}
         onChange={updateActiveCaption}
         required />
