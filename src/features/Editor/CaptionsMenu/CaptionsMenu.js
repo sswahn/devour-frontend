@@ -7,12 +7,8 @@ import * as config from '../../../config'
 import { errorHandler } from '../../../utilities/errorHandler'
 import storage from '../../../utilities/storage'
 import validate from '../../../utilities/validate'
-import CaptionTimeButton from './CaptionTimeButton/CaptionTimeButton'
-import CaptionTime from './CaptionTime/CaptionTime'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
-import PenToSquareIcon from '../../../components/Icons/PenToSquareIcon/PenToSquareIcon'
-import TrashCanIcon from '../../../components/Icons/TrashCanIcon/TrashCanIcon'
 import styles from './CaptionsMenu.module.css'
 
   // consider keypress (enter/esxapq) and focus controls.
