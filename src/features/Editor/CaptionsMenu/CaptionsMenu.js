@@ -22,7 +22,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
   const [activeCaption, setActiveCaption] = useState(() => {
     const { currentTime, duration } = videoRef.current
-    return storage.local.get(config.storage.activeCaption) ?? {
+    return {
       id: crypto.randomUUID(),
       text: '',
       start: currentTime, 
