@@ -4,6 +4,7 @@ color and background color, each their own.
 text stroke needs doing.
 
 backgroundColor needs to be removable.
+ - remove the copy button.
 
 
 
