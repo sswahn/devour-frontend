@@ -1,7 +1,7 @@
 import AlignLeftIcon from '../../Icons/AlignLeftIcon/AlignLeftIcon'
 import styles from './TextAlignButton.module.css'
 
-function TextAlignButton({ openDropdown }) {
+function TextAlignButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -11,7 +11,7 @@ function TextAlignButton({ openDropdown }) {
   // all the components that open dropdowns need controls aria etc.
 
   return (
-    <button id="textAlign" className={styles.textAlignButton} onClick={onClick} type="button" aria-label="text alignment">
+    <button id="textAlign" className={`${styles.textAlignButton} ${activeDropdown === 'textAlign' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="text alignment">
       <AlignLeftIcon size={16} />
     </button>
   )
