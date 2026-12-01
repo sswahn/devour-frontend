@@ -1,7 +1,7 @@
 import TextHeightIcon from '../../Icons/TextHeightIcon/TextHeightIcon'
 import styles from './FontSizeButton.module.css'
 
-function FontSizeButton({ openDropdown }) {
+function FontSizeButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
