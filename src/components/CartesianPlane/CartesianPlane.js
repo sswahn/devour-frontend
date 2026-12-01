@@ -9,41 +9,54 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     }
     return range - (percentage / 100) * 2 * range
   }
+
   const x = cssToCartesian(position.left, 'x')
   const y = cssToCartesian(position.top, 'y')
 
   const [pt, setPt] = useState({ x, y })
-  const sim = useRef({ 
-    x, 
-    y, 
-    tx: x, 
-    ty: y, 
-    vx: 0, 
-    vy: 0, 
-    drag: false 
+
+  const sim = useRef({
+    x,
+    y,
+    tx: x,
+    ty: y,
+    vx: 0,
+    vy: 0,
+    drag: false
   })
+
   const ref = useRef(null)
 
   const updatePosition = (x, y) => {
     sim.current.tx = x
     sim.current.ty = y
-    const left = ((x + range) / (range * 2)) * 100
-    const top = ((range - y) / (range * 2)) * 100
-    setPosition(prev => ({
-      ...prev,
-      left: `${left}%`,
-      top: `${top}%`
-    }))
+  }
+
+  const getCoordinates = event => {
+    const { left, top, width, height } =
+      ref.current.getBoundingClientRect()
+
+    const clamp = value =>
+      Math.max(-range, Math.min(range, value))
+
+    const x = clamp(
+      ((event.clientX - left) / width) * 2 * range - range
+    )
+
+    const y = clamp(
+      range - ((event.clientY - top) / height) * 2 * range
+    )
+
+    return { x, y }
   }
 
   const onPointerDown = event => {
     if (event.target !== event.currentTarget) {
       return
     }
-    const { left, top, width, height } = ref.current.getBoundingClientRect()
-    const clamp = v => Math.max(-range, Math.min(range, v))
-    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
-    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
+
+    const { x, y } = getCoordinates(event)
+
     updatePosition(x, y)
   }
 
@@ -51,33 +64,53 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     if (!sim.current.drag) {
       return
     }
-    const { left, top, width, height } = ref.current.getBoundingClientRect()
-    const clamp = v => Math.max(-range, Math.min(range, v))
-    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
-    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
+
+    const { x, y } = getCoordinates(event)
+
     updatePosition(x, y)
   }
 
-    useEffect(() => {
-      let id
-      const tick = () => {
-        const s = sim.current
-        // Spring stiffness (0.14) and damping (0.76) create weighted inertia
-        s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
-        s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
-        s.x += s.vx
-        s.y += s.vy
-  
-        if (Math.abs(s.vx) > 1e-4 || Math.abs(s.vy) > 1e-4 || Math.abs(s.tx - s.x) > 1e-4) {
-          setPt({ x: +s.x.toFixed(1), y: +s.y.toFixed(1) })
-        }
-        id = requestAnimationFrame(tick)
+  useEffect(() => {
+    let id
+
+    const tick = () => {
+      const s = sim.current
+
+      s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
+      s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
+
+      s.x += s.vx
+      s.y += s.vy
+
+      if (
+        Math.abs(s.vx) > 1e-4 ||
+        Math.abs(s.vy) > 1e-4 ||
+        Math.abs(s.tx - s.x) > 1e-4
+      ) {
+        const x = +s.x.toFixed(1)
+        const y = +s.y.toFixed(1)
+
+        setPt({ x, y })
+
+        const left = ((s.x + range) / (range * 2)) * 100
+        const top = ((range - s.y) / (range * 2)) * 100
+
+        setPosition(prev => ({
+          ...prev,
+          left: `${left}%`,
+          top: `${top}%`
+        }))
       }
+
       id = requestAnimationFrame(tick)
-      return () => {
-        cancelAnimationFrame(id)
-      }
-    }, [])
+    }
+
+    id = requestAnimationFrame(tick)
+
+    return () => {
+      cancelAnimationFrame(id)
+    }
+  }, [range, setPosition])
 
   return (
     <div
@@ -97,7 +130,9 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
           event.currentTarget.setPointerCapture(event.pointerId)
           sim.current.drag = true
         }}>
-        <span className={styles.label}>({pt.x}, {pt.y})</span>
+        <span className={styles.label}>
+          ({pt.x}, {pt.y})
+        </span>
       </div>
     </div>
   )
