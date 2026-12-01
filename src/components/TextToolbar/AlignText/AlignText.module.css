@@ -18,8 +18,8 @@
   z-index: 300;
 }
 
-.btn span {
-  ponter-events: none;
+.btn span { 
+  pointer-events: none; 
 }
 
 .isActive {
