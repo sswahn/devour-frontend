@@ -2,15 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import styles from './CartesianPlane.module.css'
 
 function CartesianPlane({ position, setPosition, range = 10 }) {
-  const [pt, setPt] = useState({ 
-    x: parseInt(position.left), 
-    y: parseInt(position.top), 
-  })
+  const cssToCartesian = (value, axis) => {
+    const percentage = parseFloat(value)
+    if (axis === 'x') {
+      return (percentage / 100) * 2 * range - range
+    }
+    return range - (percentage / 100) * 2 * range
+  }
+  const x = cssToCartesian(position.left, 'x')
+  const y = cssToCartesian(position.top, 'y')
+
+  const [pt, setPt] = useState({ x, y })
   const sim = useRef({ 
-    x: parseInt(position.left), 
-    y: parseInt(position.top), 
-    tx: parseInt(position.left), 
-    ty: parseInt(position.top), 
+    x, 
+    y, 
+    tx: x, 
+    ty: y, 
     vx: 0, 
     vy: 0, 
     drag: false 
