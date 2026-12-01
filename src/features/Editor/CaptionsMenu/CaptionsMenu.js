@@ -189,15 +189,13 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           value={activeCaption.text}
           error={errors.text}
           onChange={updateActiveCaption} />
-        <div className={styles.menu}>
-          <CaptionTimeButton setCaptionTimeIsOpen={setCaptionTimeIsOpen} />
-          <TextToolbar style={activeCaption.style} setStyle={updateActiveCaptionStyle} />
-        </div>
-        {/* 
-          The issue is CaptionTime should be in the universal Dropdown.
-          I can move captionTIme to Toolbar, and open with: errors !== null || activeDropdown === 'captionTime' 
-        */}
-        {captionTimeIsOpen && <CaptionTime activeCaption={activeCaption} updateActiveCaption={updateActiveCaption} errors={errors} />}
+        <TextToolbar 
+          style={activeCaption.style} 
+          setStyle={updateActiveCaptionStyle} 
+          start={activeCaption.start} 
+          end={activeCaption.end} 
+          onChange={updateActiveCaption} 
+          errors={errors} />
       </section>
       {activeCaption?.text && 
         <figcaption className={styles.liveCaptions} style={activeCaption.style}>
