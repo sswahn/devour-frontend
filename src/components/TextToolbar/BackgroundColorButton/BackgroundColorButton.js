@@ -9,7 +9,7 @@ function BackgroundColorButton({ openDropdown }) {
   }
 
   return (
-    <button id="backgroundColor" className={styles.backgroundColorButton} onClick={onClick} type="button" aria-label="background color">
+    <button id="backgroundColor" className={`${styles.backgroundColorButton ${activeDropdown === 'color' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="background color">
       <PaletteIcon size={16} />
       <div></div>
     </button>
