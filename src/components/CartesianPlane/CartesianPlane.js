@@ -6,6 +6,17 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
   const ref = useRef(null)
   const sim = useRef({ x: 3, y: 4, tx: 3, ty: 4, vx: 0, vy: 0, drag: false })
 
+  const updatePosition = (x, y) => {
+    const left = ((x + range) / (range * 2)) * 100
+    const top = ((range - y) / (range * 2)) * 100
+  
+    setStyle(prev => ({
+      ...prev,
+      left: `${left}%`,
+      top: `${top}%`
+    }))
+  }
+
   const onPointerDown = event => {
     if (event.target !== event.currentTarget) {
       return
