@@ -18,6 +18,10 @@
   z-index: 300;
 }
 
+.btn span {
+  ponter-events: none;
+}
+
 .isActive {
   background-color: var(--accent);
 }
