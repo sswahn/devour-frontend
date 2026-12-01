@@ -13,3 +13,7 @@
   width: 32px;
   z-index: 300;
 }
+
+.isActive {
+  background-color: var(--purple);
+}
