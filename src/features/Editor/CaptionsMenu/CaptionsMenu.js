@@ -190,8 +190,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           label="Add a caption"
           value={activeCaption.text}
           error={errors.text}
-          onChange={updateActiveCaption}
-          required />
+          onChange={updateActiveCaption} />
         <div className={styles.menu}>
           <CaptionTimeButton setCaptionTimeIsOpen={setCaptionTimeIsOpen} />
           <TextToolbar style={activeCaption.style} setStyle={updateActiveCaptionStyle} />
