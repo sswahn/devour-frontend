@@ -133,13 +133,14 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     try {
       validateCaption(activeCaption)
       // validation needs rework: start/end must be Numbers
+      const text = activeCaption.text.trim()
       createCaption({
         id: activeCaption.id,
-        text: validate.caption.text(activeCaption.text.trim()), // text and segments should hold same value
+        text: validate.caption.text(text), // text and segments should hold same value
         start: validate.caption.start(activeCaption.start), // validate number here dont create, .toFixed is unnecessary here
         end: validate.caption.end(activeCaption.end), // same here
         style: activeCaption.style,
-        segments: normalizeSegments(activeCaption.text, activeCaption.segments)
+        segments: normalizeSegments(text, activeCaption.segments)
       })
       setActiveCaption({
         id: crypto.randomUUID(),
