@@ -32,7 +32,9 @@ function rgbToHex({ r, g, b }) {
 
 function hexToRgb(hex) {
   const clean = hex.replace('#', '');
-  if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return null;
+  if (!/^[0-9A-Fa-f]{6}$/.test(clean)) {
+    return null
+  }
   return {
     r: parseInt(clean.substring(0, 2), 16),
     g: parseInt(clean.substring(2, 4), 16),
