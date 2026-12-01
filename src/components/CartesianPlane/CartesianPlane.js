@@ -11,7 +11,6 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     sim.current.ty = y
     const left = ((x + range) / (range * 2)) * 100
     const top = ((range - y) / (range * 2)) * 100
-  
     setPosition(prev => ({
       ...prev,
       left: `${left}%`,
