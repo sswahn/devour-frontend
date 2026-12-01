@@ -1,11 +1,9 @@
-color palette should remember previous selection,
-color and background color, each their own.
-
 text stroke needs doing.
 
 backgroundColor needs to be removable.
  - remove the copy button.
 
+make backgroundColor adjustable how much padding, and border radius.
 
 
 For AI code review:
