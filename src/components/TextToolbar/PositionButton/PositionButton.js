@@ -1,7 +1,7 @@
 import ArrowsUpDownLeftRightIcon from '../../Icons/ArrowsUpDownLeftRightIcon/ArrowsUpDownLeftRightIcon'
 import styles from './PositionButton.module.css'
 
-function PositionButton({ openDropdown }) {
+function PositionButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -11,7 +11,7 @@ function PositionButton({ openDropdown }) {
 // change icon
   
   return (
-    <button id="position" className={styles.positionButton} onClick={onClick} type="button" aria-label="open cartesian plane">
+    <button id="position" className={`${styles.positionButton} ${activeDropdown === 'position' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="open cartesian plane">
       <ArrowsUpDownLeftRightIcon size={16} />
     </button>
   )
