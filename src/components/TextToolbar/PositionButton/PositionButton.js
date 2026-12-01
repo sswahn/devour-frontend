@@ -7,8 +7,6 @@ function PositionButton({ activeDropdown, openDropdown }) {
     navigator.vibrate?.(50)
     openDropdown(event.target.id)
   }
-
-// change icon
   
   return (
     <button id="position" className={`${styles.positionButton} ${activeDropdown === 'position' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="open cartesian plane">
