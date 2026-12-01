@@ -6,26 +6,18 @@ function CartesianPlane({ range = 10 }) {
   const ref = useRef(null)
   const sim = useRef({ x: 3, y: 4, tx: 3, ty: 4, vx: 0, vy: 0, drag: false })
 
-  useEffect(() => {
-    let id
-    const tick = () => {
-      const s = sim.current
-      // Spring stiffness (0.14) and damping (0.76) create weighted inertia
-      s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
-      s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
-      s.x += s.vx
-      s.y += s.vy
-
-      if (Math.abs(s.vx) > 1e-4 || Math.abs(s.vy) > 1e-4 || Math.abs(s.tx - s.x) > 1e-4) {
-        setPt({ x: +s.x.toFixed(1), y: +s.y.toFixed(1) })
-      }
-      id = requestAnimationFrame(tick)
+  const onPointerDown = event => {
+    if (event.target !== event.currentTarget) {
+      return
     }
-    id = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(id)
-  }, [])
+    const { left, top, width, height } = ref.current.getBoundingClientRect()
+    const clamp = v => Math.max(-range, Math.min(range, v))
+    sim.current.tx = clamp(((event.clientX - left) / width) * 2 * range - range)
+    sim.current.ty = clamp(range - ((event.clientY - top) / height) * 2 * range)
+    sim.current.drag = true
+  }
 
-  const onMove = (e) => {
+  const onPointerMove = (e) => {
     if (!sim.current.drag) {
       return
     }
@@ -35,12 +27,34 @@ function CartesianPlane({ range = 10 }) {
     sim.current.ty = clamp(range - ((e.clientY - top) / height) * 2 * range)
   }
 
+    useEffect(() => {
+      let id
+      const tick = () => {
+        const s = sim.current
+        // Spring stiffness (0.14) and damping (0.76) create weighted inertia
+        s.vx = (s.vx + (s.tx - s.x) * 0.14) * 0.76
+        s.vy = (s.vy + (s.ty - s.y) * 0.14) * 0.76
+        s.x += s.vx
+        s.y += s.vy
+  
+        if (Math.abs(s.vx) > 1e-4 || Math.abs(s.vy) > 1e-4 || Math.abs(s.tx - s.x) > 1e-4) {
+          setPt({ x: +s.x.toFixed(1), y: +s.y.toFixed(1) })
+        }
+        id = requestAnimationFrame(tick)
+      }
+      id = requestAnimationFrame(tick)
+      return () => {
+        cancelAnimationFrame(id)
+      }
+    }, [])
+
   return (
     <div
       ref={ref}
       className={styles.plane}
       style={{ '--r': range }}
-      onPointerMove={onMove}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
       onPointerUp={() => (sim.current.drag = false)}
       onPointerLeave={() => (sim.current.drag = false)}>
       <div className={styles.axisX} />
