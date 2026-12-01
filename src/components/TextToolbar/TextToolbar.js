@@ -39,11 +39,12 @@ function TextToolbar({ style, setStyle }) {
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
-      <FontColorButton openDropdown={openDropdown} />
-      <BackgroundColorButton openDropdown={openDropdown} />
-      <FontSizeButton openDropdown={openDropdown} />
-      <TextAlignButton openDropdown={openDropdown} />
-      <PositionButton openDropdown={openDropdown} />
+  
+      <FontColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <BackgroundColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <TextAlignButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
