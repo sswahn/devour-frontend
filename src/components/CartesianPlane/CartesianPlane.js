@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './CartesianPlane.module.css'
 
-function CartesianPlane({ range = 10 }) {
+function CartesianPlane({ position, setPosition, range = 10 }) {
   const [pt, setPt] = useState({ x: 3, y: 4 })
   const ref = useRef(null)
   const sim = useRef({ x: 3, y: 4, tx: 3, ty: 4, vx: 0, vy: 0, drag: false })
