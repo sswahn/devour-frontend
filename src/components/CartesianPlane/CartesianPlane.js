@@ -14,7 +14,6 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
   const y = cssToCartesian(position.top, 'y')
 
   const [pt, setPt] = useState({ x, y })
-
   const sim = useRef({
     x,
     y,
@@ -24,7 +23,6 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     vy: 0,
     drag: false
   })
-
   const ref = useRef(null)
 
   const updatePosition = (x, y) => {
@@ -33,20 +31,10 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
   }
 
   const getCoordinates = event => {
-    const { left, top, width, height } =
-      ref.current.getBoundingClientRect()
-
-    const clamp = value =>
-      Math.max(-range, Math.min(range, value))
-
-    const x = clamp(
-      ((event.clientX - left) / width) * 2 * range - range
-    )
-
-    const y = clamp(
-      range - ((event.clientY - top) / height) * 2 * range
-    )
-
+    const { left, top, width, height } = ref.current.getBoundingClientRect()
+    const clamp = value => Math.max(-range, Math.min(range, value))
+    const x = clamp(((event.clientX - left) / width) * 2 * range - range)
+    const y = clamp(range - ((event.clientY - top) / height) * 2 * range)
     return { x, y }
   }
 
@@ -54,9 +42,7 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     if (event.target !== event.currentTarget) {
       return
     }
-
     const { x, y } = getCoordinates(event)
-
     updatePosition(x, y)
   }
 
@@ -64,9 +50,7 @@ function CartesianPlane({ position, setPosition, range = 10 }) {
     if (!sim.current.drag) {
       return
     }
-
     const { x, y } = getCoordinates(event)
-
     updatePosition(x, y)
   }
 
