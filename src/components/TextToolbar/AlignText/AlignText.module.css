@@ -8,6 +8,10 @@
   width: 100%;
 }
 
+.alignText button {
+  width: 100%;
+}
+
 .isActive {
   background-color: #ccc;
 }
