@@ -5,6 +5,12 @@
   width: 100%;
 }
 
+.colorPicker div:first-child {
+  margin-bottom: 8px;
+
+  border: 1px dashed red;
+}
+
 .swatch {
   position: relative;
   width: 100%;
