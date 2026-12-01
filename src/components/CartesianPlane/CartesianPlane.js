@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import styles from './CartesianPlane.module.css'
 
 function CartesianPlane({ position, setPosition, range = 10 }) {
