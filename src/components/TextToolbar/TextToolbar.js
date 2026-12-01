@@ -7,6 +7,7 @@ import PositionButton from './PositionButton/PositionButton'
 import FontSizeButton from './FontSizeButton/FontSizeButton'
 import BackgroundColorButton from './BackgroundColorButton/BackgroundColorButton'
 import TextAlignButton from './TextAlignButton/TextAlignButton'
+import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import AlignText from './AlignText/AlignText'
@@ -33,6 +34,8 @@ function TextToolbar({ style, setStyle }) {
   }, [])
 
   // still need line spacing; consider: stroke, strikethrough, , bulleted list, numbered list, font family
+  // consolidate text related ui into one dropdown list
+  // each list item then opens its respective dropdown (in place), with a back button [<-]
   
   return (
     <Fragment>
