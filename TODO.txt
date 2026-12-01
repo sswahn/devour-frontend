@@ -1,6 +1,8 @@
 color palette should remember previous selection,
 color and background color, each their own.
 
+text stroke needs doing.
+
 For AI code review:
 Look at:
 
