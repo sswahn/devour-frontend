@@ -4,7 +4,15 @@ import styles from './CartesianPlane.module.css'
 function CartesianPlane({ position, setPosition, range = 10 }) {
   const [pt, setPt] = useState({ x: 3, y: 4 })
   const ref = useRef(null)
-  const sim = useRef({ x: 3, y: 4, tx: 3, ty: 4, vx: 0, vy: 0, drag: false })
+  const sim = useRef({ 
+    x: parseInt(position.left), 
+    y: parseInt(position.top), 
+    tx: parseInt(position.left), 
+    ty: parseInt(position.top), 
+    vx: 0, 
+    vy: 0, 
+    drag: false 
+  })
 
   const updatePosition = (x, y) => {
     sim.current.tx = x
