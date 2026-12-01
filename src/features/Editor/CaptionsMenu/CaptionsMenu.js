@@ -29,7 +29,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
   })
   const [captionTimeIsOpen, setCaptionTimeIsOpen] = useState(false) 
-  const [errors, setErrors] = useState(null)
+  const [errors, setErrors] = useState({})
   const captionsRef = useRef(null)
   const inputRef = useRef(null)
 
