@@ -32,7 +32,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
   })
   const [captionTimeIsOpen, setCaptionTimeIsOpen] = useState(false) 
-  const [errors, setErrors] = useState({})
+  const [errors, setErrors] = useState(null)
   const captionsRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -195,6 +195,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           <CaptionTimeButton setCaptionTimeIsOpen={setCaptionTimeIsOpen} />
           <TextToolbar style={activeCaption.style} setStyle={updateActiveCaptionStyle} />
         </div>
+        {/* can move captionTIme to Toolbar, and have rrors !== null || activeDropdown === 'captionTime' */}
         {captionTimeIsOpen && <CaptionTime activeCaption={activeCaption} updateActiveCaption={updateActiveCaption} errors={errors} />}
       </section>
       {activeCaption?.text && 
