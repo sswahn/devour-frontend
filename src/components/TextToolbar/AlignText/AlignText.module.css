@@ -19,5 +19,5 @@
 }
 
 .isActive {
-  background-color: var(--accent);
+  background: var(--accent);
 }
