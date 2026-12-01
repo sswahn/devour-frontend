@@ -41,7 +41,7 @@ function TextToolbar({ style, setStyle }) {
   
   return (
     <Fragment>
-      <CaptionTimeButton  />
+      <CaptionTimeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
     
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
