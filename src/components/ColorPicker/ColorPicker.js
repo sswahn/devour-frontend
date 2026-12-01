@@ -76,7 +76,6 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
     const initialColor = color === 'transparent' ? '#663399' : color
     return initialColor.toUpperCase()
   })
-  const [copied, setCopied] = useState(false)
 
   const swatchRef = useRef(null)
   const isDragging = useRef(false)
@@ -151,10 +150,16 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
     }
   }
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(hexInput)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
+  const handleReset = () => {
+    const initialColor = color === 'transparent' ? '#663399' : color
+    setHsv(() => {
+      const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 }
+      return rgbToHsv(rgb)
+    })
+    setHexInput(() => {
+      return initialColor.toUpperCase()
+    })
+    onChange(initialColor)
   }
 
   const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
@@ -202,9 +207,7 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
           maxLength={7}
           placeholder="#000000"
         />
-        <button className={styles.btn} onClick={handleCopy}>
-          {copied ? 'Copied' : 'Copy'}
-        </button>
+        <button className={styles.btn} onClick={handleReset}>Reset</button>
       </div>
     </div>
   )
