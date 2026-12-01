@@ -40,7 +40,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
   // each list item then opens its respective dropdown (in place), with a back button [<-]
   
   return (
-    <Fragment>
+    <div className={styles.textToolbar}>
       <CaptionTimeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
     
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
@@ -62,7 +62,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
           {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
-    </Fragment>
+    </div>
   )
 }
 
