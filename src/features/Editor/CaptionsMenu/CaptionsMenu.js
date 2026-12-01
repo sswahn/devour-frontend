@@ -174,10 +174,8 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
   }, [offClickToClose])
 
-  // leaning toward removing this, or make a submit button?
   useEffect(() => {
     inputRef.current?.focus()
-    // storage.local.set(config.storage.activeCaption, activeCaption)
   }, [])
 
   return (
