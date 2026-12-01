@@ -8,6 +8,11 @@
   width: 50%;
 }
 
+.fontSizeSlider label {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
 .fontSizeSlider input {
   width: 100%;
 }
