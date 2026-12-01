@@ -5,7 +5,7 @@
   width: 100%;
 }
 
-.alignText button {
+.button {
   align-items: center; 
   background: rgba(0, 0, 0, 0.5);
   border: none;
@@ -19,5 +19,5 @@
 }
 
 .isActive {
-  background: var(--accent);
+  background-color: var(--accent);
 }
