@@ -1,7 +1,7 @@
 import FontIcon from '../../Icons/FontIcon/FontIcon'
 import styles from './FontColorButton.module.css'
 
-function FontColorButton({ openDropdown }) {
+function FontColorButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -9,7 +9,7 @@ function FontColorButton({ openDropdown }) {
   }
 
   return (
-    <button id="color" className={styles.fontColorButton} onClick={onClick} type="button" aria-label="font color">
+    <button id="color" className={`${styles.fontColorButton} ${activeDropdown === 'color' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="font color">
       <FontIcon size={16} />
       <div></div>
     </button>
