@@ -1,9 +1,9 @@
 import styles from './FontSizeSlider.module.css'
 
-function FontSizeSlider({ fontSize, setFontSize, lineHeight, setLineHeight }) {
+function FontSizeSlider({ fontSize, lineHeight, setStyle }) {
 
   const onChange = ({ target: { id, value} }) => {
-    setFontSize(prev => ({ ...prev, [id]: `${value}px` }))
+    setStyle(prev => ({ ...prev, [id]: `${value}px` }))
   }
 
   // consider adding line height slider as well.
