@@ -9,8 +9,8 @@ function FontSizeSlider({ fontSize, setFontSize }) {
   // consider adding line height slider as well.
   
   return (
-    <div>
-      <div className={styles.fontSizeSlider}>
+    <div className={styles.fontSizeSlider}>
+      <div>
         <label htmlFor="font-size-slider">
           {`Font Size: ${fontSize}`}
         </label>
@@ -24,7 +24,7 @@ function FontSizeSlider({ fontSize, setFontSize }) {
           max="48" 
           aria-valuetext={fontSize} />
       </div>
-      <div className={styles.fontSizeSlider}>
+      <div>
         <label htmlFor="line-height-slider">
           {`Line Height: ${lineHeight}`}
         </label>
