@@ -131,8 +131,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       return
     }
     try {
-      validateCaption(activeCaption)
-      // validation needs rework: start/end must be Numbers
+      validateCaption(activeCaption) // validation needs rework to onchange
       const text = activeCaption.text.trim()
       createCaption({
         id: activeCaption.id,
