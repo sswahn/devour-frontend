@@ -1,9 +1,6 @@
 /* Text Toolbar Align Text Dropdown */
 
 .alignText {
-  bottom: -42px;
-  display: flex;
-  gap: 8px;
   list-style: none;
   width: 100%;
 }
