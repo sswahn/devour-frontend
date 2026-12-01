@@ -1,4 +1,4 @@
-import ClockIcon from '../../../../components/Icons/ClockIcon/ClockIcon'
+import ClockIcon from '../../Icons/ClockIcon/ClockIcon'
 import styles from './CaptionTimeButton.module.css'
 
 function CaptionTimeButton({ activeDropdown, openDropdown }) {
@@ -9,7 +9,7 @@ function CaptionTimeButton({ activeDropdown, openDropdown }) {
   }
   
   return (
-    <button id="captionTime" className={styles.captionTimeButton} onClick={onClick} type="button" arial-label="edit caption time">
+    <button id="captionTime" className={`${styles.captionTimeButton} ${activeDropdown === 'captionTime' ? styles.isActive : ''}`} onClick={onClick} type="button" arial-label="edit caption time">
       <ClockIcon size={16} />
     </button>
   )
