@@ -37,7 +37,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
   }, [])
 
   // consider: strikethrough, , bulleted list, numbered list, font family
-  // consider: drilldownDropdown consolidate text related ui into one dropdown list
+  // consider: drilldownDropdown consolidate lesser used features such as strikethrough.
   // each list item then opens its respective dropdown (in place), with a back button [<-]
   
   return (
