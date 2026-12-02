@@ -71,7 +71,7 @@ function ColorPicker({ colors = {}, onChange }) {
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', handlePointerUp)
     }
-  }, [])
+  }, [mode, onChange])
 
   const handlePointerDown = event => {
     if (!swatchRef.current) {
