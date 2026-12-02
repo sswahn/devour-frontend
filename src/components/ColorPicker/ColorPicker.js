@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  hexToHsv,
-  hsvToHex,
-  DEFAULT_COLOR,
-  FALLBACK_COLOR
-} from '../../utilities/color'
+import { hexToHsv, hsvToHex, DEFAULT_COLOR, FALLBACK_COLOR } from '../../utilities/color'
 import styles from './ColorPicker.module.css'
 
 const DEFAULT_MODES = [
