@@ -4,7 +4,8 @@ import styles from './TextStrokeButton.module.css'
 function TextStrokeButton() {
 
   const onClick = event => {
-    
+    WebkitTextStrokeWidth: '2px'
+    WebkitTextStrokeColor: '#000000'
   }
 
   return (
