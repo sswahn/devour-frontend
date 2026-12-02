@@ -130,7 +130,7 @@ function ColorPicker({ colors = {}, onChange }) {
 
   const currentHex = hsvToHex(hsv)
   const hueColor = `hsl(${hsv.h}, 100%, 50%)`
-  const selectedMode = DEFAULT_MODES.find(item => item.id === mode) || modes[0]
+  const selectedMode = DEFAULT_MODES.find(item => item.id === mode)
 
   return (
     <div className={styles.colorPicker}>
