@@ -15,7 +15,7 @@ function TextStrokeSlider({ WebkitTextStrokeWidth, WebkitTextStrokeColor, setSty
         <input 
           id="WebkitTextStrokeWidth"
           name="WebkitTextStrokeWidth" 
-          value={parseInt(WebkitTextStrokeWidth)}
+          value={WebkitTextStrokeWidth}
           onChange={onChange} 
           type="range" 
           min="0" 
