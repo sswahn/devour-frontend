@@ -28,7 +28,7 @@ function ColorPicker({ colors = {}, setColors }) {
       case 'WebkitTextStrokeColor':
         return setColors(prev => ({ ...prev, 
           WebkitTextStrokeColor: value, 
-          WebkitTextStrokeWidth: value === 'transparent' ? '0px' : '2px', 
+          WebkitTextStrokeWidth: prev.WebkitTextStrokeWidth === '0px' ? '2px' : prev.WebkitTextStrokeWidth
         }))
     }
   }
@@ -122,7 +122,7 @@ function ColorPicker({ colors = {}, setColors }) {
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(DEFAULT_COLOR.toUpperCase())
-    handleSetColors(mode === 'color' ? DEFAULT_COLOR : 'transparent')
+    handleSetColors(mode !== 'backgroundColor' ? DEFAULT_COLOR : 'transparent')
   }
 
   const handleChangeMode = event => {
