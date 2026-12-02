@@ -162,10 +162,8 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
       const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
       return rgbToHsv(rgb)
     })
-    setHexInput(() => {
-      return initialColor.toUpperCase()
-    })
-    onChange(initialColor)
+    setHexInput(() => initialColor.toUpperCase())
+    onChange(color)
   }
 
   const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
