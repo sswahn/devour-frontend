@@ -151,21 +151,7 @@ function ColorPicker({ color, onChange, description = 'Color Picker' }) {
   }
 
   const handleReset = () => {
-
-    console.log('clicked reset.')
-
-    console.log('original color: ', color)
-    
-    const initialColor = color === 'transparent' ? '#663399' : color
-
-    console.log('initialColor: ', initialColor)
-    
-    setHsv(() => {
-      const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
-      return rgbToHsv(rgb)
-    })
-    setHexInput(() => initialColor.toUpperCase())
-    onChange(color)
+    onChange(description.includes('background') ? 'transparent', '#FFFFFF')
   }
 
   const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
