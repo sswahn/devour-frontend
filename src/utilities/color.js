@@ -42,14 +42,14 @@ export function hsvToRgb(h, s, v) {
 
 export function rgbToHex({ r, g, b, a = 1 }) {
   const toHex = value => Math.round(value).toString(16).padStart(2, '0')
-
   const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`
+  const alpha = Math.max(0, Math.min(1, a))
 
-  if (a >= 1) {
+  if (alpha >= 1) {
     return hex.toUpperCase()
   }
 
-  return `${hex}${toHex(a * 255)}`.toUpperCase()
+  return `${hex}${toHex(alpha * 255)}`.toUpperCase()
 }
 
 export function hexToRgb(hex) {
