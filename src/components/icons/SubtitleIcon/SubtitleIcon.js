@@ -1,4 +1,3 @@
-
 function SubtitleIcon({ size = 24 }) {
   return (
     <svg 
