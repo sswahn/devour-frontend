@@ -8,6 +8,8 @@ functionality for Editor music feature:
   Show Volume, Fade In/Out, Denoise, Detach Audio.
 
 
+Text animations, ex. slide from left.
+
 For AI code review:
 Look at:
 
