@@ -157,9 +157,7 @@ function ColorPicker({ color, onChange, description = 'Color Picker' }) {
       const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
       return rgbToHsv(rgb)
     })
-    const [hexInput, setHexInput] = useState(() => {
-      return initialColor.toUpperCase()
-    })
+    setHexInput(() => initialColor.toUpperCase())
     onChange(originalColor)
   }
 
