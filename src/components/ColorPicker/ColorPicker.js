@@ -8,27 +8,27 @@ import {
 import styles from './ColorPicker.module.css'
 
 const DEFAULT_MODES = [
-  { id: 'font', label: 'Font' },
-  { id: 'background', label: 'Background' },
-  { id: 'stroke', label: 'Stroke' },
+  { id: 'color', label: 'Font' },
+  { id: 'backgroundColor', label: 'Background' },
+  { id: 'WebkitTextStrokeColor', label: 'Stroke' },
 ]
 
-function ColorPicker({ mode = 'font', color = #663399, onChange }) {
-  const color = colors[mode] || DEFAULT_COLOR
+function ColorPicker({ colors = {}, onChange }) {
+  const [mode, setMode] = useState('color')
 
-  const [hsv, setHsv] = useState(() => {
-    return hexToHsv(normalizeColor(color)) || hexToHsv(DEFAULT_COLOR)
-  })
+  const color = colors[mode] || #663399 // should color be state?
 
+  const [hsv, setHsv] = useState(() => 
+    hexToHsv(normalizeColor(color)) || hexToHsv(DEFAULT_COLOR)
+  )
   const [hexInput, setHexInput] = useState(() =>
     normalizeColor(color).toUpperCase()
   )
-
   const swatchRef = useRef(null)
   const hsvRef = useRef(hsv)
   const isDragging = useRef(false)
 
-  hsvRef.current = hsv // flagged for deletion
+  hsvRef.current = hsv // why is this here? flagged for deletion.
 
   const updateColor = nextHsv => {
     const hex = hsvToHex(nextHsv)
@@ -37,16 +37,14 @@ function ColorPicker({ mode = 'font', color = #663399, onChange }) {
     setHsv(nextHsv)
     setHexInput(hex)
 
-    onColorChange?.(mode, hex)
+    onChange(prev => ({ ...prev, [mode]: value }))
   }
   
   useEffect(() => {
-    const nextHsv =
-      hexToHsv(normalizeColor(color)) ||
-      hexToHsv(DEFAULT_COLOR)
-
+    const normalized = normalizeColor(color)
+    const nextHsv = hexToHsv(normalized) || hexToHsv(DEFAULT_COLOR)
     setHsv(nextHsv)
-    setHexInput(normalizeColor(color).toUpperCase())
+    setHexInput(normalized.toUpperCase())
     hsvRef.current = nextHsv
   }, [color])
 
@@ -55,19 +53,14 @@ function ColorPicker({ mode = 'font', color = #663399, onChange }) {
       if (!isDragging.current || !swatchRef.current) {
         return
       }
-
       const rect = swatchRef.current.getBoundingClientRect()
-
       const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width))
-
       const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height))
-
       const nextHsv = {
         ...hsvRef.current,
         s: Math.round((x / rect.width) * 100),
         v: Math.round(100 - (y / rect.height) * 100),
       }
-
       updateColor(nextHsv)
     }
 
@@ -92,9 +85,7 @@ function ColorPicker({ mode = 'font', color = #663399, onChange }) {
     isDragging.current = true
 
     const rect = swatchRef.current.getBoundingClientRect()
-
     const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width))
-
     const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height))
 
     updateColor({
@@ -105,59 +96,45 @@ function ColorPicker({ mode = 'font', color = #663399, onChange }) {
   }
 
   const handleHueChange = event => {
-    updateColor({
-      ...hsv,
-      h: Number(event.target.value),
-    })
+    updateColor({ ...hsv, h: Number(event.target.value) })
   }
 
   const handleAlphaChange = event => {
-    updateColor({
-      ...hsv,
-      a: Number(event.target.value),
-    })
+    updateColor({ ...hsv, a: Number(event.target.value) })
   }
 
   const handleHexChange = event => {
     let value = event.target.value
-
     if (!value.startsWith('#')) {
       value = `#${value}`
     }
-
     value = value.toUpperCase()
-
     setHexInput(value)
-
     const nextHsv = hexToHsv(value)
-
     if (!nextHsv) {
       return
     }
-
     hsvRef.current = nextHsv
     setHsv(nextHsv)
-
-    onColorChange?.(mode, value)
+    onChange(prev => ({ ...prev, [mode]: value }))
   }
 
   const handleReset = () => {
-    const resetColor = mode === 'background'
-      ? 'transparent'
-      : DEFAULT_COLOR
-
+    const resetColor = mode === 'backgroundColor' ? 'transparent' : DEFAULT_COLOR
     const nextHsv = hexToHsv(normalizeColor(resetColor)) || hexToHsv(DEFAULT_COLOR)
-
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(normalizeColor(resetColor).toUpperCase())
+    onChange(prev => ({ ...prev, [mode]: resetColor }))
+  }
 
-    onColorChange?.(mode, resetColor)
+  const handleChangeMode = event => {
+    setMode(event.target.value)
   }
 
   const currentHex = hsvToHex(hsv)
   const hueColor = `hsl(${hsv.h}, 100%, 50%)`
-  const selectedMode = modes.find(item => item.id === mode) || modes[0]
+  const selectedMode = DEFAULT_MODES.find(item => item.id === mode) || modes[0]
 
   return (
     <div className={styles.colorPicker}>
@@ -165,8 +142,8 @@ function ColorPicker({ mode = 'font', color = #663399, onChange }) {
         <div className={styles.description}>
           {selectedMode?.label}
         </div>
-        <select className={styles.mode} value={mode} onChange={event => onModeChange?.(event.target.value)}>
-          {modes.map(item => (
+        <select className={styles.mode} value={mode} onChange={handleChangeMode}>
+          {DEFAULT_MODES.map(item => (
             <option key={item.id} value={item.id}>
               {item.label}
             </option>
