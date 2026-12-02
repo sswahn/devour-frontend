@@ -1,45 +1,57 @@
-import styles from './FontSizeSlider.module.css'
+import { hexToRgb, rgbToHex } from '../../utilities/color'
+import styles from './TextStrokeSlider.module.css'
 
-function FontSizeSlider({ fontSize, lineHeight, setStyle }) {
+function TextStrokeSlider({ WebkitTextStrokeWidth, WebkitTextStrokeColor, setStyle }) {
+  const color = hexToRgb(WebkitTextStrokeColor)
+  const opacity = color?.a ?? 1
+  const strokeWidth = parseFloat(WebkitTextStrokeWidth) || 0
 
-  const onChange = ({ target: { id, value} }) => {
-    setStyle(prev => ({ ...prev, [id]: `${value}px` }))
+  const onChange = ({ target: { id, value } }) => {
+    if (id === 'WebkitTextStrokeWidth') {
+      return setStyle(prev => ({ ...prev, [id]: `${value}px` }))
+    }
+
+    if (!color) {
+      return
+    }
+
+    setStyle(prev => ({ ...prev, [id]: rgbToHex({ ...color, a: Number(value), }) }))
   }
 
-  // consider adding line height slider as well.
-  
   return (
-    <div className={styles.fontSizeSlider}>
+    <div className={styles.textStrokeSlider}>
       <div>
-        <label htmlFor="fontSize">
-          {`Font Size: ${fontSize}`}
+        <label htmlFor="WebkitTextStrokeWidth">
+          {`Stroke Width: ${WebkitTextStrokeWidth}`}
         </label>
-        <input 
-          id="fontSize"
-          value={parseInt(fontSize)}
-          onChange={onChange} 
-          type="range" 
-          name="fontSize" 
-          min="12" 
-          max="48" 
-          aria-valuetext={fontSize} />
+        <input
+          id="WebkitTextStrokeWidth"
+          name="WebkitTextStrokeWidth"
+          value={strokeWidth}
+          onChange={onChange}
+          type="range"
+          min="0"
+          max="10"
+          step="0.1"
+          aria-valuetext={WebkitTextStrokeWidth} />
       </div>
       <div>
-        <label htmlFor="lineHeight">
-          {`Line Height: ${lineHeight}`}
+        <label htmlFor="WebkitTextStrokeColor">
+          {`Stroke Opacity: ${Math.round(opacity * 100)}%`}
         </label>
-        <input 
-          id="lineHeight"
-          value={parseInt(lineHeight)}
-          onChange={onChange} 
-          type="range" 
-          name="lineHeight" 
-          min="12" 
-          max="48" 
-          aria-valuetext={lineHeight} />
+        <input
+          id="WebkitTextStrokeColor"
+          name="WebkitTextStrokeColor"
+          value={opacity}
+          onChange={onChange}
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          aria-valuetext={`${Math.round(opacity * 100)}%`} />
       </div>
     </div>
   )
 }
 
-export default FontSizeSlider
+export default TextStrokeSlider
