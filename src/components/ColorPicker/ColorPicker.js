@@ -34,8 +34,18 @@ function ColorPicker({
   const hsvRef = useRef(hsv)
   const isDragging = useRef(false)
 
-  hsvRef.current = hsv
+  hsvRef.current = hsv // flagged for deletion
 
+  const updateColor = nextHsv => {
+    const hex = hsvToHex(nextHsv)
+
+    hsvRef.current = nextHsv
+    setHsv(nextHsv)
+    setHexInput(hex)
+
+    onColorChange?.(mode, hex)
+  }
+  
   useEffect(() => {
     const nextHsv =
       hexToHsv(normalizeColor(color)) ||
@@ -85,16 +95,6 @@ function ColorPicker({
       window.removeEventListener('pointerup', handlePointerUp)
     }
   }, [])
-
-  const updateColor = nextHsv => {
-    const hex = hsvToHex(nextHsv)
-
-    hsvRef.current = nextHsv
-    setHsv(nextHsv)
-    setHexInput(hex)
-
-    onColorChange?.(mode, hex)
-  }
 
   const handlePointerDown = event => {
     if (!swatchRef.current) {
