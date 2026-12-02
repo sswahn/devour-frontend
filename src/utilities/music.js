@@ -362,10 +362,10 @@ export function createController() {
   let currentSong = generateSongFromSeed(101)
 
   function tick() {
-    if (!audioCtx) {
+    if (!audioCtx || !analyser) {
       return
     }
-    playSongStep(audioCtx, audioCtx.currentTime, step, currentSong)
+    playSongStep(audioCtx, audioCtx.currentTime, step, currentSong, analyser)
     step++
   }
 
