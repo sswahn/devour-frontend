@@ -37,7 +37,7 @@
   margin-bottom: 16px;
   overflow: hidden;
   border-radius: 8px;
-  cursor: crosshair;
+ /* cursor: crosshair; */
 }
 
 .swatchWhite {
