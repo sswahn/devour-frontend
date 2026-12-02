@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import {
   hexToHsv,
   hsvToHex,
-  normalizeColor,
   DEFAULT_COLOR,
   FALLBACK_COLOR
 } from '../../utilities/color'
@@ -17,7 +16,7 @@ const DEFAULT_MODES = [
 function ColorPicker({ colors = {}, onChange }) {
   const [mode, setMode] = useState('color')
 
-  const color = normalizeColor(colors[mode] === 'transparent' ? FALLBACK_COLOR : colors[mode])
+  const color = colors[mode] === 'transparent' ? FALLBACK_COLOR : colors[mode]
 
   const [hsv, setHsv] = useState(hexToHsv(color) || hexToHsv(DEFAULT_COLOR))
   const [hexInput, setHexInput] = useState(color.toUpperCase())
@@ -34,10 +33,10 @@ function ColorPicker({ colors = {}, onChange }) {
   }
   
   useEffect(() => {
-    const normalized = normalizeColor(color)
-    const nextHsv = hexToHsv(normalized) || hexToHsv(DEFAULT_COLOR)
+    const hex = color === 'transparent' ? FALLBACK_COLOR : color
+    const nextHsv = hexToHsv(hex) || hexToHsv(DEFAULT_COLOR)
     setHsv(nextHsv)
-    setHexInput(normalized.toUpperCase())
+    setHexInput(hex.toUpperCase())
     hsvRef.current = nextHsv
   }, [color])
 
@@ -113,13 +112,11 @@ function ColorPicker({ colors = {}, onChange }) {
   }
 
   const handleReset = () => {
-    const resetColor = mode === 'color' ? DEFAULT_COLOR : 'transparent'
-
-    const nextHsv = resetColor === 'transpaent' ? hexToHsv(DEFAULT_COLOR) : hexToHsv(normalizeColor(resetColor)) ||
+    const nextHsv = hexToHsv(DEFAULT_COLOR) 
     hsvRef.current = nextHsv
     setHsv(nextHsv)
-    setHexInput(normalizeColor(resetColor).toUpperCase())
-    onChange(prev => ({ ...prev, [mode]: resetColor }))
+    setHexInput(DEFAULT_COLOR.toUpperCase())
+    onChange(prev => ({ ...prev, [mode]: mode === 'color' ? DEFAULT_COLOR : 'transparent' }))
   }
 
   const handleChangeMode = event => {
