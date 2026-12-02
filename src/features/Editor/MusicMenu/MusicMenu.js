@@ -134,6 +134,14 @@ function MusicMenu({ closeMusicMenu }) {
     }
   }
 
+  const handleGenreChange = (e) => {
+    const nextGenre = e.target.value
+    const updatedSong = generateSongFromSeed(seed, nextGenre)
+    setGenre(nextGenre)
+    setSong(updatedSong)
+    controllerRef.current?.setSong(updatedSong)
+  }
+
   const offClickToClose = event => {
     if (musicMenuRef.current && !musicMenuRef.current.contains(event.target)) {
       closeMusicMenu()
@@ -204,6 +212,17 @@ function MusicMenu({ closeMusicMenu }) {
           
       </div>
 
+      <label style={{ display: 'block', fontSize: '12px', marginBottom: '6px', color: '#555' }}>
+        Dining Vibe / Genre
+        <select value={genre} onChange={handleGenreChange} style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '6px' }}>
+          {GENRES.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.label}
+            </option>
+          ))}
+        </select>
+      </label>
+          
       <button onClick={handleDownloadWav} disabled={isExporting} style={{ width: '100%', padding: '10px', cursor: 'pointer' }}>
         {isExporting ? 'Rendering Loop...' : '⬇ Download 4-Bar Loop (.WAV)'}
       </button>
