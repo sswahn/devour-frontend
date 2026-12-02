@@ -122,5 +122,8 @@ export function hexToHsv(hex) {
 }
 
 export function hsvToHex({ h, s, v, a = 1 }) {
-  return rgbToHex(hsvToRgb(h, s, v), a)
+  return rgbToHex({
+    ...hsvToRgb(h, s, v),
+    a,
+  })
 }
