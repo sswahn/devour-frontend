@@ -151,7 +151,13 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
   }
 
   const handleReset = () => {
+
+    console.log('clicked reset'.)
+    
     const initialColor = color === 'transparent' ? '#663399' : color
+
+    console.log('initialColor: ', initialColor)
+    
     setHsv(() => {
       const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 }
       return rgbToHsv(rgb)
