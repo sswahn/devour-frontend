@@ -1,0 +1,22 @@
+/* Editor Text Stroke Slider */
+
+.textStrokeSlider {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.textStrokeSlider > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 48%;
+}
+
+.textStrokeSlider label {
+  font-size: 18px;
+}
+
+.textStrokeSlider input {
+  width: 100%;
+}
