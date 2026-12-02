@@ -33,7 +33,7 @@ function ColorPicker({ colors = {}, onChange }) {
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(hex)
-    onChange(prev => ({ ...prev, [mode]: value }))
+    onChange(prev => ({ ...prev, [mode]: hex }))
   }
   
   useEffect(() => {
