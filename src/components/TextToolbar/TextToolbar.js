@@ -44,17 +44,12 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
   return (
     <div className={styles.textToolbar}>
       <CaptionTimeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-    
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
 
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown}  />
-
-      {/* Flgged for deletion
-        <FontColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-        <BackgroundColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-      */}
+  
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <TextAlignButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
@@ -64,8 +59,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
           {activeDropdown === 'captionTime' && <CaptionTime start={start} end={end} onChange={onChange} errors={errors} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
-          {/*activeDropdown === 'color' && <ColorPicker color={style.color} onChange={val => setStyle(prev => ({ ...prev, color: val }))} description={'Font Color'} />*/}
-          {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} onChange={setStyle} />}
+          {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} setColors={setStyle} />}
           {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
