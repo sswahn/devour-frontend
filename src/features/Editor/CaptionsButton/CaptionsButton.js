@@ -1,4 +1,5 @@
-import ClosedCaptioningIcon from '../../../components/Icons/ClosedCaptioningIcon/ClosedCaptioningIcon'
+//import ClosedCaptioningIcon from '../../../components/Icons/ClosedCaptioningIcon/ClosedCaptioningIcon'
+import SubtitlesIcon from '../../../components/icons/SubtitlesIcon/SubtitlesIcon'
 import styles from './CaptionsButton.module.css'
 
 function CaptionsButton({ openCaptionsMenu }) {
@@ -12,7 +13,7 @@ function CaptionsButton({ openCaptionsMenu }) {
   
   return (
     <button className={styles.captionsButton} onClick={onClick} type="button" aria-label="open captions menu">
-      <ClosedCaptioningIcon />
+      <SubtitlesIcon />
     </button>
   )
 }
