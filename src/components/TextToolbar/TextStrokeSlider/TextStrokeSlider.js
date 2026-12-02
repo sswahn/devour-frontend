@@ -1,35 +1,44 @@
 import styles from './TextStrokeSlider.module.css'
 
-function TextStrokeSlider() {
+function TextStrokeSlider({ WebkitTextStrokeWidth, setWebkitTextStrokeWidth }) {
+  
+  //  WebkitTextStrokeWidth: '0px',
+  //  WebkitTextStrokeColor: '#FFFFFF' // default to white, let width 0px remove it
+
+  const onChange = event => {
+    
+  }
+  
   return (
     <div className={styles.textStrokeSlider}>
       <div>
-        <label htmlFor="fontSize">
-          {`Font Size: ${fontSize}`}
+        <label htmlFor="WebkitTextStrokeWidth">
+          {`Stroke Width: ${WebkitTextStrokeWidth}`}
         </label>
         <input 
-          id="fontSize"
-          value={parseInt(fontSize)}
+          id="WebkitTextStrokeWidth"
+          name="WebkitTextStrokeWidth" 
+          value={parseInt(WebkitTextStrokeWidth)}
           onChange={onChange} 
           type="range" 
-          name="fontSize" 
-          min="12" 
-          max="48" 
-          aria-valuetext={fontSize} />
+          min="0" 
+          max="10" 
+          step="0.1" 
+          aria-valuetext={WebkitTextStrokeWidth} />
       </div>
       <div>
         <label htmlFor="lineHeight">
-          {`Line Height: ${lineHeight}`}
+          {`Stroke Opacity: ${}`}
         </label>
         <input 
           id="lineHeight"
-          value={parseInt(lineHeight)}
+          value={parseInt()}
           onChange={onChange} 
           type="range" 
           name="lineHeight" 
           min="12" 
           max="48" 
-          aria-valuetext={lineHeight} />
+          aria-valuetext={} />
       </div>
     </div>
   )
