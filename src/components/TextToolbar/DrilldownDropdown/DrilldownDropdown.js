@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import styles from './DrilldownDropdown.module.css';
+import { useState, useRef, useEffect } from 'react'
+import styles from './DrilldownDropdown.module.css'
 
-export default function DrilldownDropdown() {
+function DrilldownDropdown() {
   const [isOpen, setIsOpen] = useState(false)
   const [activePanel, setActivePanel] = useState(null) // null | 'account' | 'settings' | 'help'
   const [menuHeight, setMenuHeight] = useState('auto')
@@ -113,3 +113,5 @@ export default function DrilldownDropdown() {
     </div>
   )
 }
+
+export default DrilldownDropdown
