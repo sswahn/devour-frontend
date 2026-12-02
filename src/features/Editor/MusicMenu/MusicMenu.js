@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { createController, generateSongFromSeed, renderSongToWav } from '../../../utilities/music'
+import { createController, generateSongFromSeed, renderSongToWav, GENRES } from '../../../utilities/music'
 import RightToLineIcon from '../../../components/Icons/RightToLineIcon/RightToLineIcon'
 import LeftToLineIcon from '../../../components/Icons/LeftToLineIcon/LeftToLineIcon'
 import PlayIcon from '../../../components/Icons/PlayIcon/PlayIcon'
