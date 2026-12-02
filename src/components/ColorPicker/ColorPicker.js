@@ -152,7 +152,7 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
 
   const handleReset = () => {
 
-    console.log('clicked reset'.)
+    console.log('clicked reset.')
     
     const initialColor = color === 'transparent' ? '#663399' : color
 
