@@ -16,7 +16,7 @@ const DEFAULT_MODES = [
 function ColorPicker({ colors = {}, onChange }) {
   const [mode, setMode] = useState('color')
 
-  const color = colors[mode] || #663399 // backgroundColor can be transparent, and WebkitTextStrokeColor can be none
+  const color = colors[mode] === 'transparent' ? '#663399' : colors[mode]
 
   const [hsv, setHsv] = useState(() => 
     hexToHsv(normalizeColor(color)) || hexToHsv(DEFAULT_COLOR)
