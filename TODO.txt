@@ -5,6 +5,9 @@ backgroundColor needs to be removable.
 
 make backgroundColor adjustable how much padding, and border radius.
 
+functionality for Editor music feature: 
+  Show Volume, Fade In/Out, Denoise, Detach Audio.
+
 
 For AI code review:
 Look at:
