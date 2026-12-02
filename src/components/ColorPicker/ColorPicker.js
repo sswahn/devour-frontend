@@ -137,7 +137,9 @@ function ColorPicker({ color, onChange, description = 'Color Picker' }) {
 
   const handleHexChange = event => {
     let val = event.target.value
-    if (!val.startsWith('#')) val = '#' + val
+    if (!val.startsWith('#')) {
+      val = '#' + val
+    }
     setHexInput(val.toUpperCase())
 
     const rgb = hexToRgb(val)
@@ -153,14 +155,14 @@ function ColorPicker({ color, onChange, description = 'Color Picker' }) {
   const handleReset = () => {
     const originalColor = description.toLowerCase().includes('background') ? 'transparent' : '#FFFFFF'
     const initialColor = originalColor === 'transparent' ? '#663399' : color
-    setHsv(() => {
-      const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
-      return rgbToHsv(rgb)
-    })
+    const rgb = hexToRgb(initialColor)
+    const hsv = rgbToHsv(rgb)
+    setHsv(hsv)
     setHexInput(() => initialColor.toUpperCase())
     onChange(originalColor)
   }
 
+  // This should be set in state:
   const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
   const pureHueHex = `hsl(${hsv.h}, 100%, 50%)`
 
