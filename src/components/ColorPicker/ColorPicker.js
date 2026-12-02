@@ -4,7 +4,7 @@ import {
   hsvToHex,
   normalizeColor,
   DEFAULT_COLOR,
-} from '../../../utilities/color'
+} from '../../utilities/color'
 import styles from './ColorPicker.module.css'
 
 const DEFAULT_MODES = [
