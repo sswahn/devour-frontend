@@ -13,7 +13,7 @@ function CaptionsButton({ openCaptionsMenu }) {
   
   return (
     <button className={styles.captionsButton} onClick={onClick} type="button" aria-label="open captions menu">
-      <SubtitlesIcon />
+      <SubtitleIcon />
     </button>
   )
 }
