@@ -13,11 +13,7 @@ const DEFAULT_MODES = [
   { id: 'stroke', label: 'Stroke' },
 ]
 
-function ColorPicker({
-  mode = 'font',
-  color = #,
-  onChange,
-}) {
+function ColorPicker({ mode = 'font', color = #663399, onChange }) {
   const color = colors[mode] || DEFAULT_COLOR
 
   const [hsv, setHsv] = useState(() => {
