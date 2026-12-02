@@ -1,10 +1,7 @@
 function TextStrokeIcon({ size = 24 }) { 
-      {/*<svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.2" strokeLinecap="round" strokeLinejoin="round" width={size} height={size} aria-hidden="true">
-      <path d="M4 4h16v4h-3V7h-3.5v10H15v3H9v-3h1.5V7H7v1H4V4z" /> 
-    </svg> */}
   return ( 
-    <svg xmlns="http://w3.org" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 4h16v4.5h-2.5V7h-4v10.5h2V20h-7v-2.5h2V7h-4v1.5H4V4z"/>
+    <svg xmlns="http://w3.org" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" width={size} height={size} >
+      <path vector-effect="non-scaling-stroke" d="M2.5 2.5h11v3h-1.5v-1h-2.5v8h1.5v2h-6v-2h1.5v-8h-2.5v1h-1.5v-3z"/>
     </svg>
   ) 
 } 
