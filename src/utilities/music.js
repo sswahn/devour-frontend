@@ -231,22 +231,20 @@ function scheduleNote(
 }
 
 // 7. Schedule One Step of a Song on Any AudioContext
-function playSongStep(ctx, time, stepIndex, song) {
+function playSongStep(ctx, time, stepIndex, song, destination = ctx.destination) {
   const eighthNoteSec = 60 / song.bpm / 2
   const stepInMeasure = stepIndex % 8
   const chordIndex = Math.floor(stepIndex / 8) % song.chords.length
   const currentChord = song.chords[chordIndex]
   const nextChord = song.chords[(chordIndex + 1) % song.chords.length]
 
-  // A. Electric Piano Chords
   if (song.strumPattern.includes(stepInMeasure)) {
     const dur = stepInMeasure === 0 ? eighthNoteSec * 2.3 : eighthNoteSec * 1.4
     currentChord.forEach((freq) => {
-      scheduleNote(ctx, time, freq, dur, 0.03, 'triangle', song.filterCutoff)
+      scheduleNote(ctx, time, freq, dur, 0.03, 'triangle', song.filterCutoff, destination)
     })
   }
 
-  // B. Dynamic Basslines
   const rootBass = currentChord[0] / 2
   const fifthBass = (currentChord[2] || currentChord[0] * 1.5) / 2
   const thirdBass = currentChord[1] / 2
@@ -254,36 +252,32 @@ function playSongStep(ctx, time, stepIndex, song) {
 
   if (song.bassStyle === 'Two-Beat Bossa') {
     if (stepInMeasure === 0) {
-      scheduleNote(ctx, time, rootBass, eighthNoteSec * 2.8, 0.065, 'sine', 500)
+      scheduleNote(ctx, time, rootBass, eighthNoteSec * 2.8, 0.065, 'sine', 500, destination)
     } else if (stepInMeasure === 4) {
-      scheduleNote(ctx, time, fifthBass, eighthNoteSec * 2.5, 0.055, 'sine', 500)
+      scheduleNote(ctx, time, fifthBass, eighthNoteSec * 2.5, 0.055, 'sine', 500, destination)
     }
   } else if (song.bassStyle === 'Walking Jazz') {
     if (stepInMeasure === 0) {
-      scheduleNote(ctx, time, rootBass, eighthNoteSec * 1.8, 0.065, 'sine', 550)
+      scheduleNote(ctx, time, rootBass, eighthNoteSec * 1.8, 0.065, 'sine', 550, destination)
     } else if (stepInMeasure === 2) {
-      scheduleNote(ctx, time, thirdBass, eighthNoteSec * 1.8, 0.06, 'sine', 550)
+      scheduleNote(ctx, time, thirdBass, eighthNoteSec * 1.8, 0.06, 'sine', 550, destination)
     } else if (stepInMeasure === 4) {
-      scheduleNote(ctx, time, fifthBass, eighthNoteSec * 1.8, 0.06, 'sine', 550)
+      scheduleNote(ctx, time, fifthBass, eighthNoteSec * 1.8, 0.06, 'sine', 550, destination)
     } else if (stepInMeasure === 6) {
-      // Chromatic approach tone into the next chord's root
       const approach = nextRootBass * Math.pow(2, -1 / 12)
-      scheduleNote(ctx, time, approach, eighthNoteSec * 1.8, 0.06, 'sine', 550)
+      scheduleNote(ctx, time, approach, eighthNoteSec * 1.8, 0.06, 'sine', 550, destination)
     }
   } else {
-    // Syncopated Groove
     if (stepInMeasure === 0 || stepInMeasure === 3 || stepInMeasure === 6) {
       const note = stepInMeasure === 3 ? fifthBass : rootBass
-      scheduleNote(ctx, time, note, eighthNoteSec * 1.8, 0.065, 'sine', 500)
+      scheduleNote(ctx, time, note, eighthNoteSec * 1.8, 0.065, 'sine', 500, destination)
     }
   }
 
-  // C. Brushed Shaker Percussion
   if (song.shakerPattern.includes(stepInMeasure)) {
-    scheduleShaker(ctx, time, stepInMeasure === 2 || stepInMeasure === 6)
+    scheduleShaker(ctx, time, stepInMeasure === 2 || stepInMeasure === 6, destination)
   }
 
-  // D. Procedural Melody
   const melodyFreq = song.melodySteps[stepIndex % 32]
   if (melodyFreq) {
     scheduleNote(
@@ -293,7 +287,8 @@ function playSongStep(ctx, time, stepIndex, song) {
       eighthNoteSec * 1.75,
       0.042,
       song.leadWave,
-      song.filterCutoff + 300
+      song.filterCutoff + 300,
+      destination
     )
   }
 }
