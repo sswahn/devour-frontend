@@ -4,6 +4,7 @@ import {
   hsvToHex,
   normalizeColor,
   DEFAULT_COLOR,
+  FALLBACK_COLOR
 } from '../../utilities/color'
 import styles from './ColorPicker.module.css'
 
@@ -16,7 +17,7 @@ const DEFAULT_MODES = [
 function ColorPicker({ colors = {}, onChange }) {
   const [mode, setMode] = useState('color')
 
-  const color = normalizeColor(colors[mode] === 'transparent' ? '#663399' : colors[mode])
+  const color = normalizeColor(colors[mode] === 'transparent' ? FALLBACK_COLOR : colors[mode])
 
   const [hsv, setHsv] = useState(hexToHsv(color) || hexToHsv(DEFAULT_COLOR))
   const [hexInput, setHexInput] = useState(color.toUpperCase())
