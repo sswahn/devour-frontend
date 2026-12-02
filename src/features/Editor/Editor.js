@@ -76,10 +76,10 @@ function Editor({ openCamera, openPublisher }) {
       {/*
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {/*musicMenuIsOpen && 
+      {musicMenuIsOpen && 
         <MusicMenu closeMusicMenu={closeMusicMenu} />
       }
-      {spliceToolMenuIsOpen && 
+      {/*spliceToolMenuIsOpen && 
         <SpliceToolMenu closeSpliceToolMenu={closeSpliceToolMenu} />
       */}
       {captionsMenuIsOpen &&
