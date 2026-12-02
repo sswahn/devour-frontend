@@ -1,12 +1,9 @@
 import styles from './TextStrokeSlider.module.css'
 
-function TextStrokeSlider({ WebkitTextStrokeWidth, setWebkitTextStrokeWidth }) {
+function TextStrokeSlider({ WebkitTextStrokeWidth, WebkitTextStrokeColor, setStyle }) {
   
-  //  WebkitTextStrokeWidth: '0px',
-  //  WebkitTextStrokeColor: '#FFFFFF' // default to white, let width 0px remove it
-
   const onChange = ({ target: { id, value } }) => {
-    setWebkitTextStrokeWidth(prev => ({ ...prev, [id]: value }))
+    setStyle(prev => ({ ...prev, [id]: value }))
   }
   
   return (
@@ -33,7 +30,7 @@ function TextStrokeSlider({ WebkitTextStrokeWidth, setWebkitTextStrokeWidth }) {
         <input 
           id="WebkitTextStrokeColor"
           name="WebkitTextStrokeColor" 
-          value={parseInt(WebkitTextStrokeColor)}
+          value={(parseInt(WebkitTextStrokeColor.slice(-2), 16) / 255).toFixed(2)}
           onChange={onChange} 
           type="range" 
           min="0" 
