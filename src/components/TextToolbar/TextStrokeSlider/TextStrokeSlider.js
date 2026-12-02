@@ -5,8 +5,8 @@ function TextStrokeSlider({ WebkitTextStrokeWidth, setWebkitTextStrokeWidth }) {
   //  WebkitTextStrokeWidth: '0px',
   //  WebkitTextStrokeColor: '#FFFFFF' // default to white, let width 0px remove it
 
-  const onChange = event => {
-    
+  const onChange = ({ target: { id, value } }) => {
+    setWebkitTextStrokeWidth(prev => ({ ...prev, [id]: value }))
   }
   
   return (
@@ -27,18 +27,19 @@ function TextStrokeSlider({ WebkitTextStrokeWidth, setWebkitTextStrokeWidth }) {
           aria-valuetext={WebkitTextStrokeWidth} />
       </div>
       <div>
-        <label htmlFor="lineHeight">
-          {`Stroke Opacity: ${}`}
+        <label htmlFor="WebkitTextStrokeColor">
+          {`Stroke Opacity: ${WebkitTextStrokeColor}`}
         </label>
         <input 
-          id="lineHeight"
-          value={parseInt()}
+          id="WebkitTextStrokeColor"
+          name="WebkitTextStrokeColor" 
+          value={parseInt(WebkitTextStrokeColor)}
           onChange={onChange} 
           type="range" 
-          name="lineHeight" 
-          min="12" 
-          max="48" 
-          aria-valuetext={} />
+          min="0" 
+          max="1" 
+          step="0.01"
+          aria-valuetext={WebkitTextStrokeColor} />
       </div>
     </div>
   )
