@@ -28,15 +28,11 @@ function ColorPicker({ colors = {}, onChange }) {
   const hsvRef = useRef(hsv)
   const isDragging = useRef(false)
 
-  hsvRef.current = hsv // why is this here? flagged for deletion.
-
   const updateColor = nextHsv => {
     const hex = hsvToHex(nextHsv)
-
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(hex)
-
     onChange(prev => ({ ...prev, [mode]: value }))
   }
   
