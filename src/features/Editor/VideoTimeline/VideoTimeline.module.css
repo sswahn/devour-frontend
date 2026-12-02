@@ -8,7 +8,7 @@
   left: 50%;
   position: absolute;
   transform: translateX(-50%);
-  width: calc(100% - 16px);
+  width: 100%;
   z-index: 300;
 }
 

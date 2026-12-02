@@ -1,0 +1,17 @@
+/* TextToolbar Dropdown */
+
+.dropdown {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  left: 50%;
+  min-height: 100px;
+  padding: 8px;
+  position: fixed;
+  transform: translateX(-50%);
+  top: calc(100% + 8px);
+  width: 100%;
+}

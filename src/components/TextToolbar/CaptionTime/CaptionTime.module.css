@@ -1,0 +1,8 @@
+/* Caption Time Inputs */
+
+.captionTime {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  width: 100%;
+}

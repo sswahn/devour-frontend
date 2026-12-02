@@ -1,3 +1,22 @@
-timer must "remember" remaining duration when toggling between camera and editor.
+text stroke needs doing.
 
-use caption overlay, instead of burn in, by default.
+single color picker with modes: bg, font, stroke
+
+make backgroundColor adjustable how much padding, and border radius.
+
+functionality for Editor music feature: 
+  Show Volume, Fade In/Out, Denoise, Detach Audio.
+
+allow rgba alpha values for colors, to create transparency (backgrounds for example)
+
+Text animations, ex. slide from left.
+
+For AI code review:
+Look at:
+
+Security
+Performance
+Logic
+Testing
+Consistancy
+Styling approach

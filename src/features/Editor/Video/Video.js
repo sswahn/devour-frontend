@@ -1,30 +1,18 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import useComposition from '../../../hooks/useComposition'
 import useFootage from '../../../hooks/useFootage'
-import useCaptions from '../../../hooks/useCaptions'
 import { concatenateVideos } from '../../../utilities/videoEditor'
 import LoadingSpinner from '../../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Video.module.css'
 
-function Video({ videoRef, activeCaption }) {
+function Video({ videoRef, setLoading }) {
   const { composition, setComposition } = useComposition()
   const { footage } = useFootage()
-  const { captions } = useCaptions()
   const [source, setSource] = useState(null)
-  const [currentCaption, setCurrentCaption] = useState({})
-  const [loading, setLoading] = useState(false)
 
-  const onTimeUpdate = event => {
-    const { currentTime } = event.currentTarget
-    const matchingCaption = captions.find(caption => {
-      return (currentTime >= Number(caption.start) && currentTime <= Number(caption.end))
-    })
-    setCurrentCaption(prev => {
-      if (matchingCaption?.id === prev?.id) {
-        return prev
-      }
-      return matchingCaption ?? {}
-    })
+  const onClick = event => {
+    const video = event.currentTarget
+    video.paused ? video.play() : video.pause()
   }
 
   const getBlob = async () => {
@@ -70,22 +58,10 @@ function Video({ videoRef, activeCaption }) {
     }
   }, [footage])
 
-    // debug:
-  useEffect(() => {
-    console.log('activeCaption.style: ', activeCaption.style)
-  }, [activeCaption.style])
-
-  // currentCaption figcation should be clicable to open edit/delete form
-  
   return (
-    <figure className={styles.video}>
-      <video id="video-editor" ref={videoRef} src={source} onTimeUpdate={onTimeUpdate} autoPlay playsInline 
-        onError={e => console.error('Video error:', e.currentTarget.error)}
-      />
-      {activeCaption?.text && <figcaption style={activeCaption.style}>{activeCaption.text}</figcaption>}
-      {currentCaption?.text && <figcaption style={currentCaption.style}>{currentCaption.text}</figcaption>}
-      {loading && <LoadingSpinner />}
-    </figure>
+    <video className={styles.video} ref={videoRef} onClick={onClick} src={source} autoPlay playsInline 
+      onError={e => console.error('Video error:', e.currentTarget.error)}
+    />
   )
 }
 

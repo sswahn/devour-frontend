@@ -1,74 +1,95 @@
-import { useState, useRef, useEffect } from 'react'
-import * as config from '../../config'
-import storage from '../../utilities/storage'
+import { useState, useRef } from 'react'
 import TopNav from './TopNav/TopNav'
+import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
 import Video from './Video/Video'
+import LiveCaptions from './LiveCaptions/LiveCaptions'
+import LiveCards from './LiveCards/LiveCards'
+import MusicMenu from './MusicMenu/MusicMenu'
+import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import CaptionsMenu from './CaptionsMenu/CaptionsMenu'
-import CaptionsMenuButton from './CaptionsMenuButton/CaptionsMenuButton'
-import SubmitButton from './SubmitButton/SubmitButton'
+import CardsMenu from './CardsMenu/CardsMenu'
+import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Editor.module.css'
 
+// videoRef.current.playbackRate = 0.5 // 50% speed slow motion
+
 function Editor({ openCamera, openPublisher }) {
-  const [activeCaption, setActiveCaption] = useState(() => 
-    storage.local.get(config.storage.activeCaption) ?? {
-      id: crypto.randomUUID(),
-      text: '',
-      start: '',
-      end: '',
-      style: {
-        backgroundColor: 'transparent',
-        color: '#ffffff',
-        // fontFamily: '',
-        fontSize: 16,
-        fontStyle: 'normal',
-        fontWeight: 'normal',
-        textAlign: 'left',
-        textDecoration: 'none',
-        WebkitTextStrokeWidth: '0px',
-        WebkitTextStrokeColor: 'transparent'
-      }
-    }
-  )
-  const [captionsMenu, setCaptionsMenu] = useState(false)
+  const [musicMenuIsOpen, setMusicMenuIsOpen] = useState(false)
+  const [spliceToolMenuIsOpen, setSpliceToolMenuIsOpen] = useState(false)
+  const [captionsMenuIsOpen, setCaptionsMenuIsOpen] = useState(false)
+  const [cardsMenuIsOpen, setCardsMenuIsOpen] = useState(false)
   const [programmaticPause, setProgrammaticPause] = useState(null)
+  const [loading, setLoading] = useState(false)
   const videoRef = useRef(null)
 
+  // make toggles ?
+  const openMusicMenu = () => {
+    setMusicMenuIsOpen(true)
+  }
+
+  const closeMusicMenu = () => {
+    setMusicMenuIsOpen(false)
+  }
+
+  const openSpliceToolMenu = () => {
+    setSpliceToolMenuIsOpen(true)
+  }
+
+  const closeSpliceToolMenu = () => {
+    setSpliceToolMenuIsOpen(false)
+  }
+
   const openCaptionsMenu = () => {
-    const { currentTime } = videoRef.current
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
-    setCaptionsMenu(true)
-    setActiveCaption(prev => ({ ...prev, 
-      start: currentTime.toFixed(2), 
-      end: (currentTime + 3).toFixed(2) 
-    }))
+    setCaptionsMenuIsOpen(true)
   }
   
   const closeCaptionsMenu = () => {
-    setCaptionsMenu(false)
+    setCaptionsMenuIsOpen(false)
   }
 
-  useEffect(() => {
-    storage.local.set(config.storage.activeCaption, activeCaption)
-  }, [activeCaption])
-  
-  // ultimately might want a <SideNav /> component above <SubmitButton />
-  
+  const openCardsMenu = () => {
+    videoRef.current.pause()
+    setProgrammaticPause(performance.now())
+    setCardsMenuIsOpen(true)
+  }
+
+  const closeCardsMenu = () => {
+    setCardsMenuIsOpen(false)
+  }
+
   return (
-    <section className={styles.editor}>
+    <figure className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
-      {/*captionsMenu &&  */}
-    <CaptionsMenu 
-        activeCaption={activeCaption} 
-        setActiveCaption={setActiveCaption} 
-        closeCaptionsMenu={closeCaptionsMenu}
+      <SideNav 
+        openMusicMenu={openMusicMenu}
+        openSpliceToolMenu={openSpliceToolMenu} 
+        openCardsMenu={openCardsMenu} 
+        openCaptionsMenu={openCaptionsMenu} 
+        openPublisher={openPublisher} 
       />
+      <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
-      <Video videoRef={videoRef} activeCaption={activeCaption} />
-      <CaptionsMenuButton openCaptionsMenu={openCaptionsMenu} />
-      <SubmitButton openPublisher={openPublisher} />
-    </section>
+      <LiveCaptions videoRef={videoRef} />
+      {/*
+        <LiveCards videoRef={videoRef} activeCard={activeCard} />
+      */}
+      {/*musicMenuIsOpen && 
+        <MusicMenu closeMusicMenu={closeMusicMenu} />
+      }
+      {spliceToolMenuIsOpen && 
+        <SpliceToolMenu closeSpliceToolMenu={closeSpliceToolMenu} />
+      */}
+      {captionsMenuIsOpen &&
+        <CaptionsMenu videoRef={videoRef} closeCaptionsMenu={closeCaptionsMenu} />
+      }
+      {/*cardsMenuIsOpen &&
+        <CardsMenu videoRef={videoRef} closeCardsMenu={closeCardsMenu} />
+      */}
+      {loading && <LoadingSpinner />}
+    </figure>
   )
 }
 

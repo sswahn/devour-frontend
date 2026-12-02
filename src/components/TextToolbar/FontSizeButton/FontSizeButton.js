@@ -1,7 +1,7 @@
 import TextHeightIcon from '../../Icons/TextHeightIcon/TextHeightIcon'
 import styles from './FontSizeButton.module.css'
 
-function FontSizeButton({ openDropdown }) {
+function FontSizeButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -9,8 +9,8 @@ function FontSizeButton({ openDropdown }) {
   }
 
   return (
-    <button id="fontSize" className={styles.fontSizeButton} onClick={onClick} type="button" aria-label="font size">
-      <TextHeightIcon />
+    <button id="fontSize" className={`${styles.fontSizeButton} ${activeDropdown === 'fontSize' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="font size">
+      <TextHeightIcon size={16} />
     </button>
   )
 }

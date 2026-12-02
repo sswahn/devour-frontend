@@ -1,26 +1,41 @@
 import styles from './FontSizeSlider.module.css'
 
-function FontSizeSlider({ fontSize, setStyle }) {
+function FontSizeSlider({ fontSize, lineHeight, setStyle }) {
 
-  const onChange = event => {
-    const value = Number(event.target.value)
-    setStyle(prev => ({ ...prev, fontSize: value }))
+  const onChange = ({ target: { id, value} }) => {
+    setStyle(prev => ({ ...prev, [id]: `${value}px` }))
   }
 
   return (
     <div className={styles.fontSizeSlider}>
-      <label htmlFor="font-size-slider">
-        {`Font Size: ${fontSize}px`}
-      </label>
-      <input 
-        id="font-size-slider"
-        value={fontSize}
-        onChange={onChange} 
-        type="range" 
-        name="fontSize" 
-        min="12" 
-        max="48" 
-        aria-valuetext={`${fontSize} pixels`} />
+      <div>
+        <label htmlFor="fontSize">
+          {`Font Size: ${fontSize}`}
+        </label>
+        <input 
+          id="fontSize"
+          value={parseInt(fontSize)}
+          onChange={onChange} 
+          type="range" 
+          name="fontSize" 
+          min="12" 
+          max="48" 
+          aria-valuetext={fontSize} />
+      </div>
+      <div>
+        <label htmlFor="lineHeight">
+          {`Line Height: ${lineHeight}`}
+        </label>
+        <input 
+          id="lineHeight"
+          value={parseInt(lineHeight)}
+          onChange={onChange} 
+          type="range" 
+          name="lineHeight" 
+          min="12" 
+          max="48" 
+          aria-valuetext={lineHeight} />
+      </div>
     </div>
   )
 }

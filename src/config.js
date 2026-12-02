@@ -24,10 +24,18 @@ export const api = {
 
 export const storage = {
   activeCaption: 'activeCaption',
-  composition: 'composition',
+  activeCard: 'activeCard',
   captions: 'captions',
+  cards: 'cards',
+  composition: 'composition',
   footage: 'footage',
-  publisher: 'publisher'
+  publisher: 'publisher',
+  queue: 'queue'
+}
+
+export const field = {
+  location: 'location',
+  description: 'description',
 }
 
 // consider moving to its own config file:
