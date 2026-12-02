@@ -153,7 +153,9 @@ function transposeFreq(freq, semitones) {
 }
 
 // 4. Generate a Diverse Deterministic Song from a Seed
-export function generateSongFromSeed(seed) {
+export function generateSongFromSeed(seed, genre = 'lofi') {
+  const { progressionNames } = GENRE_CONFIGS[genre]
+  
   const rng = createRng(seed)
 
   const key = KEYS[Math.floor(rng() * KEYS.length)]
