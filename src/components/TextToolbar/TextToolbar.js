@@ -10,6 +10,7 @@ import TextAlignButton from './TextAlignButton/TextAlignButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import CaptionTime from './CaptionTime/CaptionTime'
+import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import AlignText from './AlignText/AlignText'
 import ColorPicker from '../ColorPicker/ColorPicker'
@@ -57,6 +58,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
           {activeDropdown === 'captionTime' && <CaptionTime start={start} end={end} onChange={onChange} errors={errors} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
+          {activeDropdown === 'textStroke' && <TextStrokeSlider  />}
           {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} setColors={setStyle} />}
           {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
