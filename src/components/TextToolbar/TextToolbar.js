@@ -51,8 +51,9 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
 
       {/* Flgged for deletion
         <FontColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+        <BackgroundColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       */}
-      <BackgroundColorButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <TextAlignButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
