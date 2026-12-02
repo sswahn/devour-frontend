@@ -19,8 +19,8 @@ import styles from './TextToolbar.module.css'
 
 function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
-  const { color, backgroundColor, WebkitTextStrokeColor } = style
-  
+  const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style
+
   const openDropdown = id => {
     setActiveDropdown(prev => prev === id ? null : id)
   }
