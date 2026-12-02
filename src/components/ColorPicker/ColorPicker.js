@@ -69,7 +69,7 @@ function rgbToHsv({ r, g, b }) {
 function ColorPicker({ color = '#663399', onChange, description = 'Color Picker' }) {
   const [hsv, setHsv] = useState(() => {
     const initialColor = color === 'transparent' ? '#663399' : color
-    const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 }
+    const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
     return rgbToHsv(rgb)
   })
   const [hexInput, setHexInput] = useState(() => {
@@ -159,7 +159,7 @@ function ColorPicker({ color = '#663399', onChange, description = 'Color Picker'
     console.log('initialColor: ', initialColor)
     
     setHsv(() => {
-      const rgb = hexToRgb(initialColor) || { r: 59, g: 130, b: 246 }
+      const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
       return rgbToHsv(rgb)
     })
     setHexInput(() => {
