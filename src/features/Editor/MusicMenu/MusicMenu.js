@@ -11,6 +11,7 @@ const darkMode = true
 function MusicMenu({ closeMusicMenu }) {
   const [seed, setSeed] = useState(101)
   const [song, setSong] = useState(() => generateSongFromSeed(101))
+  const [genre, setGenre] = useState(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const canvasRef = useRef(null)
