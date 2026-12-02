@@ -36,8 +36,8 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
     }
   }, [])
 
-  // still need line spacing; consider: stroke, strikethrough, , bulleted list, numbered list, font family
-  // consolidate text related ui into one dropdown list
+  // consider: strikethrough, , bulleted list, numbered list, font family
+  // consider: drilldownDropdown consolidate text related ui into one dropdown list
   // each list item then opens its respective dropdown (in place), with a back button [<-]
   
   return (
