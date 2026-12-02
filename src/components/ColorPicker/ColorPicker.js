@@ -13,7 +13,7 @@ const DEFAULT_MODES = [
   { id: 'WebkitTextStrokeColor', label: 'Stroke' },
 ]
 
-function ColorPicker({ colors = {}, onChange }) {
+function ColorPicker({ colors = {}, setColors }) {
   const [mode, setMode] = useState('color')
 
   const color = colors[mode] === 'transparent' ? FALLBACK_COLOR : colors[mode]
@@ -24,12 +24,26 @@ function ColorPicker({ colors = {}, onChange }) {
   const hsvRef = useRef(hsv)
   const isDragging = useRef(false)
 
+  const handleSetColors = value => {
+    switch (mode) {
+      case 'color':
+        return setColors(prev => ({ ...prev, color: value }))
+      case 'backgroundColor':
+        return setColors(prev => ({ ...prev, backgroundColor: value }))
+      case 'WebkitTextStrokeColor':
+        return setColors(prev => ({ ...prev, 
+          WebkitTextStrokeColor: value, 
+          WebkitTextStrokeWidth: value === 'transparent' ? '0px' : '2px', 
+        }))
+    }
+  }
+  
   const updateColor = nextHsv => {
     const hex = hsvToHex(nextHsv)
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(hex)
-    onChange(prev => ({ ...prev, [mode]: hex }))
+    handleSetColors(hex)
   }
   
   useEffect(() => {
@@ -67,19 +81,16 @@ function ColorPicker({ colors = {}, onChange }) {
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', handlePointerUp)
     }
-  }, [mode, onChange])
+  }, [mode])
 
   const handlePointerDown = event => {
     if (!swatchRef.current) {
       return
     }
-
     isDragging.current = true
-
     const rect = swatchRef.current.getBoundingClientRect()
     const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width))
     const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height))
-
     updateColor({
       ...hsvRef.current,
       s: Math.round((x / rect.width) * 100),
@@ -108,7 +119,7 @@ function ColorPicker({ colors = {}, onChange }) {
     }
     hsvRef.current = nextHsv
     setHsv(nextHsv)
-    onChange(prev => ({ ...prev, [mode]: value }))
+    handleSetColors(value)
   }
 
   const handleReset = () => {
@@ -116,7 +127,7 @@ function ColorPicker({ colors = {}, onChange }) {
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(DEFAULT_COLOR.toUpperCase())
-    onChange(prev => ({ ...prev, [mode]: mode === 'color' ? DEFAULT_COLOR : 'transparent' }))
+    handleSetColors(mode === 'color' ? DEFAULT_COLOR : 'transparent')
   }
 
   const handleChangeMode = event => {
