@@ -1,5 +1,5 @@
 //import ClosedCaptioningIcon from '../../../components/Icons/ClosedCaptioningIcon/ClosedCaptioningIcon'
-import SubtitlesIcon from '../../../components/icons/SubtitlesIcon/SubtitlesIcon'
+import SubtitleIcon from '../../../components/icons/SubtitleIcon/SubtitleIcon'
 import styles from './CaptionsButton.module.css'
 
 function CaptionsButton({ openCaptionsMenu }) {
