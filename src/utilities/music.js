@@ -198,7 +198,16 @@ function scheduleShaker(ctx, time, accent, destination = ctx.destination) {
 }
 
 // 6. Pitched Note Synthesis Helper
-function scheduleNote(ctx, time, freq, duration, maxVolume, waveType, cutoff) {
+function scheduleNote(
+  ctx,
+  time,
+  freq,
+  duration,
+  maxVolume,
+  waveType,
+  cutoff,
+  destination = ctx.destination
+) {
   const osc = ctx.createOscillator()
   const filter = ctx.createBiquadFilter()
   const gainNode = ctx.createGain()
@@ -215,7 +224,7 @@ function scheduleNote(ctx, time, freq, duration, maxVolume, waveType, cutoff) {
 
   osc.connect(filter)
   filter.connect(gainNode)
-  gainNode.connect(ctx.destination)
+  gainNode.connect(destination)
 
   osc.start(time)
   osc.stop(time + duration)
