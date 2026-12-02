@@ -1,4 +1,4 @@
-import { hexToRgb, rgbToHex } from '../../utilities/color'
+import { hexToRgb, rgbToHex } from '../../../utilities/color'
 import styles from './TextStrokeSlider.module.css'
 
 function TextStrokeSlider({ WebkitTextStrokeWidth, WebkitTextStrokeColor, setStyle }) {
