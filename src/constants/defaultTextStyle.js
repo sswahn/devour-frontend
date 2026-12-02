@@ -13,5 +13,5 @@ export const DEFAULT_TEXT_STYLE = {
   textAlign: 'left',
   textDecoration: 'none',
   WebkitTextStrokeWidth: '0px',
-  WebkitTextStrokeColor: 'transparent'
+  WebkitTextStrokeColor: '#FFFFFF'
 }
