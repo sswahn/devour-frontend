@@ -1,3 +1,62 @@
+export const GENRES = [
+  { id: 'lofi', label: 'Lofi' },
+  { id: 'jazz', label: 'Jazz' },
+  { id: 'classical', label: 'Classical' },
+  { id: 'bossa', label: 'Bossa Nova' },
+  { id: 'ambient', label: 'Warm Ambient' },
+  { id: 'downtempo', label: 'Soft Downtempo' },
+]
+
+const GENRE_CONFIGS = {
+  lofi: {
+    bpmRange: [74, 92],
+    leadWaves: ['triangle', 'sine'],
+    filterRange: [600, 1050],
+    bassStyles: ['Syncopated Groove', 'Two-Beat Bossa'],
+    progressionNames: ['Sunday Lobby 2-5-1', 'Midnight Minor Bossa', 'Velvet Ascent'],
+    noteDensityRange: [0.35, 0.58],
+  },
+  jazz: {
+    bpmRange: [92, 124],
+    leadWaves: ['sine', 'triangle'],
+    filterRange: [800, 1400],
+    bassStyles: ['Walking Jazz', 'Two-Beat Bossa'],
+    progressionNames: ['Sunday Lobby 2-5-1', 'Skyline Lounge', 'Classic Bossa'],
+    noteDensityRange: [0.45, 0.72],
+  },
+  classical: {
+    bpmRange: [66, 90],
+    leadWaves: ['sine'],
+    filterRange: [700, 1200],
+    bassStyles: ['Two-Beat Bossa'],
+    progressionNames: ['Skyline Lounge', 'Velvet Ascent', 'Tropical Atrium'],
+    noteDensityRange: [0.3, 0.52],
+  },
+  bossa: {
+    bpmRange: [96, 118],
+    leadWaves: ['triangle', 'sine'],
+    filterRange: [850, 1350],
+    bassStyles: ['Two-Beat Bossa', 'Syncopated Groove'],
+    progressionNames: ['Classic Bossa', 'Midnight Minor Bossa', 'Tropical Atrium'],
+    noteDensityRange: [0.4, 0.65],
+  },
+  ambient: {
+    bpmRange: [64, 82],
+    leadWaves: ['sine'],
+    filterRange: [550, 900],
+    bassStyles: ['Two-Beat Bossa'],
+    progressionNames: ['Velvet Ascent', 'Skyline Lounge'],
+    noteDensityRange: [0.22, 0.42],
+  },
+  downtempo: {
+    bpmRange: [88, 108],
+    leadWaves: ['triangle'],
+    filterRange: [750, 1250],
+    bassStyles: ['Syncopated Groove', 'Walking Jazz'],
+    progressionNames: ['Midnight Minor Bossa', 'Velvet Ascent', 'Classic Bossa'],
+    noteDensityRange: [0.38, 0.62],
+  },
+}
 
 // 1. Deterministic Pseudorandom Number Generator (Mulberry32)
 function createRng(seed) {
