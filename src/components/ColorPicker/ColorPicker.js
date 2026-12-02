@@ -64,15 +64,9 @@ function ColorPicker({
 
       const rect = swatchRef.current.getBoundingClientRect()
 
-      const x = Math.max(
-        0,
-        Math.min(event.clientX - rect.left, rect.width)
-      )
+      const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width))
 
-      const y = Math.max(
-        0,
-        Math.min(event.clientY - rect.top, rect.height)
-      )
+      const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height))
 
       const nextHsv = {
         ...hsvRef.current,
@@ -105,15 +99,9 @@ function ColorPicker({
 
     const rect = swatchRef.current.getBoundingClientRect()
 
-    const x = Math.max(
-      0,
-      Math.min(event.clientX - rect.left, rect.width)
-    )
+    const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width))
 
-    const y = Math.max(
-      0,
-      Math.min(event.clientY - rect.top, rect.height)
-    )
+    const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height))
 
     updateColor({
       ...hsvRef.current,
@@ -160,14 +148,11 @@ function ColorPicker({
   }
 
   const handleReset = () => {
-    const resetColor =
-      mode === 'background'
-        ? 'transparent'
-        : DEFAULT_COLOR
+    const resetColor = mode === 'background'
+      ? 'transparent'
+      : DEFAULT_COLOR
 
-    const nextHsv =
-      hexToHsv(normalizeColor(resetColor)) ||
-      hexToHsv(DEFAULT_COLOR)
+    const nextHsv = hexToHsv(normalizeColor(resetColor)) || hexToHsv(DEFAULT_COLOR)
 
     hsvRef.current = nextHsv
     setHsv(nextHsv)
@@ -178,9 +163,7 @@ function ColorPicker({
 
   const currentHex = hsvToHex(hsv)
   const hueColor = `hsl(${hsv.h}, 100%, 50%)`
-
-  const selectedMode =
-    modes.find(item => item.id === mode) || modes[0]
+  const selectedMode = modes.find(item => item.id === mode) || modes[0]
 
   return (
     <div className={styles.colorPicker}>
@@ -188,14 +171,7 @@ function ColorPicker({
         <div className={styles.description}>
           {selectedMode?.label}
         </div>
-
-        <select
-          className={styles.mode}
-          value={mode}
-          onChange={event =>
-            onModeChange?.(event.target.value)
-          }
-        >
+        <select className={styles.mode} value={mode} onChange={event => onModeChange?.(event.target.value)}>
           {modes.map(item => (
             <option key={item.id} value={item.id}>
               {item.label}
@@ -204,25 +180,14 @@ function ColorPicker({
         </select>
       </div>
 
-      <div
-        ref={swatchRef}
-        className={styles.swatch}
-        onPointerDown={handlePointerDown}
-        style={{
-          backgroundColor: hueColor,
-        }}
-      >
+      <div ref={swatchRef} className={styles.swatch} onPointerDown={handlePointerDown} style={{backgroundColor: hueColor}}>
         <div className={styles.swatchWhite} />
         <div className={styles.swatchBlack} />
-
-        <div
-          className={styles.thumb}
-          style={{
-            left: `${hsv.s}%`,
-            top: `${100 - hsv.v}%`,
-            backgroundColor: currentHex,
-          }}
-        />
+        <div className={styles.thumb} style={{
+          left: `${hsv.s}%`,
+          top: `${100 - hsv.v}%`,
+          backgroundColor: currentHex,
+        }} />
       </div>
 
       <div className={styles.sliderGroup}>
@@ -246,13 +211,7 @@ function ColorPicker({
           <span>Opacity</span>
           <span>{Math.round(hsv.a * 100)}%</span>
         </div>
-
-        <div
-          className={styles.alphaSlider}
-          style={{
-            '--alpha-color': currentHex,
-          }}
-        >
+        <div className={styles.alphaSlider} style={{'--alpha-color': currentHex}}>
           <input
             className={styles.sliderAlpha}
             type="range"
@@ -266,13 +225,7 @@ function ColorPicker({
       </div>
 
       <div className={styles.controls}>
-        <div
-          className={styles.preview}
-          style={{
-            backgroundColor: currentHex,
-          }}
-        />
-
+        <div className={styles.preview} style={{backgroundColor: currentHex}} />
         <input
           className={styles.input}
           type="text"
@@ -281,12 +234,7 @@ function ColorPicker({
           maxLength={9}
           placeholder="#000000"
         />
-
-        <button
-          type="button"
-          className={styles.btn}
-          onClick={handleReset}
-        >
+        <button className={styles.btn} onClick={handleReset} type="button">
           Reset
         </button>
       </div>
