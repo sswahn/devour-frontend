@@ -151,7 +151,7 @@ function ColorPicker({ color, onChange, description = 'Color Picker' }) {
   }
 
   const handleReset = () => {
-    onChange(description.includes('background') ? 'transparent', '#FFFFFF')
+    onChange(description.includes('background') ? 'transparent' : '#FFFFFF')
   }
 
   const currentHex = rgbToHex(hsvToRgb(hsv.h, hsv.s, hsv.v))
