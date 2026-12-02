@@ -15,10 +15,8 @@ const DEFAULT_MODES = [
 
 function ColorPicker({
   mode = 'font',
-  modes = DEFAULT_MODES,
-  colors = {},
-  onModeChange,
-  onColorChange,
+  color = #,
+  onChange,
 }) {
   const color = colors[mode] || DEFAULT_COLOR
 
