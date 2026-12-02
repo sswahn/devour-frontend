@@ -1,7 +1,6 @@
 text stroke needs doing.
 
-backgroundColor needs to be removable.
- - remove the copy button.
+single color picker with modes: bg, font, stroke
 
 make backgroundColor adjustable how much padding, and border radius.
 
