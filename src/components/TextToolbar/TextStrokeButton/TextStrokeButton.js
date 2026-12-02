@@ -1,4 +1,4 @@
-import TextStrokeIcon from '../../Icons/TextStrokeIcon/TextStrokeIcon'
+import TextStrokeIcon from '../../icons/TextStrokeIcon/TextStrokeIcon'
 import styles from './TextStrokeButton.module.css'
 
 function TextStrokeButton() {
