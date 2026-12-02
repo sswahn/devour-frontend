@@ -15,7 +15,7 @@ function TextStrokeSlider({ WebkitTextStrokeWidth, WebkitTextStrokeColor, setSty
       return
     }
 
-    setStyle(prev => ({ ...prev, [id]: rgbToHex({ ...color, a: Number(value), }) }))
+    setStyle(prev => ({ ...prev, [id]: rgbToHex({ ...color, a: Number(value) }) }))
   }
 
   return (
