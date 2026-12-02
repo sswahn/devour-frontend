@@ -8,9 +8,9 @@ import {
 import styles from './ColorPicker.module.css'
 
 const DEFAULT_MODES = [
-  { id: 'color', label: 'Font' },
-  { id: 'backgroundColor', label: 'Background' },
-  { id: 'WebkitTextStrokeColor', label: 'Stroke' },
+  { id: 'color', label: 'Font Color' },
+  { id: 'backgroundColor', label: 'Background Color' },
+  { id: 'WebkitTextStrokeColor', label: 'Stroke Color' },
 ]
 
 function ColorPicker({ colors = {}, setColors }) {
