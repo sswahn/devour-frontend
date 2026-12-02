@@ -46,9 +46,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
-
-      <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown}  />
-  
+      <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <TextAlignButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
