@@ -124,7 +124,3 @@ export function hexToHsv(hex) {
 export function hsvToHex({ h, s, v, a = 1 }) {
   return rgbToHex(hsvToRgb(h, s, v), a)
 }
-
-export function normalizeColor(color) {
-  return color === 'transparent' ? FALLBACK_COLOR : color
-}
