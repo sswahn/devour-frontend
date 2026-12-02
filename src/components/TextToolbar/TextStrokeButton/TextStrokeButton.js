@@ -14,7 +14,7 @@ function TextStrokeButton({ openDropdown }) {
 
   return (
     <button id="textStroke" className={styles.textStrokeButton} onClick={onClick} type="button" arial-label="text stroke">
-      <TextStrokeIcon size={16} />
+      <TextStrokeIcon />
     </button>
   )
 }
