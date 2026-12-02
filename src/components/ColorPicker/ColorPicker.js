@@ -16,14 +16,10 @@ const DEFAULT_MODES = [
 function ColorPicker({ colors = {}, onChange }) {
   const [mode, setMode] = useState('color')
 
-  const color = colors[mode] === 'transparent' ? '#663399' : colors[mode]
+  const color = normalizeColor(colors[mode] === 'transparent' ? '#663399' : colors[mode])
 
-  const [hsv, setHsv] = useState(() => 
-    hexToHsv(normalizeColor(color)) || hexToHsv(DEFAULT_COLOR)
-  )
-  const [hexInput, setHexInput] = useState(() =>
-    normalizeColor(color).toUpperCase()
-  )
+  const [hsv, setHsv] = useState(hexToHsv(color) || hexToHsv(DEFAULT_COLOR))
+  const [hexInput, setHexInput] = useState(color.toUpperCase())
   const swatchRef = useRef(null)
   const hsvRef = useRef(hsv)
   const isDragging = useRef(false)
