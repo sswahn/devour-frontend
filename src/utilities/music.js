@@ -175,7 +175,7 @@ function getNoiseBuffer(ctx) {
   return buffer
 }
 
-function scheduleShaker(ctx, time, accent) {
+function scheduleShaker(ctx, time, accent, destination = ctx.destination) {
   const noise = ctx.createBufferSource()
   noise.buffer = getNoiseBuffer(ctx)
 
@@ -191,7 +191,7 @@ function scheduleShaker(ctx, time, accent) {
 
   noise.connect(filter)
   filter.connect(gain)
-  gain.connect(ctx.destination)
+  gain.connect(destination)
 
   noise.start(time)
   noise.stop(time + 0.06)
