@@ -113,8 +113,9 @@ function ColorPicker({ colors = {}, onChange }) {
   }
 
   const handleReset = () => {
-    const resetColor = mode === 'backgroundColor' ? 'transparent' : DEFAULT_COLOR
-    const nextHsv = hexToHsv(normalizeColor(resetColor)) || hexToHsv(DEFAULT_COLOR)
+    const resetColor = mode === 'color' ? DEFAULT_COLOR : 'transparent'
+
+    const nextHsv = resetColor === 'transpaent' ? hexToHsv(DEFAULT_COLOR) : hexToHsv(normalizeColor(resetColor)) ||
     hsvRef.current = nextHsv
     setHsv(nextHsv)
     setHexInput(normalizeColor(resetColor).toUpperCase())
