@@ -66,7 +66,8 @@ function rgbToHsv({ r, g, b }) {
 }
 
 // --- Main Component ---
-function ColorPicker({ color = '#663399', onChange, description = 'Color Picker' }) {
+function ColorPicker({ color,// = '#663399', 
+                      onChange, description = 'Color Picker' }) {
   const [hsv, setHsv] = useState(() => {
     const initialColor = color === 'transparent' ? '#663399' : color
     const rgb = hexToRgb(initialColor) || { r: 102, g: 51, b: 153 }
