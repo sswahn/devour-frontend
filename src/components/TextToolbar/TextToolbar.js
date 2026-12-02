@@ -20,7 +20,8 @@ import styles from './TextToolbar.module.css'
 
 function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
-
+  const { color, backgroundColor, WebkitTextStrokeColor } = style
+  
   const openDropdown = id => {
     setActiveDropdown(prev => prev === id ? null : id)
   }
@@ -64,7 +65,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {/*activeDropdown === 'color' && <ColorPicker color={style.color} onChange={val => setStyle(prev => ({ ...prev, color: val }))} description={'Font Color'} />*/}
-          {activeDropdown === 'colorPicker' && <ColorPicker colors={{color: style.color, backgroundColor: style.backgroundColor, }} onChange={setStyle} />}
+          {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} onChange={setStyle} />}
           {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
