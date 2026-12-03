@@ -70,3 +70,44 @@ export function createValidator(schema, { failFast = false } = {}) {
     return data;
   };
 }
+
+
+
+import { createValidator, rules, optional, ValidationError } from "./validator.js";
+
+const validateOrder = createValidator({
+  customerEmail: [rules.required(), rules.isEmail()],
+  quantity: [rules.required(), rules.isNumber(), rules.min(1)],
+  tier: [rules.required(), rules.oneOf(["standard", "express"])],
+  promoCode: [optional(rules.minLength(5))],
+});
+
+// 1. Valid input returns the clean data object
+const order = validateOrder({
+  customerEmail: "alex@example.com",
+  quantity: 2,
+  tier: "express",
+});
+
+// 2. Invalid input throws ValidationError with all field errors
+try {
+  validateOrder({
+    customerEmail: "not-an-email",
+    quantity: 0,
+    tier: "overnight",
+    promoCode: "HI",
+  });
+} catch (err) {
+  if (err instanceof ValidationError) {
+    console.log(err.errors);
+    /*
+    {
+      customerEmail: ["Invalid email address"],
+      quantity: ["Must be at least 1"],
+      tier: ["Must be one of: standard, express"],
+      promoCode: ["Must be at least 5 characters"]
+    }
+    */
+  }
+}
+
