@@ -1,7 +1,18 @@
-const createValidationError = errors => {
-  return Object.assign(new Error('Validation failed.'), {
+/* Example usage:
+
+const text = validator(some.text, field, {
+  isString: true,
+  minLength: 2,
+  maxLength: 200,
+  required: true
+})
+
+*/
+
+const createValidationError = (field, message) => {
+  return Object.assign(new Error(message), {
     name: 'ValidationError',
-    errors
+    field
   })
 }
 
@@ -27,7 +38,7 @@ const errorMessages = {
   pattern: () => 'Value does not match the required format.',
 }
 
-export const validator = (value, schema) => {
+export const validator = (value, field, schema) => {
   const errors = []
 
   for (const [ruleKey, ruleValue] of Object.entries(schema)) {
@@ -43,30 +54,8 @@ export const validator = (value, schema) => {
       const message = errorMessages[ruleKey] 
         ? errorMessages[ruleKey](ruleValue) 
         : `Failed validation: ${ruleKey}`
-      errors.push({
-        rule: ruleKey,
-        message
-      })
+      throw createValidationError(field, message)
     }
   }
-
-  if (errors.length) {
-    throw createValidationError(errors) // this needs attention/rework
-  }
-
   return value
 }
-
-/* Example usage:
-const text = validator(some.text, field, {
-  text: {
-    isString: true,
-    minLength: 2,
-    maxLength: 200,
-    required: true
-  }
-})
-*/
-
-
-
