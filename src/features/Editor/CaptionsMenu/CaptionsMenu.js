@@ -11,8 +11,6 @@ import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './CaptionsMenu.module.css'
 
-
-
 // function Menu({ videoRef, closeMenu }) {
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
