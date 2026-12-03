@@ -5,7 +5,6 @@ const createValidationError = (field, message) =>
     field
   })
 
-// Instantiated once at module scope for maximum performance
 const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 const getGraphemeLength = value =>
