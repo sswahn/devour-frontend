@@ -7,6 +7,7 @@ import * as config from '../../../config'
 import { errorHandler } from '../../../utilities/errorHandler'
 import storage from '../../../utilities/storage'
 import validate from '../../../utilities/validate'
+import validator from '../../../utilities/validator'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './CaptionsMenu.module.css'
@@ -121,20 +122,29 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption) // validation needs rework to onchange
-      const text = validator({ 
-        value: activeCaption.text.trim(),
-        field: 'text',
+      const text = validator(activeCaption.text.trim(), 'text', {
         isString: true,
         minLength: 2,
         maxLength: 200,
         required: true
       })
-      // const text = activeCaption.text.trim()
+      const start = validator(activeCaption.start, 'start', {
+        isNumber: true,
+        minLength: 2,
+        maxLength: 6,
+        required: true
+      })
+      const end = validator(activeCaption.start, 'end', {
+        isNumber: true,
+        minLength: 2,
+        maxLength: 6,
+        required: true
+      })
       createCaption({
         id: activeCaption.id,
-        text: validate.caption.text(text), // text and segments should hold same value
-        start: validate.caption.start(activeCaption.start), // validate number here dont create, .toFixed is unnecessary here
-        end: validate.caption.end(activeCaption.end), // same here
+        text,
+        start, // validate number here dont create, .toFixed is unnecessary here
+        end, // same here
         style: activeCaption.style,
         segments: normalizeSegments(text, activeCaption.segments)
       })
