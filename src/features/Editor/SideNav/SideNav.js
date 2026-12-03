@@ -5,20 +5,14 @@ import CaptionsButton from '../CaptionsButton/CaptionsButton'
 import PublisherButton from '../PublisherButton/PublisherButton'
 import styles from './SideNav.module.css'
 
-function SideNav({ 
-  openMusicMenu, 
-  openSpliceToolMenu, 
-  openCardsMenu, 
-  openCaptionsMenu, 
-  openPublisher 
-}) {
+function SideNav({ openMenu }) {
   return (
     <nav className={styles.sideNav} aria-label="editor actions">
-      <MusicButton openMusicMenu={openMusicMenu} />
-      <SpliceToolButton openSpliceToolMenu={openSpliceToolMenu} />
-      <CardsButton openCardsMenu={openCardsMenu} />
-      <CaptionsButton openCaptionsMenu={openCaptionsMenu} />
-      <PublisherButton openPublisher={openPublisher} />
+      <MusicButton openMenu={openMenu} />
+      <SpliceToolButton openMenu={openMenu} />
+      <CardsButton openMenu={openMenu} />
+      <CaptionsButton openMenu={openMenu} />
+      <PublisherButton openMenu={openMenu} />
     </nav>
   )
 }
