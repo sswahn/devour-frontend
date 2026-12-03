@@ -29,11 +29,11 @@ const rules = {
 
   minLength: (value, min) =>
     typeof value === 'string' &&
-    value.length >= min,
+    getGraphemeLength(value).length >= min,
 
   maxLength: (value, max) =>
     typeof value === 'string' &&
-    value.length <= max,
+    getGraphemeLength(value).length <= max,
 
   minDigits: (value, min) =>
     Number.isFinite(value) &&
