@@ -1,3 +1,4 @@
+const createValidationError = (field, message) => Object.assign(new Error(message), { name: "ValidationError", field })
 
 
 const rules = {
