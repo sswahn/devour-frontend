@@ -21,19 +21,6 @@ function SpliceToolMenu() {
       errorHandler(errors, setErrors)
     }
   }
-
-  const offClickToClose = event => {
-    if (spliceToolRef.current && !spliceToolRef.current.contains(event.target)) {
-      closeSpliceToolMenu()
-    }
-  }
-
-  useEffect(() => {
-    document.addEventListener('click', offClickToClose)
-    return () => {
-      document.removeEventListener('click', offClickToClose)
-    }
-  }, [offClickToClose])
   
   // reqires a new ffmpeg function
   // getting a segment of the blob via start/end time
