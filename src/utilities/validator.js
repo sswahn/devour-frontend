@@ -6,7 +6,7 @@ const createValidationError = errors => {
 }
 
 const rules = {
-  required: value => value !== undefined && value !== null && String(value).trim() !== '',
+  required: (value, isRequired) => !isRequired || value !== undefined && value !== null && String(value).trim() !== '',
   isString: value => typeof value === 'string',
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
   isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
