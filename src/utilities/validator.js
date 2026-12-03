@@ -59,10 +59,12 @@ export const validator = (value, schema) => {
 
 /* Example usage:
 const text = validator(some.text, {
-  isNumber: true,
-  minLength: 2,
-  maxLength: 200,
-  required: true
+  text: {
+    isString: true,
+    minLength: 2,
+    maxLength: 200,
+    required: true
+  }
 })
 */
 
