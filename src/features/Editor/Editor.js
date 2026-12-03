@@ -24,7 +24,7 @@ function Editor({ openCamera, openPublisher }) {
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
-    setActiveDropdown(prev => prev === id ? null : id)
+    setActiveMenu(prev => prev === id ? null : id)
   }
 
   const offClickToClose = event => {
