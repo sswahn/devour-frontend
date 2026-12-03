@@ -18,7 +18,7 @@ function Editor({ openCamera, openPublisher }) {
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
-  const editorRef = useRef(null)
+  const menuRef = useRef(null)
   const videoRef = useRef(null)
 
   const openMenu = id => {
@@ -27,9 +27,13 @@ function Editor({ openCamera, openPublisher }) {
     setActiveMenu(prev => prev === id ? null : id)
   }
 
+  const closeMenu = () => {
+    setActiveMenu(null)
+  }
+
   const offClickToClose = event => {
-    if (editorRef.current && !editorRef.current.contains(event.target)) {
-      // close()
+    if (menuRef.current && !menuRef.current.contains(event.target)) {
+      closeMenu()
     }
   }
 
@@ -41,7 +45,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   return (
-    <figure ref={editorRef} className={styles.editor}>
+    <figure className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
       <SideNav openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
@@ -50,11 +54,13 @@ function Editor({ openCamera, openPublisher }) {
       {/*
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {activeMenu === 'musicMenu' && <MusicMenu />}
-      {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-      {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
-      {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
-      {activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />}
+      {activeMenu !== null && <div ref={menuRef}>
+        {activeMenu === 'musicMenu' && <MusicMenu />}
+        {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
+        {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
+        {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
+        {activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />}
+      </div>}
       {loading && <LoadingSpinner />}
     </figure>
   )
