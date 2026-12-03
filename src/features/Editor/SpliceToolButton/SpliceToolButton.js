@@ -1,15 +1,15 @@
 import ScissorsIcon from '../../../components/Icons/ScissorsIcon/ScissorsIcon'
 import styles from './SpliceToolButton.module.css'
 
-function SpliceToolButton({ openSpliceToolMenu }) {
+function SpliceToolButton({ openMenu }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    openSpliceToolMenu()
+    openMenu(event.target.id)
   }
 
   return (
-    <button className={styles.spliceToolButton} onClick={onClick} type="button" aria-label="open splice tool">
+    <button id="spliceToolMenu" className={styles.spliceToolButton} onClick={onClick} type="button" aria-label="open splice tool">
       <ScissorsIcon />
     </button>
   )
