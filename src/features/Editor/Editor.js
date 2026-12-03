@@ -24,6 +24,10 @@ function Editor({ openCamera, openPublisher }) {
   const videoRef = useRef(null)
 
 
+  const openMenu = id => {
+    setActiveDropdown(prev => prev === id ? null : id)
+  }
+
   const openCaptionsMenu = () => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
@@ -53,13 +57,7 @@ function Editor({ openCamera, openPublisher }) {
   return (
     <figure ref={editorRef} className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
-      <SideNav 
-        openMusicMenu={openMusicMenu}
-        openSpliceToolMenu={openSpliceToolMenu} 
-        openCardsMenu={openCardsMenu} 
-        openCaptionsMenu={openCaptionsMenu} 
-        openPublisher={openPublisher} 
-      />
+      <SideNav openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
       <LiveCaptions videoRef={videoRef} />
