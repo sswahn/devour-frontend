@@ -130,14 +130,14 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       })
       const start = validator(activeCaption.start, 'start', {
         isNumber: true,
-        minLength: 2,
-        maxLength: 6,
+        minDigits: 2,
+        maxDigits: 6,
         required: true
       })
       const end = validator(activeCaption.start, 'end', {
         isNumber: true,
-        minLength: 2,
-        maxLength: 6,
+        minDigits: 2,
+        maxDigits: 6,
         required: true
       })
       createCaption({
