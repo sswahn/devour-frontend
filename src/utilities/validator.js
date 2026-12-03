@@ -24,7 +24,7 @@ const rules = {
   minLength: (value, min) => value && String(value).length >= min,
   maxLength: (value, max) => value && String(value).length <= max,
   required: (value, isRequired) => !isRequired || (value !== undefined && value !== null && String(value).trim() !== ''),
-  pattern: (value, regex) => typeof value === 'string' && regex.test(value),
+  pattern: (value, regex) => typeof value === 'string' && new RegExp(regex.source, regex.flags.replace(/[gy]/g, '')).test(value),
 }
 
 const errorMessages = {
