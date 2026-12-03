@@ -26,7 +26,7 @@ function Editor({ openCamera, openPublisher }) {
   // make toggles ?
   const openMusicMenu = () => {
 
-    console.log('musicMenuIsOpen: ', musicMenuIsOpen)
+    console.log('openMusicMenu clicked.')
     
     setMusicMenuIsOpen(true)
   }
@@ -79,9 +79,9 @@ function Editor({ openCamera, openPublisher }) {
       {/*
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {/* musicMenuIsOpen &&  */}
+      {musicMenuIsOpen &&  
         <MusicMenu closeMusicMenu={closeMusicMenu} />
-      
+      }
       {/*spliceToolMenuIsOpen && 
         <SpliceToolMenu closeSpliceToolMenu={closeSpliceToolMenu} />
       */}
