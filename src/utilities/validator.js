@@ -6,13 +6,14 @@ const createValidationError = errors => {
 }
 
 const rules = {
-  required: (value, isRequired) => !isRequired || (value && String(value).trim() !== ''),
   isString: value => typeof value === 'string',
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
   isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
   isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
   minLength: (value, min) => value && String(value).length >= min,
   maxLength: (value, max) => value && String(value).length <= max,
+  required: (value, isRequired) => !isRequired || (value && String(value).trim() !== ''),
+  pattern: (value, regex) => typeof value === 'string' && regex.test(value),
 }
 
 const errorMessages = {
@@ -20,8 +21,10 @@ const errorMessages = {
   isNumber: () => 'Value must be a valid number.',
   isString: () => 'Value must be a string.',
   isEmail: () => 'Value must be a valid email.',
+  isPhone: () => 'Value must be a valid phone number.',
   minLength: (min) => `Must be at least ${min} characters.`,
   maxLength: (max) => `Must be no more than ${max} characters.`,
+  pattern: () => 'Value does not match the required format.',
 }
 
 export const validator = (value, schema) => {
