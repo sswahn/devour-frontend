@@ -15,10 +15,10 @@ const rules = {
   
   isNumber: value => Number.isFinite(value),
 
-  isUsername: value => 
-    typeof value === 'string' && 
-    /^[\p{L}\p{N}]\p{M}{0,3}(?:_?[\p{L}\p{N}]\p{M}{0,3})*$/u.test(value.normalize('NFKC')),
-
+  isUsername: value =>
+    typeof value === 'string' &&
+    /^[\p{L}\p{Nd}]\p{M}*(?:_?[\p{L}\p{Nd}]\p{M}*)*$/u.test(value.normalize('NFKC')),
+    
   isEmail: value =>
     typeof value === 'string' &&
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
