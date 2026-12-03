@@ -51,16 +51,18 @@ function Editor({ openCamera, openPublisher }) {
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
       <LiveCaptions videoRef={videoRef} />
-      {/*
+      {/* LiveCaptions & LiveCards will be consolidated into <LiveFeatures />
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {activeMenu !== null && <div ref={menuRef}>
-        {activeMenu === 'musicMenu' && <MusicMenu />}
-        {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-        {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
-        {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
-        {activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />}
-      </div>}
+      {activeMenu !== null && 
+        <div ref={menuRef}>
+          {activeMenu === 'musicMenu' && <MusicMenu />}
+          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
+          {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
+          {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
+          {activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />}
+        </div>
+      }
       {loading && <LoadingSpinner />}
     </figure>
   )
