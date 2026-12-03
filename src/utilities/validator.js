@@ -1,22 +1,11 @@
 const createValidationError = (field, message) => Object.assign(new Error(message), { name: "ValidationError", field })
 
-
 const rules = {
-  required: (value, isRequired) => {
-    return value !== undefined && value !== null && String(value).trim() !== ''
-  },
-  isString: (value, expected) => {
-    return typeof value === 'string'
-  },
-  isNumber: (value, expected) => {
-    return typeof value === 'number' && !Number.isNaN(value)
-  },
-  minLength: (value, min) => {
-    return String(value).length >= min
-  },
-  maxLength: (value, max) => {
-    return String(value).length <= max
-  },
+  required: value => value !== undefined && value !== null && String(value).trim() !== '',
+  isString: value => typeof value === 'string',
+  isNumber: value => typeof value === 'number' && !Number.isNaN(value),
+  minLength: (value, min) => String(value).length >= min,
+  maxLength: (value, max) => String(value).length <= max,
 }
 
 // 2. Custom error messages
@@ -28,7 +17,7 @@ const errorMessages = {
   maxLength: (max) => `Must be no more than ${max} characters.`,
 }
 
-export const validator = schema => {
+export const validator = (value, schema) => {
   const errors = []
 
   for (const [ruleName, ruleParam] of Object.entries(schema)) {
@@ -49,17 +38,15 @@ export const validator = schema => {
   }
 
   if (errors.length) {
-    throw new ValidationError(errors)
+    throw createValidationError(errors) // this needs attention/rework
   }
 
-
-  return schema.value
+  return value
 }
 
 /*
 example usage:
-  const text = validator({
-    value: some.int,
+  const text = validator(some.text, {
     isNumber: true,
     minLength: 2,
     maxLength: 200,
