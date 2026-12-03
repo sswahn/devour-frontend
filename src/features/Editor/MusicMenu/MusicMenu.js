@@ -137,7 +137,7 @@ function MusicMenu({ closeMusicMenu }) {
 
   const offClickToClose = event => {
     if (musicMenuRef.current && !musicMenuRef.current.contains(event.target)) {
-      closeMusicMenu()
+      //closeMusicMenu()
     }
   }
 
