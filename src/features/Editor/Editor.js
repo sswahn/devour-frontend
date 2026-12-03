@@ -15,33 +15,14 @@ import styles from './Editor.module.css'
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
 function Editor({ openCamera, openPublisher }) {
-  const [musicMenuIsOpen, setMusicMenuIsOpen] = useState(false)
-  const [spliceToolMenuIsOpen, setSpliceToolMenuIsOpen] = useState(false)
-  const [captionsMenuIsOpen, setCaptionsMenuIsOpen] = useState(false)
-  const [cardsMenuIsOpen, setCardsMenuIsOpen] = useState(false)
+  const [activeMenu, setActiveMenu] = useState(null)
+  // musicMenu, spliceToolMenu, captionsMenu, cardsMenu
+  
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
+  const editorRef = useRef(null)
   const videoRef = useRef(null)
 
-  // make toggles ?
-  const openMusicMenu = () => {
-
-    console.log('openMusicMenu clicked.')
-    
-    setMusicMenuIsOpen(true)
-  }
-
-  const closeMusicMenu = () => {
-    setMusicMenuIsOpen(false)
-  }
-
-  const openSpliceToolMenu = () => {
-    setSpliceToolMenuIsOpen(true)
-  }
-
-  const closeSpliceToolMenu = () => {
-    setSpliceToolMenuIsOpen(false)
-  }
 
   const openCaptionsMenu = () => {
     videoRef.current.pause()
@@ -49,22 +30,28 @@ function Editor({ openCamera, openPublisher }) {
     setCaptionsMenuIsOpen(true)
   }
   
-  const closeCaptionsMenu = () => {
-    setCaptionsMenuIsOpen(false)
-  }
-
   const openCardsMenu = () => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
     setCardsMenuIsOpen(true)
   }
 
-  const closeCardsMenu = () => {
-    setCardsMenuIsOpen(false)
+
+  const offClickToClose = event => {
+    if (editorRef.current && !editorRef.current.contains(event.target)) {
+      closeMusicMenu()
+    }
   }
 
+  useEffect(() => {
+    document.addEventListener('click', offClickToClose)
+    return () => {
+      document.removeEventListener('click', offClickToClose)
+    }
+  }, [offClickToClose])
+
   return (
-    <figure className={styles.editor}>
+    <figure ref={editorRef} className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
       <SideNav 
         openMusicMenu={openMusicMenu}
@@ -79,18 +66,10 @@ function Editor({ openCamera, openPublisher }) {
       {/*
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {musicMenuIsOpen &&  
-        <MusicMenu closeMusicMenu={closeMusicMenu} />
-      }
-      {/*spliceToolMenuIsOpen && 
-        <SpliceToolMenu closeSpliceToolMenu={closeSpliceToolMenu} />
-      */}
-      {captionsMenuIsOpen &&
-        <CaptionsMenu videoRef={videoRef} closeCaptionsMenu={closeCaptionsMenu} />
-      }
-      {/*cardsMenuIsOpen &&
-        <CardsMenu videoRef={videoRef} closeCardsMenu={closeCardsMenu} />
-      */}
+      {activeMenu === 'musicMenuIsOpen' && <MusicMenu />}
+      {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
+      {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
+      {activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />}
       {loading && <LoadingSpinner />}
     </figure>
   )
