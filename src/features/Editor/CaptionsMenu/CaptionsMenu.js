@@ -11,8 +11,7 @@ import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './CaptionsMenu.module.css'
 
-  // consider keypress (enter/esxapq) and focus controls.
-  // if designed for mobile it may not need
+
 
 // function Menu({ videoRef, closeMenu }) {
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
@@ -78,15 +77,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
         selection,
         update
       )
-
-      console.log({
-        text: prev.text,
-        selection,
-        segments: segments.map(segment => ({
-          ...segment,
-          text: prev.text.slice(segment.start, segment.end)
-        }))
-      })
       
       return {
         ...prev,
@@ -125,7 +115,8 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     return caption
   }
-  
+
+  // data and save or setData will be passed as props going forward:
   const saveCaption = () => {
     if (!activeCaption.text.trim()) {
       return
@@ -156,20 +147,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       errorHandler(error, setErrors)
     }
   }
-
-  const offClickToClose = event => {
-    if (captionsRef.current && !captionsRef.current.contains(event.target)) {
-      saveCaption()
-      closeCaptionsMenu()
-    }
-  }
-
-  useEffect(() => {
-    document.addEventListener('click', offClickToClose)
-    return () => {
-      document.removeEventListener('click', offClickToClose)
-    }
-  }, [offClickToClose])
 
   useEffect(() => {
     inputRef.current?.focus()
