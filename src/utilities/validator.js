@@ -38,7 +38,7 @@ export const validator = schema => {
       throw new Error(`Unknown validation rule: "${ruleName}"`)
     }
 
-    const isValid = ruleFn(value, ruleParam)
+    const isValid = ruleFn(schema.value, ruleParam)
     
     if (!isValid) {
       const message = errorMessages[ruleName] 
@@ -52,15 +52,15 @@ export const validator = schema => {
     throw new ValidationError(errors)
   }
 
-  const key = ['isNumber', 'isString', 'propC'].find((key) => Object.hasOwn(obj, key))
-  
-  return schema[key]
+
+  return schema.value
 }
 
 /*
 example usage:
   const text = validator({
-    isNumber: some.int,
+    value: some.int,
+    isNumber: true,
     minLength: 2,
     maxLength: 200,
     required: true
