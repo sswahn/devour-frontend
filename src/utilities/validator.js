@@ -4,10 +4,11 @@ const rules = {
   required: value => value !== undefined && value !== null && String(value).trim() !== '',
   isString: value => typeof value === 'string',
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
-  isEmail: ,
+  isEmail: value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
   minLength: (value, min) => String(value).length >= min,
   maxLength: (value, max) => String(value).length <= max,
 }
+
 
 // 2. Custom error messages
 const errorMessages = {
