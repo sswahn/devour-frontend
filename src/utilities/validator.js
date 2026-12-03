@@ -15,6 +15,7 @@ const errorMessages = {
   required: () => 'This field is required.',
   isNumber: () => 'Value must be a valid number.',
   isString: () => 'Value must be a string.',
+  isEmail: () => 'Value must be a valid email.',
   minLength: (min) => `Must be at least ${min} characters.`,
   maxLength: (max) => `Must be no more than ${max} characters.`,
 }
