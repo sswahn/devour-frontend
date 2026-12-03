@@ -29,7 +29,7 @@ function Editor({ openCamera, openPublisher }) {
 
   const offClickToClose = event => {
     if (editorRef.current && !editorRef.current.contains(event.target)) {
-      closeMusicMenu()
+      // close()
     }
   }
 
