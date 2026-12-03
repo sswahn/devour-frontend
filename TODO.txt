@@ -2,7 +2,8 @@ Camera "settings" button and menu,
 for interfacing with camera api,
 all useful available options within interface.
 
-make backgroundColor adjustable how much padding, and border radius.
+setting backgroundColor make sure it is decoupled from text in width, 
+add padding, and border radius. might need its own UI.
 
 functionality for Editor music feature: 
   Show Volume, Fade In/Out, Denoise, Detach Audio.
