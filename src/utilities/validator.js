@@ -39,8 +39,6 @@ const errorMessages = {
 }
 
 export const validator = (value, field, schema) => {
-  const errors = []
-
   for (const [ruleKey, ruleValue] of Object.entries(schema)) {
     const ruleFn = rules[ruleKey]
     
