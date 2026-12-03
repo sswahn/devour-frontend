@@ -135,19 +135,6 @@ function MusicMenu({ closeMusicMenu }) {
     controllerRef.current?.setSong(updatedSong)
   }
 
-  const offClickToClose = event => {
-    if (musicMenuRef.current && !musicMenuRef.current.contains(event.target)) {
-      //closeMusicMenu()
-    }
-  }
-
-  useEffect(() => {
-    document.addEventListener('click', offClickToClose)
-    return () => {
-      document.removeEventListener('click', offClickToClose)
-    }
-  }, [offClickToClose])
-
   return (
     <div ref={musicMenuRef} style={{ 
       padding: '24px', 
