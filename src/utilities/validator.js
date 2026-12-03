@@ -21,8 +21,10 @@ const rules = {
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
   isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
   isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
-  minLength: (value, min) => value && String(value).length >= min,
-  maxLength: (value, max) => value && String(value).length <= max,
+  minLength: (value, min) => typeof value === 'string' && value.length >= min,
+  maxLength: (value, max) => typeof value === 'string' && value.length <= max,
+  minDigits: (value, min) => Number.isFinite(value) && String(Math.abs(value)).replace('.', '').length >= min,
+  maxDigits: (value, max) => Number.isFinite(value) && String(Math.abs(value)).replace('.', '').length <= max,
   required: (value, isRequired) => !isRequired || (value !== undefined && value !== null && String(value).trim() !== ''),
   pattern: (value, regex) => typeof value === 'string' && new RegExp(regex.source, regex.flags.replace(/[gy]/g, '')).test(value),
 }
@@ -33,8 +35,10 @@ const errorMessages = {
   isString: () => 'Value must be a string.',
   isEmail: () => 'Value must be a valid email.',
   isPhone: () => 'Value must be a valid phone number.',
-  minLength: (min) => `Must be at least ${min} characters.`,
-  maxLength: (max) => `Must be no more than ${max} characters.`,
+  minLength: min => `Must be at least ${min} characters.`,
+  maxLength: max => `Must be no more than ${max} characters.`,
+  minDigits: min => `Must contain at least ${min} digits.`,
+  maxDigits: max => `Must contain no more than ${max} digits.`,
   pattern: () => 'Value does not match the required format.',
 }
 
