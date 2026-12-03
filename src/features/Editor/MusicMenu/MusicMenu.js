@@ -116,20 +116,12 @@ function MusicMenu({ closeMusicMenu }) {
     }
   }
 
-  // should to save to provider instead of download
-  const handleDownloadWav = async () => {
+  // just save blob to a audio provider:
+  const handleApplyOverlay = async event => {
     setIsExporting(true)
     try {
-      const wavBlob = await renderSongToWav(song)
-      const url = URL.createObjectURL(wavBlob)
-
-      const link = document.createElement('a')
-      link.href = url
-      link.download = `elevator-${song.keyName.replace(/\s+/g, '-')}-seed-${song.seed}.wav`
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-      URL.revokeObjectURL(url)
+      const blob = await renderSongToWav(song)
+      // createAudio(blob)
     } finally {
       setIsExporting(false)
     }
@@ -223,9 +215,9 @@ function MusicMenu({ closeMusicMenu }) {
           ))}
         </select>
       </label>
-          
-      <button onClick={handleDownloadWav} disabled={isExporting} style={{ width: '100%', padding: '10px', cursor: 'pointer' }}>
-        {isExporting ? 'Rendering Loop...' : '⬇ Download 4-Bar Loop (.WAV)'}
+
+      <button onClick={handleApplyOverlay} disabled={isExporting} type="button" style={{ width: '100%', padding: '10px', cursor: 'pointer' }}>
+        {isExporting ? 'Rendering Loop...' : 'Use Loop for Video Overlay'}
       </button>
     </div>
   )
