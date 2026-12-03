@@ -4,6 +4,7 @@ const rules = {
   required: value => value !== undefined && value !== null && String(value).trim() !== '',
   isString: value => typeof value === 'string',
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
+  isEmail: ,
   minLength: (value, min) => String(value).length >= min,
   maxLength: (value, max) => String(value).length <= max,
 }
@@ -20,19 +21,19 @@ const errorMessages = {
 export const validator = (value, schema) => {
   const errors = []
 
-  for (const [ruleName, ruleParam] of Object.entries(schema)) {
-    const ruleFn = rules[ruleName]
+  for (const [ruleKey, ruleValue] of Object.entries(schema)) {
+    const ruleFn = rules[ruleKey]
     
     if (!ruleFn) {
-      throw new Error(`Unknown validation rule: "${ruleName}"`)
+      throw new Error(`Unknown validation rule: "${ruleKey}"`)
     }
 
-    const isValid = ruleFn(schema.value, ruleParam)
+    const isValid = ruleFn(value, ruleValue)
     
     if (!isValid) {
-      const message = errorMessages[ruleName] 
-        ? errorMessages[ruleName](ruleParam) 
-        : `Failed validation: ${ruleName}`
+      const message = errorMessages[ruleKey] 
+        ? errorMessages[ruleKey](ruleValue) 
+        : `Failed validation: ${ruleKey}`
       errors.push(message)
     }
   }
