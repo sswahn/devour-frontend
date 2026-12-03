@@ -8,7 +8,7 @@ import PauseIcon from '../../../components/Icons/PauseIcon/PauseIcon'
 const barColor = '#2c5e4f'
 const darkMode = true
 
-function MusicMenu({ closeMusicMenu }) {
+function MusicMenu() {
   const [seed, setSeed] = useState(101)
   const [song, setSong] = useState(() => generateSongFromSeed(101))
   const [genre, setGenre] = useState(null)
