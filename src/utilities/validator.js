@@ -5,11 +5,9 @@ const createValidationError = (field, message) =>
     field
   })
 
-const isValidLimit = value =>
-  Number.isInteger(value) && value >= 0
-
 const rules = {
   isString: value => typeof value === 'string',
+  
   isNumber: value => Number.isFinite(value),
 
   isUsername: value =>
@@ -25,22 +23,18 @@ const rules = {
     /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
 
   minLength: (value, min) =>
-    isValidLimit(min) &&
     typeof value === 'string' &&
     value.length >= min,
 
   maxLength: (value, max) =>
-    isValidLimit(max) &&
     typeof value === 'string' &&
     value.length <= max,
 
   minDigits: (value, min) =>
-    isValidLimit(min) &&
     Number.isFinite(value) &&
     String(Math.abs(value)).replace('.', '').length >= min,
 
   maxDigits: (value, max) =>
-    isValidLimit(max) &&
     Number.isFinite(value) &&
     String(Math.abs(value)).replace('.', '').length <= max,
 
