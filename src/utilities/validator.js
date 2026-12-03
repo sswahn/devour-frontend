@@ -10,7 +10,7 @@ const rules = {
   isString: value => typeof value === 'string',
   isNumber: value => typeof value === 'number' && !Number.isNaN(value),
   isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
-  isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value)
+  isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
   minLength: (value, min) => String(value).length >= min,
   maxLength: (value, max) => String(value).length <= max,
 }
