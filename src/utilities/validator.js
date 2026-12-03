@@ -1,4 +1,9 @@
-const createValidationError = (field, message) => Object.assign(new Error(message), { name: "ValidationError", field })
+const createValidationError = errors => {
+  return Object.assign(new Error('Validation failed.'), {
+    name: 'ValidationError',
+    errors
+  })
+}
 
 const rules = {
   required: value => value !== undefined && value !== null && String(value).trim() !== '',
