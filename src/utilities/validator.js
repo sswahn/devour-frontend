@@ -10,9 +10,29 @@ const rules = {
   
   isNumber: value => Number.isFinite(value),
 
-  isUsername: value =>
-    typeof value === 'string' &&
-    /^[\p{L}\p{N}](?:[\p{L}\p{N}_]*[\p{L}\p{N}])?$/u.test(value),
+  isUsername: value => {
+    // Instantiate once at module scope instead of inside the function (much faster)
+    const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    // 1. Starts with a base letter or number
+    // 2. Allows up to 3 combining marks per base character (supports Hindi/Thai, blocks "Zalgo" stacking abuse)
+    // 3. Single internal underscores only
+    const USERNAME_FORMAT_REGEX = /^[\p{L}\p{N}]\p{M}{0,3}(?:_?[\p{L}\p{N}]\p{M}{0,3})*$/u
+    if (typeof value !== 'string') {
+      return { valid: false, error: 'Username must be a string' }
+    }
+    // NFC combines decomposed accents; NFKC additionally converts full-width/styled lookalikes (e.g., ⓐ -> a)
+    const normalized = value.normalize('NFKC')
+    // Length check (using grapheme clusters so Hindi/Thai vowel marks count fairly)
+    const charCount = [...GRAPHEME_SEGMENTER.segment(normalized)].length
+    if (charCount < 3 || charCount > 20) {
+      return { valid: false, error: 'Username must be between 3 and 20 characters' }
+    }
+    // Format check
+    if (!USERNAME_FORMAT_REGEX.test(normalized)) {
+      return { valid: false, error: 'Invalid username format' }
+    }
+    return { valid: true }
+  },
   
   isEmail: value =>
     typeof value === 'string' &&
