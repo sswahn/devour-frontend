@@ -5,6 +5,7 @@ const createValidationError = (field, message) =>
     field
   })
 
+// Instantiated once at module scope for maximum performance
 const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 const getGraphemeLength = value =>
@@ -29,11 +30,13 @@ const rules = {
 
   minLength: (value, min) =>
     typeof value === 'string' &&
-    getGraphemeLength(value).length >= min,
+    value.length >= min &&
+    getGraphemeLength(value) >= min,
 
   maxLength: (value, max) =>
     typeof value === 'string' &&
-    getGraphemeLength(value).length <= max,
+    value.length <= max * 12 &&
+    (value.length <= max || getGraphemeLength(value) <= max),
 
   minDigits: (value, min) =>
     Number.isFinite(value) &&
