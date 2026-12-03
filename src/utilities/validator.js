@@ -13,7 +13,7 @@ const rules = {
   isUsername: value =>
     typeof value === 'string' &&
     /^[\p{L}\p{N}](?:[\p{L}\p{N}_]*[\p{L}\p{N}])?$/u.test(value),
-
+  
   isEmail: value =>
     typeof value === 'string' &&
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
