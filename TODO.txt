@@ -1,3 +1,5 @@
+Make CaptionMenu reuseable across, the editor. (captions, cards)
+
 Camera "settings" button and menu,
 for interfacing with camera api,
 all useful available options within interface.
