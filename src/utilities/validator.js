@@ -16,7 +16,8 @@ const rules = {
   isNumber: value => Number.isFinite(value),
 
   isUsername: value => 
-    typeof value === 'string' && /^[\p{L}\p{N}]\p{M}{0,3}(?:_?[\p{L}\p{N}]\p{M}{0,3})*$/u.test(value.normalize('NFKC')),
+    typeof value === 'string' && 
+    /^[\p{L}\p{N}]\p{M}{0,3}(?:_?[\p{L}\p{N}]\p{M}{0,3})*$/u.test(value.normalize('NFKC')),
 
   isEmail: value =>
     typeof value === 'string' &&
