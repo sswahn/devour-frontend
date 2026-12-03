@@ -24,9 +24,9 @@ const rules = {
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
 
   isPhone: value =>
-    typeof value === 'string' && 
-    /^\+?[\d\s().-]{7,25}$/.test(value) && 
-    /^[\d]{7,15}$/.test(value.replace(/\D/g, '')),
+    typeof value === 'string' &&
+    /^\+?[\d\s().-]+$/.test(value) &&
+    /\d/.test(value),
 
   minLength: (value, min) =>
     typeof value === 'string' &&
