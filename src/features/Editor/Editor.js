@@ -16,30 +16,16 @@ import styles from './Editor.module.css'
 
 function Editor({ openCamera, openPublisher }) {
   const [activeMenu, setActiveMenu] = useState(null)
-  // musicMenu, spliceToolMenu, captionsMenu, cardsMenu
-  
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
   const editorRef = useRef(null)
   const videoRef = useRef(null)
 
-
   const openMenu = id => {
+    videoRef.current.pause()
+    setProgrammaticPause(performance.now())
     setActiveDropdown(prev => prev === id ? null : id)
   }
-
-  const openCaptionsMenu = () => {
-    videoRef.current.pause()
-    setProgrammaticPause(performance.now())
-    setCaptionsMenuIsOpen(true)
-  }
-  
-  const openCardsMenu = () => {
-    videoRef.current.pause()
-    setProgrammaticPause(performance.now())
-    setCardsMenuIsOpen(true)
-  }
-
 
   const offClickToClose = event => {
     if (editorRef.current && !editorRef.current.contains(event.target)) {
