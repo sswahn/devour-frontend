@@ -28,6 +28,11 @@ const rules = {
     /^\+?[\d\s().-]+$/.test(value) &&
     /\d/.test(value),
 
+  isPhone: value =>
+    typeof value === 'string' &&
+    /^\+?[\p{N}\s().-]+$/u.test(value) &&
+    /\p{N}/u.test(value),
+
   minLength: (value, min) =>
     typeof value === 'string' &&
     value.length >= min &&
