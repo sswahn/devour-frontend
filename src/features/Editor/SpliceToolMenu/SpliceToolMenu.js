@@ -3,7 +3,7 @@ import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../../components/Input/Input'
 import styles from './SpliceToolMenu.module.css'
 
-function SpliceToolMenu({ closeSpliceToolMenu }) {
+function SpliceToolMenu() {
   const [splice, setSplice] = useState({
     start: '', // might want to get from current location in timeline, which means moving state up a level
     end: '',
