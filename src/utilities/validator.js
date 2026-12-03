@@ -18,7 +18,7 @@ const createValidationError = (field, message) => {
 
 const rules = {
   isString: value => typeof value === 'string',
-  isNumber: value => typeof value === 'number' && !Number.isNaN(value),
+  isNumber: value => Number.isFinite(value),
   isUsername: value => typeof value === 'string' && /^[\p{L}\p{N}](?:[\p{L}\p{N}_]*[\p{L}\p{N}])?$/u.test(value),
   isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
   isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
