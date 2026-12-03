@@ -1,33 +1,59 @@
-/* Example usage:
 
-const text = validator(some.text, field, {
-  isString: true,
-  minLength: 2,
-  maxLength: 200,
-  required: true
-})
-
-*/
-
-const createValidationError = (field, message) => {
-  return Object.assign(new Error(message), {
+const createValidationError = (field, message) =>
+  Object.assign(new Error(message), {
     name: 'ValidationError',
     field
   })
-}
+
+const isValidLimit = value =>
+  Number.isInteger(value) && value >= 0
 
 const rules = {
   isString: value => typeof value === 'string',
   isNumber: value => Number.isFinite(value),
-  isUsername: value => typeof value === 'string' && /^[\p{L}\p{N}](?:[\p{L}\p{N}_]*[\p{L}\p{N}])?$/u.test(value),
-  isEmail: value => typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
-  isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
-  minLength: (value, min) => typeof value === 'string' && value.length >= min,
-  maxLength: (value, max) => typeof value === 'string' && value.length <= max,
-  minDigits: (value, min) => Number.isFinite(value) && String(Math.abs(value)).replace('.', '').length >= min,
-  maxDigits: (value, max) => Number.isFinite(value) && String(Math.abs(value)).replace('.', '').length <= max,
-  required: (value, isRequired) => !isRequired || (value !== undefined && value !== null && String(value).trim() !== ''),
-  pattern: (value, regex) => typeof value === 'string' && new RegExp(regex.source, regex.flags.replace(/[gy]/g, '')).test(value),
+
+  isUsername: value =>
+    typeof value === 'string' &&
+    /^[\p{L}\p{N}](?:[\p{L}\p{N}_]*[\p{L}\p{N}])?$/u.test(value),
+
+  isEmail: value =>
+    typeof value === 'string' &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value),
+
+  isPhone: value =>
+    typeof value === 'string' &&
+    /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
+
+  minLength: (value, min) =>
+    isValidLimit(min) &&
+    typeof value === 'string' &&
+    value.length >= min,
+
+  maxLength: (value, max) =>
+    isValidLimit(max) &&
+    typeof value === 'string' &&
+    value.length <= max,
+
+  minDigits: (value, min) =>
+    isValidLimit(min) &&
+    Number.isFinite(value) &&
+    String(Math.abs(value)).replace('.', '').length >= min,
+
+  maxDigits: (value, max) =>
+    isValidLimit(max) &&
+    Number.isFinite(value) &&
+    String(Math.abs(value)).replace('.', '').length <= max,
+
+  required: (value, isRequired) =>
+    !isRequired ||
+    (value !== undefined &&
+      value !== null &&
+      (typeof value !== 'string' || value.trim() !== '')),
+
+  pattern: (value, regex) =>
+    typeof value === 'string' &&
+    regex instanceof RegExp &&
+    new RegExp(regex.source, regex.flags.replace(/[gy]/g, '')).test(value),
 }
 
 const errorMessages = {
@@ -45,21 +71,24 @@ const errorMessages = {
 }
 
 export const validator = (value, field, schema) => {
+  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
+    throw new TypeError('Validation schema must be an object.')
+  }
+
   for (const [ruleKey, ruleValue] of Object.entries(schema)) {
     const ruleFn = rules[ruleKey]
-    
+
     if (!ruleFn) {
       throw new Error(`Unknown validation rule: "${ruleKey}"`)
     }
 
     const isValid = ruleFn(value, ruleValue)
-    
+
     if (!isValid) {
-      const message = errorMessages[ruleKey] 
-        ? errorMessages[ruleKey](ruleValue) 
-        : `Failed validation: ${ruleKey}`
+      const message = errorMessages[ruleKey](ruleValue)
       throw createValidationError(field, message)
     }
   }
+
   return value
 }
