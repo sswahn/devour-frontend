@@ -121,7 +121,15 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption) // validation needs rework to onchange
-      const text = activeCaption.text.trim()
+      const text = validator({ 
+        value: activeCaption.text.trim(),
+        field: 'text',
+        isString: true,
+        minLength: 2,
+        maxLength: 200,
+        required: true
+      })
+      // const text = activeCaption.text.trim()
       createCaption({
         id: activeCaption.id,
         text: validate.caption.text(text), // text and segments should hold same value
