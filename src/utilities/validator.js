@@ -36,7 +36,10 @@ export const validator = (value, schema) => {
       const message = errorMessages[ruleKey] 
         ? errorMessages[ruleKey](ruleValue) 
         : `Failed validation: ${ruleKey}`
-      errors.push(message)
+      errors.push({
+        rule: ruleName,
+        message
+      })
     }
   }
 
