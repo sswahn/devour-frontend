@@ -58,7 +58,7 @@ export const validator = (value, schema) => {
 }
 
 /* Example usage:
-const text = validator(some.text, {
+const text = validator(some.text, field, {
   text: {
     isString: true,
     minLength: 2,
