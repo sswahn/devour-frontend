@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
