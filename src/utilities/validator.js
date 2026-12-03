@@ -23,7 +23,7 @@ const rules = {
   isPhone: value => typeof value === 'string' && /^\+?\(?\d{1,4}\)?[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}$/.test(value),
   minLength: (value, min) => value && String(value).length >= min,
   maxLength: (value, max) => value && String(value).length <= max,
-  required: (value, isRequired) => !isRequired || (value && String(value).trim() !== ''),
+  required: (value, isRequired) => !isRequired || (value !== undefined && value !== null && String(value).trim() !== ''),
   pattern: (value, regex) => typeof value === 'string' && regex.test(value),
 }
 
