@@ -14,8 +14,6 @@ const rules = {
   maxLength: (value, max) => String(value).length <= max,
 }
 
-
-// 2. Custom error messages
 const errorMessages = {
   required: () => 'This field is required.',
   isNumber: () => 'Value must be a valid number.',
@@ -55,14 +53,13 @@ export const validator = (value, schema) => {
   return value
 }
 
-/*
-example usage:
-  const text = validator(some.text, {
-    isNumber: true,
-    minLength: 2,
-    maxLength: 200,
-    required: true
-  })
+/* Example usage:
+const text = validator(some.text, {
+  isNumber: true,
+  minLength: 2,
+  maxLength: 200,
+  required: true
+})
 */
 
 
