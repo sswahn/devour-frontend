@@ -12,6 +12,7 @@ const rules = {
 
   isUsername: value => 
     typeof value === 'string' && /^[\p{L}\p{N}]\p{M}{0,3}(?:_?[\p{L}\p{N}]\p{M}{0,3})*$/u.test(value.normalize('NFKC')),
+  //(Just remember to apply .normalize('NFKC') and Intl.Segmenter in your separate length-check validator so character counts match what this regex validates!)
   
   isEmail: value =>
     typeof value === 'string' &&
