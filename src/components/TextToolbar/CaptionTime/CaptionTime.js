@@ -24,6 +24,17 @@ const validation = {
   }
 }
 
+const validate = (value, schema) => {
+  for (const [name, param] of Object.entries(schema)) {
+    if (!rules[name](value, param)) {
+      const message = messages[name]
+      throw new Error(
+        typeof message === 'function' ? message(param) : message
+      )
+    }
+  }
+}
+
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
