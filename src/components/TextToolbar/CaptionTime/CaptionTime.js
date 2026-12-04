@@ -1,18 +1,9 @@
 import { useState } from 'react'
+import useDebounce from '../../../hooks/useDebounce'
 import * as validator from '../../../utilities/validators'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
-
-  const debounce = (func, delay = 300) => {
-    let timeoutId
-    return (...args) => {
-      clearTimeout(timeoutId)
-      timeoutId = setTimeout(() => {
-        func(...args)
-      }, delay)
-    }
-  }
 
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
@@ -66,7 +57,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
-  const onStartChange = debounce(event => {
+  const onStartChange = useDebounce(event => {
     try {
       const value = event.target.value
       validateStart(value)
@@ -75,9 +66,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     } catch (error) {
       errorHandler(error, setErrors)
     }
-  })
+  }, 300)
 
-  const onEndChange = debounce(event => {
+  const onEndChange = useDebounce(event => {
     try {
       const value = event.target.value
       validateEnd(value)
@@ -86,7 +77,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     } catch (error) {
       errorHandler(error, setErrors)
     }
-  })
+  }, 300)
   
   return (
     <div className={styles.captionTime}>
