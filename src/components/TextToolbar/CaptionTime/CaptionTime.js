@@ -14,14 +14,21 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   // need the validator here as well, to avoid crazy opening of dropdown to view error.
   // isolate all related logic here.
-  
-  const validateStart = value => {
+
+  const baseValidation = value => {
     if (value === '') {
-      throw new Error('Caption start time is required')
+      throw new Error('Time is required')
     }
     if (value < 0) {
-      throw new Error('Caption start time must be a non-negative number.') // should these be called subtitles? :P
+      throw new Error('Time must be a non-negative number.')
     }
+    if (value > duration) {
+      throw new Error('Time exceeds the video duration.')
+    }
+  }
+  
+  const validateStart = value => {
+    baseValidation(value)
     if (value >= end) {
       throw new Error('Caption start time must be before caption end time.')
     }
@@ -31,15 +38,11 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const validateEnd = value => {
-    if (value === '') {
-      throw new Error('Caption end time is required')
-    }
+    baseValidation(value)
     if (value <= start) {
       throw new Error('Caption end time must be after caption start time.')
     }
-    if (value > duration) {
-      throw new Error('Caption end time exceeds the video duration.')
-    }
+
     if (value - start < 1) {
       throw new Error('Caption duration must be at least one second.')
     }
