@@ -7,7 +7,6 @@ function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
     // check min/max for each,
-    // check min distance between start and end to prevent flicker
 
     // maximum of 42 characters per line, 2 lines max
     // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
@@ -20,8 +19,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (value >= end) {
       throw new Error('Caption start time must be before caption end time.')
     }
-    if (value + end < 1) {
-      throw new Error('Caption start time must be at least one second.')
+    if (end - value < 1) {
+      throw new Error('Caption duration must be at least one second.')
     }
   }
 
@@ -31,6 +30,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
     if (value > duration) {
       throw new Error('Caption end time exceeds the video duration.')
+    }
+    if (value - start < 1) {
+      throw new Error('Caption duration must be at least one second.')
     }
   }
 
