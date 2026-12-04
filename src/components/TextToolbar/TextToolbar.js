@@ -21,7 +21,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style
 
-  // this is a toggle; rename it:
+  // this is a toggle; rename it: toggleDropdown
   const openDropdown = id => {
     setActiveDropdown(prev => prev === id ? null : id)
   }
