@@ -4,9 +4,9 @@ import { renderCaption } from '../../../utilities/renderCaption'
 import { DEFAULT_TEXT_STYLE } from '../../../constants/defaultTextStyle'
 import useCaptions from '../../../hooks/useCaptions'
 import * as config from '../../../config'
+import * as validator from '../../../utilities/validators'
 import { errorHandler } from '../../../utilities/errorHandler'
 import storage from '../../../utilities/storage'
-import validator from '../../../utilities/validator'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './CaptionsMenu.module.css'
@@ -121,12 +121,8 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption) // validation needs rework to onchange
-      const text = validator(activeCaption.text.trim(), 'text', {
-        isString: true,
-        minLength: 2,
-        maxLength: 200,
-        required: true
-      })
+      const text = validator.editor.cardText(activeCaption.text.trim())
+      
       const start = validator(activeCaption.start, 'start', {
         isNumber: true,
         minDigits: 2,
