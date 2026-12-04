@@ -55,7 +55,7 @@ function Editor({ openCamera, openPublisher }) {
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
       {activeMenu !== null && 
-        <div ref={menuRef} style={}>
+        <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
           {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
