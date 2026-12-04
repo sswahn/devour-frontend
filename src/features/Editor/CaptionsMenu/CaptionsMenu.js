@@ -25,7 +25,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       segments: []
     }
   })
-  const [captionTimeIsOpen, setCaptionTimeIsOpen] = useState(false) 
   const [errors, setErrors] = useState({})
   const captionsRef = useRef(null)
   const inputRef = useRef(null)
@@ -137,10 +136,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
         segments: []
       })
     } catch (error) {
-      // this logic needs to be handled in the textToolbar where this dropdown lives.
-      if (error?.field === 'start' || error?.field === 'end') {
-        setCaptionTimeIsOpen(true) // open dropdown to display inputs
-      }
       errorHandler(error, setErrors)
     }
   }
