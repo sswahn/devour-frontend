@@ -36,12 +36,6 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
     }
   }, [])
 
-  useEffect(() => {
-    if (errors.start || errors.end) {
-      setActiveDropdown('captionTime')
-    }
-  }, [errors.start, errors.end])
-
   // consider: strikethrough, , bulleted list, numbered list, font family
   // consider: drilldownDropdown consolidate lesser used features such as strikethrough.
   // each list item then opens its respective dropdown (in place), with a back button [<-]
