@@ -7291,6 +7291,7 @@ const validate = {
     }
     return username;
   },
+  // combine isPhone and is Email, into isContact with ||
   contact(contact) {
     if (contact.length < 3 || contact.length > 254) {
       throw new Error('Contact must be a valid length.', {
@@ -7902,4 +7903,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.802eb5c469bfd6a3c3c7.js.map
+//# sourceMappingURL=main.972509f0db415d0cce1e.js.map
