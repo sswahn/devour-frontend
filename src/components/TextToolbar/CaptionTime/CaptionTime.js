@@ -59,7 +59,7 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const onStartChange = useDebounce(event => {
     try {
-      const value = event.target.value
+      const value = Number(event.target.value)
       validateStart(value)
       validator.editor.start(value)
       onChange(event)
@@ -70,7 +70,7 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const onEndChange = useDebounce(event => {
     try {
-      const value = event.target.value
+      const value = Number(event.target.value)
       validateEnd(value)
       validator.editor.end(value)
       onChange(event)
