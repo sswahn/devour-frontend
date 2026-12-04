@@ -59,9 +59,7 @@ function Editor({ openCamera, openPublisher }) {
           {/*activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />*/}
           {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
-          {/*activeMenu === 'captionsMenu' && */}
-            <CaptionsMenu videoRef={videoRef} />
-            
+          {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
           {/*activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />*/}
         </div>
       
