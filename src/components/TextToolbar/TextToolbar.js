@@ -17,7 +17,7 @@ import ColorPicker from '../ColorPicker/ColorPicker'
 import CartesianPlane from '../CartesianPlane/CartesianPlane'
 import styles from './TextToolbar.module.css'
 
-function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
+function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style
 
@@ -59,7 +59,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'captionTime' && <CaptionTime start={start} end={end} onChange={onChange} errors={errors} />}
+          {activeDropdown === 'captionTime' && <CaptionTime start={start} end={end} onChange={onChange} duration={duration} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
