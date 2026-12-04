@@ -6,11 +6,24 @@ function CaptionTime({ start, end, onChange, errors }) {
   const [errorMessage, setErrorMessage] = useState('')
 
   const validateStart = () => {
-    
+    if (caption.start < 0) {
+      throw new Error('Caption start time must be a non-negative number.')
+    }
+    if (caption.start >= caption.end) {
+      throw new Error('Caption start time must be before caption end time.')
+    }
+    onChange(event)
   }
 
-  const validateEnd = () => {
+  const validateEnd = ({ target: { value } }) => {
+    if (caption.end <= caption.start) {
+      throw new Error('Caption end time must be after caption start time.')
+    }
+    if (caption.end > videoRef.current.duration) {
+      throw new Error('Caption end time exceeds the video duration.')
+    }
     
+    onChange(event)
   }
   
   return (
