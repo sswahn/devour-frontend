@@ -16,7 +16,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   // isolate all related logic here.
   
   const validateStart = value => {
-    if (!value) {
+    if (value === '') {
       throw new Error('Caption start time is required')
     }
     if (value < 0) {
@@ -31,7 +31,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const validateEnd = value => {
-    if (!value) {
+    if (value === '') {
       throw new Error('Caption end time is required')
     }
     if (value <= start) {
