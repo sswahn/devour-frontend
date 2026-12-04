@@ -10,3 +10,7 @@
   position: fixed;
   z-index: 200;
 }
+
+.menu {
+  z-index: 250;
+}
