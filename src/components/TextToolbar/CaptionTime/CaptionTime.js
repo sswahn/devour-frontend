@@ -4,6 +4,14 @@ import styles from './CaptionTime.module.css'
 
 function CaptionTime({ start, end, onChange, errors }) {
   const [errorMessage, setErrorMessage] = useState('')
+
+  const validateStart = () => {
+    
+  }
+
+  const validateEnd = () => {
+    
+  }
   
   return (
     <div className={styles.captionTime}>
