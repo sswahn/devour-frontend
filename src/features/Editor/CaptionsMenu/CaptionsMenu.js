@@ -121,7 +121,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption) // validation needs rework to onchange
-      const text = validator.editor.cardText(activeCaption.text.trim())
+      const text = validator.editor.captionText(activeCaption.text.trim())
       
       const start = validator(activeCaption.start, 'start', {
         isNumber: true,
