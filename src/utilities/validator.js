@@ -8,7 +8,7 @@ const createValidationError = (field, message) =>
 const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 const getGraphemeLength = value =>
-  [...GRAPHEME_SEGMENTER.segment(value)].length
+  [...GRAPHEME_SEGMENTER.segment(value.normalize('NFC'))].length
 
 const rules = {
   isString: value => typeof value === 'string',
