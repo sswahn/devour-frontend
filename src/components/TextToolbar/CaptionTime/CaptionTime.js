@@ -3,7 +3,7 @@ import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
-function CaptionTime({ start, end, onChange }) {
+function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
   const validateStart = value => {
@@ -19,7 +19,7 @@ function CaptionTime({ start, end, onChange }) {
     if (value <= start) {
       throw new Error('Caption end time must be after caption start time.')
     }
-    if (value > videoRef.current.duration) {                                     // need ref or duration
+    if (value > duration) {
       throw new Error('Caption end time exceeds the video duration.')
     }
   }
