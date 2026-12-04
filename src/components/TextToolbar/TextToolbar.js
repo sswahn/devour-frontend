@@ -40,7 +40,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, errors }) {
     if (errors.start || errors.end) {
       setActiveDropdown('captionTime')
     }
-  }, [errors])
+  }, [errors.start, errors.end])
 
   // consider: strikethrough, , bulleted list, numbered list, font family
   // consider: drilldownDropdown consolidate lesser used features such as strikethrough.
