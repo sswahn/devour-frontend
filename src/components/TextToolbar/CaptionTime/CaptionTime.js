@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import * as validator from '../../../utilities/validators'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
@@ -11,6 +12,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     // maximum of 42 characters per line, 2 lines max
     // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
 
+  // need the validator here as well, to avoid crazy opening of dropdown to view error.
+  // isolate all related logic here.
   
   const validateStart = value => {
     if (!value) {
@@ -42,24 +45,37 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
-  // debounce these onchange methods
-  const onStartChange = event => {
-    try {
-      validateStart(event.target.value)
-      onChange(event)
-    } catch (error) {
-      errorHandler(error, setErrors)
+  const debounce = (func, delay = 300) => {
+    let timeoutId
+    return (...args) => {
+      clearTimeout(timeoutId)
+      timeoutId = setTimeout(() => {
+        func(...args)
+      }, delay)
     }
   }
 
-  const onEndChange = event => {
+  const onStartChange = debounce(event => {
     try {
-      validateEnd(event.target.value)
+      const value = event.target.value
+      validateStart(value)
+      validator.editor.start(value)
       onChange(event)
     } catch (error) {
       errorHandler(error, setErrors)
     }
-  }
+  })
+
+  const onEndChange = debounce(event => {
+    try {
+      const value = event.target.value
+      validateEnd(value)
+      validator.editor.end(value)
+      onChange(event)
+    } catch (error) {
+      errorHandler(error, setErrors)
+    }
+  })
   
   return (
     <div className={styles.captionTime}>
