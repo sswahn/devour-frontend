@@ -19,6 +19,7 @@ function Editor({ openCamera, openPublisher }) {
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
+  const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
   const openMenu = id => {
@@ -32,7 +33,10 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const offClickToClose = event => {
-    if (menuRef.current && !menuRef.current.contains(event.target)) { // might need sideNav ref
+    if (sideNavRef.current && sideNavRef.current.contains(event.target)) {
+      return
+    }
+    if (menuRef.current && !menuRef.current.contains(event.target)) {
       closeMenu()
     }
   }
@@ -47,7 +51,7 @@ function Editor({ openCamera, openPublisher }) {
   return (
     <figure className={styles.editor}>
       <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
-      <SideNav openMenu={openMenu} />
+      <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
       <LiveCaptions videoRef={videoRef} />
