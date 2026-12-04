@@ -13,6 +13,7 @@ functionality for Editor music feature:
 
 Text animations, ex. slide from left.
 
+should references to "captions" be instead "subtitles"?
 
 
 For AI code review:
