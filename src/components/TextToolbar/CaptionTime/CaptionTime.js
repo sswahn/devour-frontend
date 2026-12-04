@@ -22,29 +22,29 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (value < 0) {
       throw new Error('Time must be a non-negative number.')
     }
-    if (value > duration) {
-      throw new Error('Time exceeds the video duration.')
+    if (value >= duration) {
+      throw new Error('Time must not exceed the video duration.')
     }
   }
   
   const validateStart = value => {
     baseValidation(value)
     if (value >= end) {
-      throw new Error('Caption start time must be before caption end time.')
+      throw new Error('Start time must be before caption end time.')
     }
     if (end - value < 1) {
-      throw new Error('Caption duration must be at least one second.')
+      throw new Error('Duration must be at least one second.')
     }
   }
 
   const validateEnd = value => {
     baseValidation(value)
     if (value <= start) {
-      throw new Error('Caption end time must be after caption start time.')
+      throw new Error('End time must be after caption start time.')
     }
 
     if (value - start < 1) {
-      throw new Error('Caption duration must be at least one second.')
+      throw new Error('Duration must be at least one second.')
     }
   }
 
