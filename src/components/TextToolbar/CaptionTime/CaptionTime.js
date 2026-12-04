@@ -26,24 +26,32 @@ function CaptionTime({ start, end, onChange, duration }) {
       throw new Error('Time must not exceed the video duration.')
     }
   }
+
+  // consider a slider along with inputs
   
   const validateStart = value => {
     baseValidation(value)
+    if (end === '') {
+      throw new Error('End time is required.')
+    }
     if (value >= end) {
       throw new Error('Start time must be before caption end time.')
     }
-    if (end - value < 1) {
+    if (end && Number((end - value).toFixed(3)) < 1) {
       throw new Error('Duration must be at least one second.')
     }
   }
 
   const validateEnd = value => {
     baseValidation(value)
+    if (start === '') {
+      throw new Error('Start time is required.')
+    }
     if (value <= start) {
       throw new Error('End time must be after caption start time.')
     }
 
-    if (value - start < 1) {
+    if (Number((value - start).toFixed(3)) < 1) {
       throw new Error('Duration must be at least one second.')
     }
   }
