@@ -5,6 +5,25 @@ import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
+const validation = {
+  start: {
+    required: true,
+    isNumber: true,
+    nonNegative: true,
+    beforeDuration: duration,
+    beforeEnd: end,
+    minDuration: { other: start, min: 1 }
+  },
+  end: {
+    required: true,
+    isNumber: true,
+    nonNegative: true,
+    withinDuration: duration,
+    afterStart: start,
+    minDuration: { other: start, min: 1 }
+  }
+}
+
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
