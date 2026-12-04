@@ -24,6 +24,15 @@ const validation = {
   }
 }
 
+const errorMessages = {
+  required: () => 'This field is required.',
+  isNumber: () => 'Value must be a valid number.',
+  nonNegative: () => `Must be at least ${min} characters.`,
+  withinDuration: () => `Must be no more than ${max} characters.`,
+  afterStart: () => `Must contain at least ${min} digits.`,
+  minDuration: () => `Must contain no more than ${max} digits.`
+}
+
 const validate = (value, schema) => {
   for (const [name, param] of Object.entries(schema)) {
     if (!rules[name](value, param)) {
