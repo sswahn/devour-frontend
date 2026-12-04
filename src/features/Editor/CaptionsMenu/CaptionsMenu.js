@@ -137,6 +137,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
         segments: []
       })
     } catch (error) {
+      // this logic needs to be handled in the textToolbar where this dropdown lives.
       if (error?.field === 'start' || error?.field === 'end') {
         setCaptionTimeIsOpen(true) // open dropdown to display inputs
       }
