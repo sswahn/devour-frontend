@@ -4,6 +4,16 @@ import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
+  const debounce = (func, delay = 300) => {
+    let timeoutId
+    return (...args) => {
+      clearTimeout(timeoutId)
+      timeoutId = setTimeout(() => {
+        func(...args)
+      }, delay)
+    }
+  }
+
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
@@ -53,16 +63,6 @@ function CaptionTime({ start, end, onChange, duration }) {
 
     if (Number((value - start).toFixed(3)) < 1) {
       throw new Error('Duration must be at least one second.')
-    }
-  }
-
-  const debounce = (func, delay = 300) => {
-    let timeoutId
-    return (...args) => {
-      clearTimeout(timeoutId)
-      timeoutId = setTimeout(() => {
-        func(...args)
-      }, delay)
     }
   }
 
