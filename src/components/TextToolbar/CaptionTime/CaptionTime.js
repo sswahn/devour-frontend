@@ -29,6 +29,9 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   // consider a slider along with inputs
+
+
+  // use onBlur to validate other input in current input
   
   const validateStart = value => {
     baseValidation(value)
