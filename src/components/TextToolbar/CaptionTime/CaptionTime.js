@@ -21,7 +21,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       throw new Error('Time is required')
     }
     if (value < 0) {
-      throw new Error('Time must be a non-negative number.')
+      throw new Error('Time must be a non-negative number.') // errors need fields!!
     }
     if (value >= duration) {
       throw new Error('Time must not exceed the video duration.')
@@ -90,7 +90,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={start.toFixed(2)}
         error={errors.start}
         onChange={onStartChange}
-        required />
+        required={true} />
       <Input
         id="end"
         inputMode="decimal"
@@ -100,7 +100,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={end.toFixed(2)}
         error={errors.end}
         onChange={onEndChange}
-        required />
+        required={true} />
     </div>
   )
 } 
