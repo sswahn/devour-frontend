@@ -92,15 +92,21 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
 
     
     // It might be good to use Input onChange to validate start/end times for instant feedback to user.
+    // for start field:
     if (caption.start < 0) {
       throw new Error('Caption start time must be a non-negative number.')
     }
+    // one for each field >= <=
     if (caption.start >= caption.end) {
       throw new Error('Caption start time must be before caption end time.')
     }
+    // end field
     if (caption.end > videoRef.current.duration) {
       throw new Error('Caption end time exceeds the video duration.')
     }
+    // end field: make a check that the auto generated end doesnt overlap the possible start time of a caption after it.
+    
+    // this is required for user altered input times:
     const hasOverlap = captions.some(existing => {
       if (existing.id === caption.id) {
         return false
