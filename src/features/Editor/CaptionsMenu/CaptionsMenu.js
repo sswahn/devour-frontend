@@ -121,28 +121,13 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     }
     try {
       validateCaption(activeCaption) // validation needs rework to onchange
+      const id = activeCaption.id
       const text = validator.editor.captionText(activeCaption.text.trim())
-      
-      const start = validator(activeCaption.start, 'start', {
-        isNumber: true,
-        minDigits: 2,
-        maxDigits: 6,
-        required: true
-      })
-      const end = validator(activeCaption.start, 'end', {
-        isNumber: true,
-        minDigits: 2,
-        maxDigits: 6,
-        required: true
-      })
-      createCaption({
-        id: activeCaption.id,
-        text,
-        start, // validate number here dont create, .toFixed is unnecessary here
-        end, // same here
-        style: activeCaption.style,
-        segments: normalizeSegments(text, activeCaption.segments)
-      })
+      const start = validator.editor.start(activeCaption.start)
+      const end = validator.editor.end(activeCaption.end)
+      const style = activeCaption.style
+      const segments = normalizeSegments(text, activeCaption.segments)
+      createCaption({ id, text, start, end, style, segments })
       setActiveCaption({
         id: crypto.randomUUID(),
         text: '',
