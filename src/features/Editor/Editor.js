@@ -32,6 +32,7 @@ function Editor({ openCamera, openPublisher }) {
     setActiveMenu(null)
   }
 
+  // make sure top nav buttons dont conflict
   const offClickToClose = event => {
     if (sideNavRef.current && sideNavRef.current.contains(event.target)) {
       return
@@ -60,10 +61,10 @@ function Editor({ openCamera, openPublisher }) {
       */}
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
-          {/*activeMenu === 'musicMenu' && <MusicMenu />}
-          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />*/}
-          {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
+          {activeMenu === 'musicMenu' && <MusicMenu />}
+          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
           {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
+          {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
           {/*activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />*/}
         </div>
       }
