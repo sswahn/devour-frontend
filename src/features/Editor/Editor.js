@@ -32,7 +32,7 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const offClickToClose = event => {
-    if (menuRef.current && !menuRef.current.contains(event.target)) {
+    if (menuRef.current && !menuRef.current.contains(event.target)) { // might need sideNav ref
      // closeMenu()
     }
   }
