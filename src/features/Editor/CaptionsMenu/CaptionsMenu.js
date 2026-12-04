@@ -17,7 +17,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const [activeCaption, setActiveCaption] = useState(() => {
     const { currentTime, duration } = videoRef.current ?? {}
     // check that end doesnt overlap the start time of a possible following caption
-    // search for nect caption after current time make sure its greater than currentTime + 3
+    // search for next caption after current time make sure its greater than currentTime + 3
     return {
       id: crypto.randomUUID(),
       text: '',
