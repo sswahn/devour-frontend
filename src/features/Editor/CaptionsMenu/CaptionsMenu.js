@@ -15,7 +15,7 @@ import styles from './CaptionsMenu.module.css'
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
   const [activeCaption, setActiveCaption] = useState(() => {
-    const { currentTime, duration } = videoRef.current
+    const { currentTime, duration } = videoRef.current ?? {}
     return {
       id: crypto.randomUUID(),
       text: '',
