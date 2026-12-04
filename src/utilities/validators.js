@@ -33,3 +33,22 @@ export const editor = {
     })
   }
 }
+
+export const publisher = {
+  location(value) {
+    return validator(value, 'location', {
+      isString: true,
+      minLength: 1,
+      maxLength: 500,
+      required: true
+    })
+  },
+  description(value) {
+    return validator(value, 'description', {
+      isString: true,
+      minLength: 1,
+      maxLength: 1000,
+      required: true
+    })
+  }
+}
