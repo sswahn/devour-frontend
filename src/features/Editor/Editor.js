@@ -54,7 +54,7 @@ function Editor({ openCamera, openPublisher }) {
       {/* LiveCaptions & LiveCards will be consolidated into <LiveFeatures />
         <LiveCards videoRef={videoRef} activeCard={activeCard} />
       */}
-      {/*activeMenu !== null && */}
+      {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {/*activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />*/}
@@ -62,7 +62,7 @@ function Editor({ openCamera, openPublisher }) {
           {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
           {/*activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />*/}
         </div>
-      
+      }
       {loading && <LoadingSpinner />}
     </figure>
   )
