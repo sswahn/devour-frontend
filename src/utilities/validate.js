@@ -59,6 +59,7 @@ const validate = {
     return username
   },
 
+  // combine isPhone and is Email, into isContact with ||
   contact(contact) {
     if (contact.length < 3 || contact.length > 254) {
       throw new Error('Contact must be a valid length.', { cause: 'contact' })
