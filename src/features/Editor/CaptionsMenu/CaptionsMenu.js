@@ -174,7 +174,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
           start={activeCaption.start} 
           end={activeCaption.end} 
           onChange={updateActiveCaption} 
-          errors={errors} />
+          duration={videoRef.current.duration} />
       </section>
       {/* 
         If you pass data/saveData from the parent, then this can be displayed outside this component (which feels correct): 
