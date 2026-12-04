@@ -5,7 +5,7 @@ function CardsButton({ openMenu }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    openMenu(event.target.value)
+    openMenu(event.target.id)
   }
   
   return (
