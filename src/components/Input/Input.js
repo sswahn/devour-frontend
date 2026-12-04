@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import styles from './Input.module.css'
 
-const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, ...props }) => {
+const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, required = false, ...props }) => {
   const [errorMessage, setErrorMessage] = useState('')
   const inputRef = useRef(null)
 
@@ -52,6 +52,7 @@ const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, ...p
         autoComplete={autoComplete}
         aria-invalid={errorMessage ? true : undefined} 
         aria-errormessage={errorMessage ? `error-${id}` : undefined}
+        aria-required={required}
         {...props} />
       {errorMessage && <p id={`error-${id}`} role="alert">{errorMessage}</p>}
     </div>
