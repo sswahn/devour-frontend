@@ -6,6 +6,13 @@ import styles from './CaptionTime.module.css'
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
 
+    // check min/max for each,
+    // check min distance between start and end to prevent flicker
+
+    // maximum of 42 characters per line, 2 lines max
+    // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
+
+  
   const validateStart = value => {
     if (value < 0) {
       throw new Error('Caption start time must be a non-negative number.')
@@ -24,6 +31,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
+  // debounce these onchange methods
   const onStartChange = event => {
     try {
       validateStart(event.target.value)
