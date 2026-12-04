@@ -15,10 +15,13 @@ function CaptionTime({ start, end, onChange, duration }) {
   
   const validateStart = value => {
     if (value < 0) {
-      throw new Error('Caption start time must be a non-negative number.')
+      throw new Error('Caption start time must be a non-negative number.') // should these be called subtitles? :P
     }
     if (value >= end) {
       throw new Error('Caption start time must be before caption end time.')
+    }
+    if (value + end < 1) {
+      throw new Error('Caption start time must be at least one second.')
     }
   }
 
