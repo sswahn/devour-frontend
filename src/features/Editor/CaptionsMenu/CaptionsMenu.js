@@ -20,6 +20,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       id: crypto.randomUUID(),
       text: '',
       start: currentTime, 
+      // check that end doesnt overlap the start time of a possible following caption
       end: Math.min(currentTime + 3, duration),
       style: DEFAULT_TEXT_STYLE,
       segments: []
