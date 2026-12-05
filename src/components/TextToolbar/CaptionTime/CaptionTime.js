@@ -73,6 +73,10 @@ function CaptionTime({ start, end, onChange, duration }) {
     // Validate the other field against the latest value.
     const otherField = id === 'start' ? 'end' : 'start'
     const otherValue = otherField === 'start' ? start : end
+
+    // This needs a reference to the new value,
+    // Also its a different in that it only needs to perform time comparisons, not other basic validation
+    // might be worth creating a new validation function just for comparision.
     const second = validate(Number(otherValue), otherField)
     if (!second.isValid) {
       return setErrors({ [otherField]: second.message })
