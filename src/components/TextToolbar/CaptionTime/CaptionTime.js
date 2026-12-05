@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import useDebounce from '../../../hooks/useDebounce'
 import * as validator from '../../../utilities/validators'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
@@ -70,7 +69,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
-  const onStartChange = useDebounce(event => {
+  const onStartChange = event => {
     try {
       setErrors({})
       const value = Number(event.target.value)
@@ -80,9 +79,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     } catch (error) {
       errorHandler(error, setErrors)
     }
-  }, 300)
+  }
 
-  const onEndChange = useDebounce(event => {
+  const onEndChange = event => {
     try {
       setErrors({})
       const value = Number(event.target.value)
@@ -92,7 +91,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     } catch (error) {
       errorHandler(error, setErrors)
     }
-  }, 300)
+  }
 
   const onStartBlur = event => {
     try {
