@@ -15,14 +15,14 @@ function CaptionTime({ start, end, onChange, duration }) {
   // use onBlur to validate other input in current input
   
   const rules = {
-    required: value => value === '',
+    required: value => value !== '',
     isNumber: value => Number.isFinite(value),
-    nonNegative: value => value < 0,
-    beforeDuration: value => value >= duration,
-    beforeEnd: value => value >= end,
-    withinDuration: value => value < duration,
-    afterStart: value => value <= start,
-    minDuration: value => end && Number((end - value).toFixed(3)) < 1
+    nonNegative: value => value >= 0,
+    beforeDuration: (value, duration) => value < duration,
+    withinDuration: (value, duration) => value <= duration,
+    beforeEnd: (value, end) => value < end,
+    afterStart: (value, end) => value > start,
+    minDuration: (value, { start, end, min })) => end - value >= min
   }
 
   const errorMessages = {
