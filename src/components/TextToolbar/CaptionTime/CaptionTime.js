@@ -79,6 +79,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={start.toFixed(2)}
         error={errors.start}
         onChange={onStartChange}
+        onBlur={}
         required={true} />
       <Input
         id="end"
@@ -89,6 +90,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={end.toFixed(2)}
         error={errors.end}
         onChange={onEndChange}
+        onBlur={}
         required={true} />
     </div>
   )
