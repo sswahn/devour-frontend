@@ -58,29 +58,25 @@ function CaptionTime({ start, end, onChange, duration }) {
   const validate = (value, field) => {
     for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
       if (!rules[ruleKey](value, ruleValue)) {
-        const message = errorMessages[ruleKey]
-  
-        throw Object.assign(new Error(
-          typeof message === 'function' ? message(ruleValue) : message
-        ), {
-          name: 'ValidationError',
-          field
-        })
+        return { isValid: false, message: errorMessages[ruleKey] }
       }
     }
+    return { isValid: true }
   }
 
   const handleOnChange = ({ target: { id, value } }) => {
-    try {
-      validate(Number(value), id)
-      // Validate the other field against the latest value.
-      const otherField = id === 'start' ? 'end' : 'start'
-      const otherValue = otherField === 'start' ? start : end
-      validate(Number(otherValue), otherField)
-      onChange(event)
-    } catch (error) {
-      errorHandler(error, setErrors)
+    const first = validate(Number(value), id) 
+    if (!first.isValid) {
+      return setErrors({ [id]: first.message })
     }
+    // Validate the other field against the latest value.
+    const otherField = id === 'start' ? 'end' : 'start'
+    const otherValue = otherField === 'start' ? start : end
+    const second = validate(Number(otherValue), otherField)
+    if (!second.isValid) {
+      return setErrors({ [otherField]: second.message })
+    }
+    onChange(event)
   }
   
   return (
