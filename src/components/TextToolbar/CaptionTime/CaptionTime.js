@@ -27,14 +27,14 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const errorMessages = {
-    required: 'This field is required.',
-    isNumber: 'Value must be a valid number.',
-    nonNegative: 'Must be a non-negative number.',
-    beforeDuration: 'Must be before the video ends.',
-    withinDuration: 'Must not exceed the video duration.',
-    beforeEnd: 'Must be before caption end time.',
-    afterStart: 'Must be after caption start time.',
-   // minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
+    required: () => 'This field is required.',
+    isNumber: () => 'Value must be a valid number.',
+    nonNegative: () => 'Must be a non-negative number.',
+    beforeDuration: () => 'Must be before the video ends.',
+    withinDuration: () => 'Must not exceed the video duration.',
+    beforeEnd: () => 'Must be before caption end time.',
+    afterStart: () => 'Must be after caption start time.',
+    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
   const schema = {
@@ -44,7 +44,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       nonNegative: true,
       beforeDuration: duration,
       beforeEnd: end,
-      minDuration: { end, min: 1 }
+      minDuration: { field: 'start', start, end, min: 1 }
     },
     end: {
       required: true, // must execute first
@@ -52,14 +52,14 @@ function CaptionTime({ start, end, onChange, duration }) {
       nonNegative: true,
       withinDuration: duration,
       afterStart: start,
-      minDuration: { start, min: 1 }
+      minDuration: { field:'end', start, end, min: 1 }
     }
   }
   
   const validate = (value, field) => {
     for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
       if (!rules[ruleKey](value, ruleValue)) {
-        return { isValid: false, message: errorMessages[ruleKey] }
+        return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
       }
     }
     return { isValid: true }
