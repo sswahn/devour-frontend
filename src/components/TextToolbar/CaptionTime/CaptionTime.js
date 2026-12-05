@@ -64,7 +64,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     return { isValid: true }
   }
 
-  const handleOnChange = ({ target: { id, value } }) => {
+  const handleOnChange = event => {
+    const { id, value } = event.target
     const first = validate(Number(value), id) 
     if (!first.isValid) {
       return setErrors({ [id]: first.message })
