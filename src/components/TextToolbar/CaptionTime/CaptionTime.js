@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import * as validator from '../../../utilities/validators'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../Input/Input'
@@ -9,7 +9,7 @@ import styles from './CaptionTime.module.css'
 // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
 
 function CaptionTime({ start, end, onChange, duration }) {
-  const [draft, setDraft] = useState({})
+  const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
   // consider a slider along with inputs
   // use onBlur to validate other input in current input
@@ -70,9 +70,29 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
-  const onStartChange = event => {
+  const handleOnChange = ({ target: { id, value } }) => {
     setDraft(prev => ({ ...prev, [id]: value }))
   }
+
+  const commit = () => {
+    try {
+      validate(draft.start, 'start')
+      validate(draft.end, 'end')
+  
+      onChange({
+        start: Number(draft.start),
+        end: Number(draft.end)
+      })
+    } catch (error) {
+      errorHandler(error, setErrors)
+    }
+  }
+
+  useEffect(() => {
+    return => {
+      commit()
+    }
+  }, [])
   
   return (
     <div className={styles.captionTime}>
@@ -84,8 +104,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         label="Start"
         value={start.toFixed(2)}
         error={errors.start}
-        onChange={onStartChange}
-        onBlur={onStartBlur}
+        onChange={handleOnChange}
         required={true} />
       <Input
         id="end"
@@ -95,8 +114,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         label="End"
         value={end.toFixed(2)}
         error={errors.end}
-        onChange={onEndChange}
-        onBlur={onEndBlur}
+        onChange={handleOnChange}
         required={true} />
     </div>
   )
