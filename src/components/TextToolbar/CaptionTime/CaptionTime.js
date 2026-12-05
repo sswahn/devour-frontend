@@ -72,11 +72,11 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const handleOnChange = ({ target: { id, value } }) => {
     try {
-      validate(value, id)
+      validate(Number(value), id)
       // Validate the other field against the latest value.
       const otherField = id === 'start' ? 'end' : 'start'
       const otherValue = otherField === 'start' ? start : end
-      validate(otherValue, otherField)
+      validate(Number(otherValue), otherField)
       onChange(event)
     } catch (error) {
       errorHandler(error, setErrors)
