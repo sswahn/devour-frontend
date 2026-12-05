@@ -57,7 +57,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
   
   const validate = (value, field) => {
-    for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
+    for (const [ruleKey, ruleValue] of Object.entries(schema])) {
       if (!rules[ruleKey](value, ruleValue)) {
         return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
       }
