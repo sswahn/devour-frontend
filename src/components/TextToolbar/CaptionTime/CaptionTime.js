@@ -77,6 +77,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [otherField]: second.message })
     }
+    setErrors({})
     onChange(event)
   }
   
