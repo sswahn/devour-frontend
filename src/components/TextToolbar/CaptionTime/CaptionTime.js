@@ -56,7 +56,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
   
   const validate = (value, field) => {
-    for (const [ruleKey, ruleValue] of Object.entries(validation[field])) {
+    for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
       if (!rules[ruleKey](value, ruleValue)) {
         const message = errorMessages[ruleKey]
   
@@ -73,7 +73,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   const onStartChange = useDebounce(event => {
     try {
       const value = Number(event.target.value)
-      validateStart(value)
+      validate(value, 'start')
       validator.editor.start(value)
       onChange(event)
     } catch (error) {
@@ -84,7 +84,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   const onEndChange = useDebounce(event => {
     try {
       const value = Number(event.target.value)
-      validateEnd(value)
+      validate(value, 'end')
       validator.editor.end(value)
       onChange(event)
     } catch (error) {
