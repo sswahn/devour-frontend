@@ -9,10 +9,8 @@ import styles from './CaptionTime.module.css'
 // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
 
 function CaptionTime({ start, end, onChange, duration }) {
-  const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
   // consider a slider along with inputs
-  // use onBlur to validate other input in current input
   
   const rules = {
     required: value => value !== '',
@@ -22,7 +20,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
     afterStart: (value, start) => value > start,
-    minDuration: (value, { start, end, min }) => 
+    minDuration: (value, { field, start, end, min }) => 
       field === 'start' ? end - value >= min : value - start >= min
   }
 
@@ -37,6 +35,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
+  // consider updating primary validation with schema object rather than function param
   const schema = {
     start: {
       required: true, // must execute first
@@ -57,7 +56,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
   
   const validate = (value, field) => {
-    for (const [ruleKey, ruleValue] of Object.entries(schema])) {
+    for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
       if (!rules[ruleKey](value, ruleValue)) {
         return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
       }
