@@ -35,14 +35,37 @@ function CaptionTime({ start, end, onChange, duration }) {
     afterStart: 'Must be after caption start time.',
     minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
+
+  const schema = {
+    start: {
+      required: true, // must execute first
+      isNumber: true,
+      nonNegative: true,
+      beforeDuration: duration,
+      beforeEnd: end,
+      minDuration: { start, end, min: 1 }
+    },
+    end: {
+      required: true, // must execute first
+      isNumber: true,
+      nonNegative: true,
+      withinDuration: duration,
+      afterStart: start,
+      minDuration: { start, end, min: 1 }
+    }
+  }
   
-  const validate = (value, schema) => {
-    for (const [name, param] of Object.entries(schema)) {
-      if (!rules[name](value, param)) {
-        const message = messages[name]
-        throw new Error(
-          typeof message === 'function' ? message(param) : message
-        )
+  const validate = (value, field) => {
+    for (const [ruleKey, ruleValue] of Object.entries(validation[field])) {
+      if (!rules[ruleKey](value, ruleValue)) {
+        const message = errorMessages[ruleKey]
+  
+        throw Object.assign(new Error(
+          typeof message === 'function' ? message(ruleValue) : message
+        ), {
+          name: 'ValidationError',
+          field
+        })
       }
     }
   }
