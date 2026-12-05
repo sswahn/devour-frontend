@@ -22,7 +22,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
     afterStart: (value, end) => value > start,
-    minDuration: (value, { start, end, min })) => end - value >= min
+    minDuration: (value, { start, end, min }) => end - value >= min
   }
 
   const errorMessages = {
