@@ -70,6 +70,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
+ // Perform Field-specific validation while editing onChange.
+ // Complete pair validation before "committing".
+
   const handleOnChange = ({ target: { id, value } }) => {
     setDraft(prev => ({ ...prev, [id]: value }))
   }
