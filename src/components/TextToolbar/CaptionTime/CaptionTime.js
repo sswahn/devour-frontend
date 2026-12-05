@@ -70,33 +70,18 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
   }
 
- // Perform Field-specific validation while editing onChange.
- // Complete pair validation before "committing".
-
   const handleOnChange = ({ target: { id, value } }) => {
-    setDraft(prev => ({ ...prev, [id]: value }))
-  }
-
-  const commit = () => {
     try {
-      validate(draft.start, 'start')
-      validate(draft.end, 'end')
-  
-      onChange({
-        start: Number(draft.start),
-        end: Number(draft.end)
-      })
+      validate(value, id)
+      // Validate the other field against the latest value.
+      const otherField = id === 'start' ? 'end' : 'start'
+      const otherValue = otherField === 'start' ? start : end
+      validate(otherValue, otherField)
+      onChange(event)
     } catch (error) {
       errorHandler(error, setErrors)
     }
   }
-
-  useEffect(() => {
-    return () => {
-      //commit befor unmounting, but what if error?... debounce?
-      commit()
-    }
-  }, [])
   
   return (
     <div className={styles.captionTime}>
