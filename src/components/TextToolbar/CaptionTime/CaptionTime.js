@@ -26,13 +26,14 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const errorMessages = {
-    required: () => 'This field is required.',
-    isNumber: () => 'Value must be a valid number.',
-    nonNegative: () => 'Must be a non-negative number.',
-    withinDuration: () => 'Must not exceed the video duration.',
-    beforeEnd: () => '',
-    afterStart: () => 'Must be after caption start time.',
-    minDuration: () => ''
+    required: 'This field is required.',
+    isNumber: 'Value must be a valid number.',
+    nonNegative: 'Must be a non-negative number.',
+    beforeDuration: 'Must be before the video ends.',
+    withinDuration: 'Must not exceed the video duration.',
+    beforeEnd: 'Must be before caption end time.',
+    afterStart: 'Must be after caption start time.',
+    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
   
   const validate = (value, schema) => {
