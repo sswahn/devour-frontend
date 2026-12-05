@@ -90,6 +90,7 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   useEffect(() => {
     return => {
+      //commit befor unmounting, but what if error?...
       commit()
     }
   }, [])
