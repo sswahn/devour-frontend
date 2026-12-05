@@ -21,7 +21,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     beforeDuration: (value, duration) => value < duration,
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
-    afterStart: (value, end) => value > start,
+    afterStart: (value, start) => value > start,
     minDuration: (value, { start, end, min }) => 
       field === 'start' ? end - value >= min : value - start >= min
   }
