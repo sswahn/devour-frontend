@@ -9,6 +9,7 @@ import styles from './CaptionTime.module.css'
 // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
 
 function CaptionTime({ start, end, onChange, duration }) {
+  const [draft, setDraft] = useState({})
   const [errors, setErrors] = useState({})
   // consider a slider along with inputs
   // use onBlur to validate other input in current input
@@ -70,47 +71,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const onStartChange = event => {
-    try {
-      setErrors({})
-      const value = Number(event.target.value)
-      validate(value, 'start')
-      validator.editor.start(value)
-      onChange(event)
-    } catch (error) {
-      errorHandler(error, setErrors)
-    }
-  }
-
-  const onEndChange = event => {
-    try {
-      setErrors({})
-      const value = Number(event.target.value)
-      validate(value, 'end')
-      validator.editor.end(value)
-      onChange(event)
-    } catch (error) {
-      errorHandler(error, setErrors)
-    }
-  }
-
-  const onStartBlur = event => {
-    try {
-      const value = Number(event.target.value)
-      validate(value, 'start')
-      validate(end, 'end')
-    } catch (error) {
-      errorHandler(error, setErrors)
-    }
-  }
-
-  const onEndBlur = event => {
-    try {
-      const value = Number(event.target.value)
-      validate(value, 'end')
-      validate(start, 'start')
-    } catch (error) {
-      errorHandler(error, setErrors)
-    }
+    setDraft(prev => ({ ...prev, [id]: value }))
   }
   
   return (
