@@ -85,12 +85,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   }
 
   const validateCaption = caption => {
-    // check min/max for each,
-    // check min distance between start and end to prevent flicker
-
-    // maximum of 42 characters per line, 2 lines max
-    // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
-
     // this is required for user altered input times:
     const hasOverlap = captions.some(existing => {
       if (existing.id === caption.id) {
@@ -117,6 +111,9 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       const end = validator.editor.end(activeCaption.end)
       const style = activeCaption.style
       const segments = normalizeSegments(text, activeCaption.segments)
+      /* All data will be moved to the parent so opening and closing menu wont lose existing data
+         then, createCaption can exist affectivly inside the clicktoclose functionality in Editor.
+      */
       createCaption({ id, text, start, end, style, segments })
       setActiveCaption({
         id: crypto.randomUUID(),
