@@ -6,7 +6,10 @@ const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, requ
   const inputRef = useRef(null)
 
   const focusInvalidInput = () => {
-    const form = inputRef.current?.form // .closest('form')
+    const form = inputRef.current?.form 
+    if (!form) {
+      return
+    }
     const invalidInput = [...form.elements].find(
       input => input.hasAttribute('aria-invalid')
     )
