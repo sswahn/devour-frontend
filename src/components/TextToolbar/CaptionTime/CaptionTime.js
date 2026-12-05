@@ -72,6 +72,7 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const onStartChange = useDebounce(event => {
     try {
+      setErrors({})
       const value = Number(event.target.value)
       validate(value, 'start')
       validator.editor.start(value)
@@ -83,6 +84,7 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const onEndChange = useDebounce(event => {
     try {
+      setErrors({})
       const value = Number(event.target.value)
       validate(value, 'end')
       validator.editor.end(value)
@@ -91,6 +93,26 @@ function CaptionTime({ start, end, onChange, duration }) {
       errorHandler(error, setErrors)
     }
   }, 300)
+
+  const onStartBlur = event => {
+    try {
+      const value = Number(event.target.value)
+      validate(value, 'start')
+      validate(end, 'end')
+    } catch (error) {
+      errorHandler(error, setErrors)
+    }
+  }
+
+  const onEndBlur = event => {
+    try {
+      const value = Number(event.target.value)
+      validate(value, 'end')
+      validate(start, 'start')
+    } catch (error) {
+      errorHandler(error, setErrors)
+    }
+  }
   
   return (
     <div className={styles.captionTime}>
@@ -103,7 +125,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={start.toFixed(2)}
         error={errors.start}
         onChange={onStartChange}
-        onBlur={}
+        onBlur={onStartBlur}
         required={true} />
       <Input
         id="end"
@@ -114,7 +136,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={end.toFixed(2)}
         error={errors.end}
         onChange={onEndChange}
-        onBlur={}
+        onBlur={onEndBlur}
         required={true} />
     </div>
   )
