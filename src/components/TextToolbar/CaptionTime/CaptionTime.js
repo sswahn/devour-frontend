@@ -22,7 +22,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
     afterStart: (value, end) => value > start,
-    minDuration: (value, { start, end, min }) => end - value >= min
+    //minDuration: (value, { start, end, min }) => end - value >= min // this needs work
   }
 
   const errorMessages = {
@@ -33,7 +33,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: 'Must not exceed the video duration.',
     beforeEnd: 'Must be before caption end time.',
     afterStart: 'Must be after caption start time.',
-    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
+   // minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
   const schema = {
