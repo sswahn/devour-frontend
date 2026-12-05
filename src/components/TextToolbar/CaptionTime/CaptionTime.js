@@ -22,7 +22,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
     afterStart: (value, end) => value > start,
-    //minDuration: (value, { start, end, min }) => end - value >= min // this needs work
+    minDuration: (value, { start, end, min }) => 
+      field === 'start' ? end - value >= min : value - start >= min
   }
 
   const errorMessages = {
@@ -43,7 +44,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       nonNegative: true,
       beforeDuration: duration,
       beforeEnd: end,
-      minDuration: { start, end, min: 1 }
+      minDuration: { end, min: 1 }
     },
     end: {
       required: true, // must execute first
@@ -51,7 +52,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       nonNegative: true,
       withinDuration: duration,
       afterStart: start,
-      minDuration: { start, end, min: 1 }
+      minDuration: { start, min: 1 }
     }
   }
   
