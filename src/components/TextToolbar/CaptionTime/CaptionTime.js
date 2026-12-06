@@ -89,12 +89,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       delete next[field]
       return next
     })
-    onChange({
-      target: {
-        id: newId,
-        value: newValue
-      }
-    })
+    onChange({ target: { id: field, value } })
   }
   
   return (
