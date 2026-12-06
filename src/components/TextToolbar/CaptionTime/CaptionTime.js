@@ -3,6 +3,7 @@ import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
 function CaptionTime({ start, end, onChange, duration }) {
+  const [draft, setDraft] = useState(() => { start, end })
   const [errors, setErrors] = useState({})
   
   const rules = {
@@ -84,6 +85,10 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   // consider a slider along with inputs
+
+  // the display needs to use a draft until validated.
+  // it doesnt update properly due to not reaching onChange.
+  // so setDraft -> validate -> onChange
   
   return (
     <div className={styles.captionTime}>
