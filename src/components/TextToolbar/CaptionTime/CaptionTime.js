@@ -83,12 +83,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
-    const otherField = id === 'start' ? 'end' : 'start'
-    const otherValue = otherField === 'start' ? start : end
-    const third = validate(otherValue, otherField, comparisonSchema)
-    if (!third.isValid) {
-      return setErrors({ [otherField]: third.message })
-    }
     setErrors({})
     onChange(event)
   }
