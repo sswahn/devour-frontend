@@ -1,19 +1,16 @@
-import { useState, useRef, useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import styles from './Input.module.css'
 
 const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, required = false, ...props }) => {
   const inputRef = useRef(null)
 
-  const focusInvalidInput = () => {
-    const form = inputRef.current?.form 
-    if (!form) {
-      return
+  const focusInvalidInput = () => inputRef.current?.focus()
+
+  useEffect(() => {
+    if (error) {
+      focusInvalidInput()
     }
-    const invalidInput = [...form.elements].find(
-      input => input.hasAttribute('aria-invalid')
-    )
-    invalidInput.focus()
-  }
+  }, [error])
   
   return (
     <div className={styles.input}>
