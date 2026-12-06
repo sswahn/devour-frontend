@@ -2,10 +2,6 @@ import { useState } from 'react'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
-// check min/max for each,
-// maximum of 42 characters per line, 2 lines max
-// and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
-
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
   
