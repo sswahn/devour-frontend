@@ -71,14 +71,15 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const handleOnChange = event => {
     const { id, value } = event.target
-    const first = validate(value, id, individualSchema) 
+    const newValue = value.trim()
+    const first = validate(newValue, id, individualSchema) 
     if (!first.isValid) {
       return setErrors({ [id]: first.message })
     }
-    const nextStart = id === 'start' ? value : start
-    const nextEnd = id === 'end' ? value : end
+    const nextStart = id === 'start' ? newValue : start
+    const nextEnd = id === 'end' ? newValue : end
     const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
-    const second = validate(value, id, comparisonSchema)
+    const second = validate(newValue, id, comparisonSchema)
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
