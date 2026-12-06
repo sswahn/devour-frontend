@@ -13,7 +13,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     required: value => value !== '',
     isNumber: value => Number.isFinite(Number(value)),
     nonNegative: value => Number(value) >= 0,
-    beforeDuration: (value, duration) => Number(value) < duration,
+    beforeDuration: (value, duration) => Number(value) < duration - 1,
     withinDuration: (value, duration) => Number(value) <= duration,
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
@@ -39,7 +39,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       required: true,
       isNumber: true,
       nonNegative: true,
-      beforeDuration: duration - 1
+      beforeDuration: duration
     },
     end: {
       required: true,
