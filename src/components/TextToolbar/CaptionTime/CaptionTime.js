@@ -8,7 +8,6 @@ function CaptionTime({ start, end, onChange, duration }) {
   
   const rules = {
     required: value => value !== '',
-    isNumber: value => value !== '' && Number.isFinite(Number(value)),
     nonNegative: value => Number(value) >= 0,
     beforeDuration: (value, duration) => Number(value) < duration,
     withinDuration: (value, duration) => Number(value) <= duration,
@@ -22,7 +21,6 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const errorMessages = {
     required: () => 'This field is required.',
-    isNumber: () => 'Value must be a valid number.',
     nonNegative: () => 'Must be a non-negative number.',
     beforeDuration: () => 'Must begin before the video ends.',
     withinDuration: () => 'Must not exceed the video duration.',
@@ -34,13 +32,11 @@ function CaptionTime({ start, end, onChange, duration }) {
   const individualSchema = {
     start: {
       required: true,
-      isNumber: true,
       nonNegative: true,
       beforeDuration: duration
     },
     end: {
       required: true,
-      isNumber: true,
       nonNegative: true,
       withinDuration: duration,
     }
@@ -67,7 +63,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const handleOnChange = event => {
-    setErrors({})
+    //setErrors({}) // errors not disappearing from display once triggered. they will change with different validation, but never reset.
     const { id, value } = event.target
     setDraft(prev => ({ ...prev, [id]: value }))
     const newValue = value.trim()
@@ -82,6 +78,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
+    setErrors({}) 
     onChange(event)
   }
 
