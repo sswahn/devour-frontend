@@ -90,7 +90,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors(prev => ({ ...prev, [field]: second.message }))
     }
-
     onChange({ target: { id: field, value } })
   }
   
