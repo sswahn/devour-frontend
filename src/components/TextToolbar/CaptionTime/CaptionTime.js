@@ -1,6 +1,4 @@
-import { useState, useEffect } from 'react'
-import * as validator from '../../../utilities/validators'
-import { errorHandler } from '../../../utilities/errorHandler'
+import { useState } from 'react'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
@@ -13,14 +11,14 @@ function CaptionTime({ start, end, onChange, duration }) {
   
   const rules = {
     required: value => value !== '',
-    isNumber: value => Number.isFinite(value),
-    nonNegative: value => value >= 0,
-    beforeDuration: (value, duration) => value < duration,
-    withinDuration: (value, duration) => value <= duration,
-    beforeEnd: (value, end) => value < end,
-    afterStart: (value, start) => value > start,
+    isNumber: value => Number.isFinite(Number(value)),
+    nonNegative: value => Number(value) >= 0,
+    beforeDuration: (value, duration) => Number(value) < duration,
+    withinDuration: (value, duration) => Number(value) <= duration,
+    beforeEnd: (value, end) => Number(value) < end,
+    afterStart: (value, start) => Number(value) > start,
     minDuration: (value, {otherValue, field}) => 
-      field === 'start' ? otherValue - value >= 1 : value - otherValue >= 1
+      field === 'start' ? otherValue - Number(value) >= 1 : Number(value) - otherValue >= 1
   }
 
   const errorMessages = {
@@ -71,15 +69,14 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const handleOnChange = event => {
     const { id, value } = event.target
-    const newValue = Number(value)
-    const first = validate(newValue, id, individualSchema) 
+    const first = validate(value, id, individualSchema) 
     if (!first.isValid) {
       return setErrors({ [id]: first.message })
     }
-    const nextStart = id === 'start' ? newValue : start
-    const nextEnd = id === 'end' ? newValue : end
+    const nextStart = id === 'start' ? value : start
+    const nextEnd = id === 'end' ? value : end
     const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
-    const second = validate(newValue, id, comparisonSchema)
+    const second = validate(value, id, comparisonSchema)
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
