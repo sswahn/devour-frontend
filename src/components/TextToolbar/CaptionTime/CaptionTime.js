@@ -20,15 +20,15 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => value <= duration,
     beforeEnd: (value, end) => value < end,
     afterStart: (value, start) => value > start,
-    minDuration: (value, { field, start, end, min }) => 
-      field === 'start' ? end - value >= min : value - start >= min
+    minDuration: (value, {otherValue, field}) => 
+      field === 'start' ? otherValue - value >= 1 : value - otherValue >= 1
   }
 
   const errorMessages = {
     required: () => 'This field is required.',
     isNumber: () => 'Value must be a valid number.',
     nonNegative: () => 'Must be a non-negative number.',
-    beforeDuration: () => 'Must be before the video ends.',
+    beforeDuration: () => 'Must begin before the video ends.',
     withinDuration: () => 'Must not exceed the video duration.',
     beforeEnd: () => 'Must be before caption end time.',
     afterStart: () => 'Must be after caption start time.',
@@ -36,20 +36,28 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   // consider updating primary validation with schema object rather than function param
-  const schema = {
+  const individualSchema = {
     start: {
       required: true, // must execute first
       isNumber: true,
       nonNegative: true,
-      beforeDuration: duration,
-      beforeEnd: end,
-      minDuration: { field: 'start', start, end, min: 1 }
+      beforeDuration: duration - 1,
+
     },
     end: {
       required: true, // must execute first
       isNumber: true,
       nonNegative: true,
       withinDuration: duration,
+    }
+  }
+
+  const comparisonSchema = {
+    start: {
+      beforeEnd: end,
+      minDuration: { field: 'start', start, end, min: 1 }
+    },
+    end: {
       afterStart: start,
       minDuration: { field:'end', start, end, min: 1 }
     }
@@ -57,11 +65,31 @@ function CaptionTime({ start, end, onChange, duration }) {
   
   const validate = (value, field) => {
     for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
-      if (!rules[ruleKey](value, ruleValue)) {
+      if (!individualRules[ruleKey](value, ruleValue)) {
         return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
       }
     }
     return { isValid: true }
+  }
+
+  const validateTimeRange = (value, field) => {
+    const otherValue = field === 'start' ? end : start
+
+
+    const isValidRange = field === 'start'
+      ? value < otherValue, // beforeEnd
+      : value > otherValue // afterStart
+    
+    const isValidMinDuration = field === 'start'
+      ? otherValue - value >= 1
+      : value - otherValue >= 1
+  
+    return isValidRange && isValidMinDuration
+      ? { isValid: true }
+      : {
+          isValid: false,
+          message: 'Caption duration must be at least 1 second.'
+        }
   }
 
   const handleOnChange = event => {
