@@ -4,11 +4,9 @@ import styles from './Input.module.css'
 const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, required = false, ...props }) => {
   const inputRef = useRef(null)
 
-  const focusInvalidInput = () => inputRef.current?.focus()
-
   useEffect(() => {
     if (error) {
-      focusInvalidInput()
+      inputRef.current?.focus()
     }
   }, [error])
   
