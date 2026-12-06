@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, Fragment } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import { renderCaption } from '../../../utilities/renderCaption'
-import { add } from '../../../utilities/math'
+import { add, min } from '../../../utilities/math'
 import { DEFAULT_TEXT_STYLE } from '../../../constants/defaultTextStyle'
 import useCaptions from '../../../hooks/useCaptions'
 import * as config from '../../../config'
@@ -24,7 +24,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       id: crypto.randomUUID(),
       text: '',
       start: now, 
-      end: add(now, '3'), duration), // Math.min(now + 3, Math.round(duration * 100) / 100),
+      end: min(add(now, '3'), duration), // Math.min(now + 3, Math.round(duration * 100) / 100),
       style: DEFAULT_TEXT_STYLE,
       segments: []
     }
