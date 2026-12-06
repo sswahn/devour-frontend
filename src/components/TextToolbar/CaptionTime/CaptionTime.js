@@ -69,6 +69,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   const handleOnChange = event => {
     setErrors({})
     const { id, value } = event.target
+    setDraft(prev => ({ ...prev, [id]: value }))
     const newValue = value.trim()
     const first = validate(newValue, id, individualSchema) 
     if (!first.isValid) {
@@ -98,7 +99,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="Start"
-        value={start}
+        value={draft.start}
         error={errors.start}
         onChange={handleOnChange}
         required={true} />
@@ -108,7 +109,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="End"
-        value={end}
+        value={draft.end}
         error={errors.end}
         onChange={handleOnChange}
         required={true} />
