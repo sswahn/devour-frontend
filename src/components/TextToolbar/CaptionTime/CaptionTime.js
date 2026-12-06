@@ -63,7 +63,10 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const handleOnChange = event => {
-    //setErrors({}) // errors not disappearing from display once triggered. they will change with different validation, but never reset.
+    // errormessage should reset immediately once user attempts changes.
+    // however the previous error message always remains, for some reason.
+    // error messages can update as the occur, but the last one always remains.
+    setErrors({})
     const { id, value } = event.target
     setDraft(prev => ({ ...prev, [id]: value }))
     const newValue = value.trim()
@@ -78,7 +81,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
-    setErrors({}) 
     onChange(event)
   }
 
