@@ -24,7 +24,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
       id: crypto.randomUUID(),
       text: '',
       start: now, 
-      end: min(add(now, '3'), duration), // Math.min(now + 3, Math.round(duration * 100) / 100),
+      end: min(add(now, '3'), duration),
       style: DEFAULT_TEXT_STYLE,
       segments: []
     }
