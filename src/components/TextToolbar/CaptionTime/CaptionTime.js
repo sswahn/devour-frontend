@@ -11,7 +11,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   
   const rules = {
     required: value => value !== '',
-    isNumber: value => Number.isFinite(Number(value)),
+    isNumber: value => value !== '' && Number.isFinite(Number(value)),
     nonNegative: value => Number(value) >= 0,
     beforeDuration: (value, duration) => Number(value) < duration,
     withinDuration: (value, duration) => Number(value) <= duration,
