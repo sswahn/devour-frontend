@@ -18,7 +18,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
     minDuration: (value, {otherValue, field}) => 
-      field === 'start' ? otherValue - Number(value) >= 1 : Number(value) - otherValue >= 1
+      field === 'start' 
+        ? otherValue - Number(value) >= 1 
+        : Number(value) - otherValue >= 1
   }
 
   const errorMessages = {
