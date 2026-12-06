@@ -86,7 +86,12 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [newId]: second.message })
     }
-    onChange(event)
+    onChange({
+      target: {
+        id: newId,
+        value: newValue
+      }
+    })
   }
 
   // consider a slider along with inputs
