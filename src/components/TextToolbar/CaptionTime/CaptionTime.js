@@ -74,7 +74,11 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const handleOnChange = event => {
     const { field, value } = normalizeEvent(event)
-    setErrors({})
+    setErrors(prev => {
+      const next = { ...prev }
+      delete next[field]
+      return next
+    })
     const nextDraft = { ...draft, [field]: value }
     setDraft(nextDraft)
     const first = validate(value, field, individualSchema) 
