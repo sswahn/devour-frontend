@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, Fragment } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import { renderCaption } from '../../../utilities/renderCaption'
-import {} from '../../../utilities/math'
+import { toDecimal, minExact, addExact } from '../../../utilities/math'
 import { DEFAULT_TEXT_STYLE } from '../../../constants/defaultTextStyle'
 import useCaptions from '../../../hooks/useCaptions'
 import * as config from '../../../config'
