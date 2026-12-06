@@ -9,6 +9,5 @@ export const add = (a, b) => {
   return `${result / 100n}.${String(result % 100n).padStart(2, '0')}`
 }
 
-export const min = (a, b) => {
-  return toInteger(a) < toInteger(b) ? String(a) : String(b)
-}
+export const min = (a, b) => toInteger(a) < toInteger(b) ? String(a) : String(b)
+
