@@ -113,6 +113,22 @@ function CaptionTime({ start, end, onChange, duration }) {
         error={errors.end}
         onChange={handleOnChange}
         required={true} />
+
+        {/* consider a slider component */}
+      <div>
+        <label htmlFor="draftDuration">
+          {`Duration: ${draft.end - draft.start} seconds`}
+        </label>
+        <input 
+          id="draftDuration"
+          value={parseInt(draft.end - draft.start)}
+          onChange={(e) => setDraft(prev => ({ ...prev, end: e.target.value }))} 
+          type="range" 
+          name="draftDuration" 
+          min="1" 
+          max={duration} 
+          aria-valuetext={draft.end - draft.start} />
+      </div>
     </div>
   )
 } 
