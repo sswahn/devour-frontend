@@ -66,6 +66,7 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   const handleOnChange = event => {
+    setErrors({})
     const { id, value } = event.target
     const newValue = value.trim()
     const first = validate(newValue, id, individualSchema) 
@@ -79,7 +80,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
-    setErrors({})
     onChange(event)
   }
 
