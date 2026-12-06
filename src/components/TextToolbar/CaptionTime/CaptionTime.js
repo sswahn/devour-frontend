@@ -67,7 +67,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     // however the previous error message always remains, for some reason.
     // error messages can update as the occur, but the last one always remains.
     const { id, value } = event.target
-    const newId = id = 'draftDuration' ? 'end' : id
+    const newId = id === 'draftDuration' ? 'end' : id
     setDraft(prev => ({ ...prev, [newId]: value }))
     setErrors(prev => {
       const next = { ...prev }
