@@ -62,30 +62,33 @@ function CaptionTime({ start, end, onChange, duration }) {
     return { isValid: true }
   }
 
-  const handleOnChange = event => {
-    // errormessage should reset immediately once user attempts changes.
-    // however the previous error message always remains, for some reason.
-    // error messages can update as the occur, but the last one always remains.
+  const normalizeEvent = event => {
     const { id, value } = event.target
-    const newId = id === 'draftDuration' ? 'end' : id
-    setDraft(prev => ({ ...prev, [newId]: value }))
+    const field = id === 'draftDuration' ? 'end' : id
+    const newValue = id === 'draftDuration'
+      ? String(Number(draft.start) + Number(value))
+      : value.trim()
+    return { field, value: newValue }
+  }
+
+  const handleOnChange = event => {
+    const { field, value } = normalizeEvent(event)
+    const nextDraft = { ...draft, [field]: newValue }
+    setDraft(nextDraft)
+    const first = validate(value, field, individualSchema) 
+    if (!first.isValid) {
+      return setErrors({ [field]: first.message })
+    }
+    const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
+    const second = validate(value, field, comparisonSchema)
+    if (!second.isValid) {
+      return setErrors({ [field]: second.message })
+    }
     setErrors(prev => {
       const next = { ...prev }
-      delete next[newId]
+      delete next[field]
       return next
     })
-    const newValue = id === 'draftDuration' ? Number(draft.start) + Number(value) : value.trim()
-    const first = validate(newValue, newId, individualSchema) 
-    if (!first.isValid) {
-      return setErrors({ [newId]: first.message })
-    }
-    const nextStart = newId === 'start' ? newValue : draft.start
-    const nextEnd = newId === 'end' ? newValue : draft.end
-    const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
-    const second = validate(newValue, newId, comparisonSchema)
-    if (!second.isValid) {
-      return setErrors({ [newId]: second.message })
-    }
     onChange({
       target: {
         id: newId,
@@ -93,12 +96,6 @@ function CaptionTime({ start, end, onChange, duration }) {
       }
     })
   }
-
-  // consider a slider along with inputs
-
-  // the display needs to use a draft until validated.
-  // it doesnt update properly due to not reaching onChange.
-  // so setDraft -> validate -> onChange
   
   return (
     <div className={styles.captionTime}>
