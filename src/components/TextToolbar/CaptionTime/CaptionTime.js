@@ -17,10 +17,10 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: (value, duration) => Number(value) <= duration,
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
-    minDuration: (value, {otherValue, field}) => 
+    minDuration: (value, {otherValue, field, min}) => 
       field === 'start' 
-        ? otherValue - Number(value) >= 1 
-        : Number(value) - otherValue >= 1
+        ? otherValue - Number(value) >= min 
+        : Number(value) - otherValue >= min
   }
 
   const errorMessages = {
@@ -31,7 +31,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: () => 'Must not exceed the video duration.',
     beforeEnd: () => 'Must be before caption end time.',
     afterStart: () => 'Must be after caption start time.',
-    minDuration: () => `Caption duration must be at least 1 second.`
+    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
   const individualSchema = {
@@ -52,11 +52,11 @@ function CaptionTime({ start, end, onChange, duration }) {
   const createComparisonSchema = (start, end) => ({
     start: {
       beforeEnd: end,
-      minDuration: { otherValue: end, field: 'start' }
+      minDuration: { otherValue: end, field: 'start', min: 1 }
     },
     end: {
       afterStart: start,
-      minDuration: { otherValue: start, field: 'end' }
+      minDuration: { otherValue: start, field: 'end', min: 1 }
     }
   })
   
@@ -83,6 +83,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
+    // i dont think this 3rd check is necessary:
     const otherField = id === 'start' ? 'end' : 'start'
     const otherValue = otherField === 'start' ? start : end
     const third = validate(otherValue, otherField, comparisonSchema)
