@@ -31,7 +31,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     withinDuration: () => 'Must not exceed the video duration.',
     beforeEnd: () => 'Must be before caption end time.',
     afterStart: () => 'Must be after caption start time.',
-    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
+    minDuration: () => `Caption duration must be at least 1 second.`
   }
 
   const individualSchema = {
