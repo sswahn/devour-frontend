@@ -74,7 +74,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       delete next[newId]
       return next
     })
-    const newValue = value.trim()
+    const newValue = id === 'draftDuration' ? Number(draft.start) + Number(value) : value.trim()
     const first = validate(newValue, newId, individualSchema) 
     if (!first.isValid) {
       return setErrors({ [newId]: first.message })
