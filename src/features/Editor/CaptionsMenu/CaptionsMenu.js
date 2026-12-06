@@ -18,11 +18,12 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     const { currentTime, duration } = videoRef.current ?? {}
     // check that end doesnt overlap the start time of a possible following caption
     // search for next caption after current time make sure its greater than currentTime + 3
+    const now = Math.round(currentTime * 100) / 100
     return {
       id: crypto.randomUUID(),
       text: '',
-      start: currentTime, 
-      end: Math.min(currentTime + 3, duration),
+      start: now, 
+      end: Math.min(now + 3, Math.round(duration * 100) / 100),
       style: DEFAULT_TEXT_STYLE,
       segments: []
     }
@@ -50,7 +51,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     if (id === 'text') {
       return updateActiveCaptionText(value)
     }
-    setActiveCaption(prev => ({ ...prev, [id]: Number(value.toFixed(2)) })) // this will only ever be start or end
+    setActiveCaption(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // this will only ever be start or end
   }
 
   const updateActiveCaptionStyle = update => {
