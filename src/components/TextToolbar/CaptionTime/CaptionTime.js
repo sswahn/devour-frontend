@@ -66,20 +66,25 @@ function CaptionTime({ start, end, onChange, duration }) {
     // errormessage should reset immediately once user attempts changes.
     // however the previous error message always remains, for some reason.
     // error messages can update as the occur, but the last one always remains.
-    setErrors({})
     const { id, value } = event.target
-    setDraft(prev => ({ ...prev, [id]: value }))
+    const newId = id = 'draftDuration' ? 'end' : id
+    setDraft(prev => ({ ...prev, [newId]: value }))
+    setErrors(prev => {
+      const next = { ...prev }
+      delete next[newId]
+      return next
+    })
     const newValue = value.trim()
-    const first = validate(newValue, id, individualSchema) 
+    const first = validate(newValue, newId, individualSchema) 
     if (!first.isValid) {
-      return setErrors({ [id]: first.message })
+      return setErrors({ [newId]: first.message })
     }
-    const nextStart = id === 'start' ? newValue : draft.start
-    const nextEnd = id === 'end' ? newValue : draft.end
+    const nextStart = newId === 'start' ? newValue : draft.start
+    const nextEnd = newId === 'end' ? newValue : draft.end
     const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
-    const second = validate(newValue, id, comparisonSchema)
+    const second = validate(newValue, newId, comparisonSchema)
     if (!second.isValid) {
-      return setErrors({ [id]: second.message })
+      return setErrors({ [newId]: second.message })
     }
     onChange(event)
   }
@@ -120,8 +125,8 @@ function CaptionTime({ start, end, onChange, duration }) {
         </label>
         <input 
           id="draftDuration"
-          value={parseInt(draft.end - draft.start)}
-          onChange={(e) => setDraft(prev => ({ ...prev, end: e.target.value }))} 
+          value={draft.end - draft.start}
+          onChange={handleOnChange} 
           type="range" 
           name="draftDuration" 
           min="1" 
