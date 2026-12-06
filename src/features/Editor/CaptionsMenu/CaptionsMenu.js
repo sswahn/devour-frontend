@@ -50,7 +50,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     if (id === 'text') {
       return updateActiveCaptionText(value)
     }
-    setActiveCaption(prev => ({ ...prev, [id]: value }))
+    setActiveCaption(prev => ({ ...prev, [id]: Number(value) })) // this will only ever be start or end
   }
 
   const updateActiveCaptionStyle = update => {
