@@ -93,7 +93,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="Start"
-        value={start.toFixed(2)}
+        value={start}
         error={errors.start}
         onChange={handleOnChange}
         required={true} />
@@ -103,7 +103,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="End"
-        value={end.toFixed(2)}
+        value={end}
         error={errors.end}
         onChange={handleOnChange}
         required={true} />
