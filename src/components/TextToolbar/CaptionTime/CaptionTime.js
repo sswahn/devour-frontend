@@ -10,7 +10,6 @@ import styles from './CaptionTime.module.css'
 
 function CaptionTime({ start, end, onChange, duration }) {
   const [errors, setErrors] = useState({})
-  // consider a slider along with inputs
   
   const rules = {
     required: value => value !== '',
@@ -35,83 +34,60 @@ function CaptionTime({ start, end, onChange, duration }) {
     minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
-  // consider updating primary validation with schema object rather than function param
   const individualSchema = {
     start: {
-      required: true, // must execute first
+      required: true,
       isNumber: true,
       nonNegative: true,
-      beforeDuration: duration - 1,
-
+      beforeDuration: duration - 1
     },
     end: {
-      required: true, // must execute first
+      required: true,
       isNumber: true,
       nonNegative: true,
       withinDuration: duration,
     }
   }
 
-  const comparisonSchema = {
+  const createComparisonSchema = (start, end) => ({
     start: {
       beforeEnd: end,
-      minDuration: { field: 'start', start, end, min: 1 }
+      minDuration: { otherValue: end, field: 'start' }
     },
     end: {
       afterStart: start,
-      minDuration: { field:'end', start, end, min: 1 }
+      minDuration: { otherValue: start, field: 'end' }
     }
-  }
+  })
   
-  const validate = (value, field) => {
+  const validate = (value, field, schema) => {
     for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
-      if (!individualRules[ruleKey](value, ruleValue)) {
+      if (!rules[ruleKey](value, ruleValue)) {
         return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
       }
     }
     return { isValid: true }
   }
 
-  const validateTimeRange = (value, field) => {
-    const otherValue = field === 'start' ? end : start
-
-
-    const isValidRange = field === 'start'
-      ? value < otherValue, // beforeEnd
-      : value > otherValue // afterStart
-    
-    const isValidMinDuration = field === 'start'
-      ? otherValue - value >= 1
-      : value - otherValue >= 1
-  
-    return isValidRange && isValidMinDuration
-      ? { isValid: true }
-      : {
-          isValid: false,
-          message: 'Caption duration must be at least 1 second.'
-        }
-  }
-
   const handleOnChange = event => {
     const { id, value } = event.target
-    const first = validate(Number(value), id) 
+    const newValue = Number(value)
+    const first = validate(newValue, id, individualSchema) 
     if (!first.isValid) {
       return setErrors({ [id]: first.message })
     }
-    // Validate the other field against the latest value.
-    const otherField = id === 'start' ? 'end' : 'start'
-    const otherValue = otherField === 'start' ? start : end
-
-    // This needs a reference to the new value,
-    // Also its a different in that it only needs to perform time comparisons, not other basic validation
-    // might be worth creating a new validation function just for comparision.
-    const second = validate(Number(otherValue), otherField)
+    const nextStart = id === 'start' ? newValue : start
+    const nextEnd = id === 'end' ? newValue : end
+    const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
+    const second = validate(newValue, id, comparisonSchema)
     if (!second.isValid) {
-      return setErrors({ [otherField]: second.message })
+      return setErrors({ [id]: second.message })
     }
     setErrors({})
     onChange(event)
   }
+
+  // consider a slider along with inputs
   
   return (
     <div className={styles.captionTime}>
