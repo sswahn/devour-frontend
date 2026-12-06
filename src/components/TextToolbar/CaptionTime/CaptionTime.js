@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { add, subtract } from '../../../utilities/math'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
@@ -66,7 +67,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     const { id, value } = event.target
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
-      ? String(Number(draft.start) + Number(value))
+      ? add(draft.start, value)// String(Number(draft.start) + Number(value))
       : value.trim()
     return { field, value: newValue }
   }
@@ -118,18 +119,18 @@ function CaptionTime({ start, end, onChange, duration }) {
         {/* consider a slider component */}
       <div>
         <label htmlFor="draftDuration">
-          {`Duration: ${draft.end - draft.start} seconds`}
+          {`Duration: ${subtract(draft.end, draft.start)} seconds`}
         </label>
         <input 
           id="draftDuration"
-          value={draft.end - draft.start}
+          value={subtract(draft.end, draft.start)}
           onChange={handleOnChange} 
           type="range" 
           name="draftDuration" 
           min="1" 
           max={duration} 
           step=".01"
-          aria-valuetext={draft.end - draft.start} />
+          aria-valuetext={subtract(draft.end, draft.start)} />
       </div>
     </div>
   )
