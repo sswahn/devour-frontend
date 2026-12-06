@@ -2,7 +2,18 @@
 
 .captionTime {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 8px;
   width: 100%;
+}
+
+/* First two items share the top row */
+.captionTime > div:nth-child(-n+2) {
+  flex: 1;
+}
+
+/* Third (last) item takes its own full line below */
+.captionTime > div:last-child {
+  flex-basis: 100%;
 }
