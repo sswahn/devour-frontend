@@ -83,7 +83,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors({ [id]: second.message })
     }
-    // i dont think this 3rd check is necessary:
     const otherField = id === 'start' ? 'end' : 'start'
     const otherValue = otherField === 'start' ? start : end
     const third = validate(otherValue, otherField, comparisonSchema)
