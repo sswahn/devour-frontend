@@ -101,7 +101,6 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="Start"
-        maxlength="5"
         value={draft.start}
         error={errors.start}
         onChange={handleOnChange}
@@ -112,7 +111,6 @@ function CaptionTime({ start, end, onChange, duration }) {
         type="number" 
         step="any"
         label="End"
-        maxlength="5"
         value={draft.end}
         error={errors.end}
         onChange={handleOnChange}
