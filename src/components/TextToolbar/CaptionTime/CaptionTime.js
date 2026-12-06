@@ -124,6 +124,7 @@ function CaptionTime({ start, end, onChange, duration }) {
           name="draftDuration" 
           min="1" 
           max={duration} 
+          step=".01"
           aria-valuetext={draft.end - draft.start} />
       </div>
     </div>
