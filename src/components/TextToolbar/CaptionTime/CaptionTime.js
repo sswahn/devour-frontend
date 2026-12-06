@@ -74,8 +74,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (!first.isValid) {
       return setErrors({ [id]: first.message })
     }
-    const nextStart = id === 'start' ? newValue : start
-    const nextEnd = id === 'end' ? newValue : end
+    const nextStart = id === 'start' ? newValue : draft.start
+    const nextEnd = id === 'end' ? newValue : draft.end
     const comparisonSchema = createComparisonSchema(nextStart, nextEnd)
     const second = validate(newValue, id, comparisonSchema)
     if (!second.isValid) {
