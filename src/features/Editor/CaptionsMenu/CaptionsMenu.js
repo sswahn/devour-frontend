@@ -18,12 +18,12 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     const { currentTime, duration } = videoRef.current ?? {}
     // check that end doesnt overlap the start time of a possible following caption
     // search for next caption after current time make sure its greater than currentTime + 3
-    const now = Math.round(currentTime * 100) / 100
+    const now = toDecimal(BigInt(Math.round(currentTime * 100))) // Math.round(currentTime * 100) / 100
     return {
       id: crypto.randomUUID(),
       text: '',
       start: now, 
-      end: Math.min(now + 3, Math.round(duration * 100) / 100),
+      end: minExact(addExact(now, '3'), duration), // Math.min(now + 3, Math.round(duration * 100) / 100),
       style: DEFAULT_TEXT_STYLE,
       segments: []
     }
