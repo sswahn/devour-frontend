@@ -84,6 +84,9 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     })
   }
 
+  // maximum of 42 characters per line, 2 lines max
+  // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
+
   const validateCaption = caption => {
     // this is required for user altered input times:
     const hasOverlap = captions.some(existing => {
