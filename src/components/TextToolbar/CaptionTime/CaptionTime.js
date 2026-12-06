@@ -76,20 +76,21 @@ function CaptionTime({ start, end, onChange, duration }) {
     const { field, value } = normalizeEvent(event)
     const nextDraft = { ...draft, [field]: value }
     setDraft(nextDraft)
-    const first = validate(value, field, individualSchema) 
-    if (!first.isValid) {
-      return setErrors({ [field]: first.message })
-    }
-    const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
-    const second = validate(value, field, comparisonSchema)
-    if (!second.isValid) {
-      return setErrors({ [field]: second.message })
-    }
     setErrors(prev => {
       const next = { ...prev }
       delete next[field]
       return next
     })
+    const first = validate(value, field, individualSchema) 
+    if (!first.isValid) {
+      return setErrors(prev => ({ ...prev, [field]: first.message }))
+    }
+    const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
+    const second = validate(value, field, comparisonSchema)
+    if (!second.isValid) {
+      return setErrors(prev => ({ ...prev, [field]: second.message }))
+    }
+
     onChange({ target: { id: field, value } })
   }
   
