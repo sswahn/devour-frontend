@@ -3,7 +3,7 @@ import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
 function CaptionTime({ start, end, onChange, duration }) {
-  const [draft, setDraft] = useState(() => { start, end })
+  const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
   
   const rules = {
