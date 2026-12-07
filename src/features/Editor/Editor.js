@@ -110,7 +110,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(config.storage.editor, data)
+    storage.local.set(config.storage.activeEdit, data)
   }, [data])
 
   return (
