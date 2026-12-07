@@ -79,15 +79,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
     return { isValid: true }
   }
-
-  const normalizeTime = value => {
-    if (value === '') {
-      return value
-    }
-    return value
-      .replace(/^\./, '0.')
-      .replace(/\.$/, '')
-  }
   
   const normalizeEvent = event => {
     const { id, value } = event.target
@@ -118,14 +109,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
     onChange({ target: { id: field, value } })
   }
-
-  const onBlur = event => {
-    const { id, value } = event.target
-    const normalized = normalizeTime(value)
-    if (normalized !== value) {
-      setDraft(prev => ({ ...prev, [id]: normalized }))
-    }
-  }
   
   const formatDecimal = value => {
     if (value === '') {
@@ -151,7 +134,6 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={draft.start}
         error={errors.start}
         onChange={handleOnChange}
-        onBlur={onBlur}
         required={true} />
       <Input
         id="end"
@@ -162,7 +144,6 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={draft.end}
         error={errors.end}
         onChange={handleOnChange}
-        onBlur={onBlur}
         required={true} />
 
         {/* consider a slider component */}
