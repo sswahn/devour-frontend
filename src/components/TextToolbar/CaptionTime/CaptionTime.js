@@ -84,9 +84,9 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (value === '') {
       return value
     }
-    return value.startsWith('.')
-      ? `0${value}`
-      : value
+    return value
+      .replace(/^\./, '0.')
+      .replace(/\.$/, '')
   }
   
   const normalizeEvent = event => {
@@ -94,7 +94,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
       ? add(draft.start, value)
-      : normalizeTime(value.trim())
+      : value.trim()
     return { field, value: newValue }
   }
 
