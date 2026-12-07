@@ -1,5 +1,5 @@
 
-const toInteger = value => {
+export const toInteger = value => {
   const [whole, decimal = ''] = String(value).split('.')
   return BigInt(whole + decimal.padEnd(2, '0'))
 }
