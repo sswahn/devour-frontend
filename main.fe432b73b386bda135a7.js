@@ -4062,10 +4062,10 @@ const storage = {
   captions: 'captions',
   cards: 'cards',
   composition: 'composition',
-  edits: 'edits',
   footage: 'footage',
   publisher: 'publisher',
-  queue: 'queue'
+  queue: 'queue',
+  sidecars: 'sidecars'
 };
 const field = {
   location: 'location',
@@ -7904,4 +7904,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.a2571cbe87053e898c2c.js.map
+//# sourceMappingURL=main.fe432b73b386bda135a7.js.map
