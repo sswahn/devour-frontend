@@ -20,7 +20,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       field === 'start' 
         ? otherValue - Number(value) >= min 
         : Number(value) - otherValue >= min,
-    pattern: (value, pattern) => pattern.test(value)
+    pattern: (value, pattern) => pattern.test(String(value))
   }
 
   const errorMessages = {
