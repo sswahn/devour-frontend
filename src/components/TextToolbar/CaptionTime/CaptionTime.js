@@ -28,7 +28,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     nonNegative: () => 'Must be a non-negative number.',
     beforeDuration: () => 'Must begin before the video ends.',
     withinDuration: () => 'Must not exceed the video duration.',
-    pattern: ({ duration }) => `Must be between 0 and ${duration} with up to two decimal places.`,
+    pattern: () => `Must be between 0 and 60 with up to two decimal places.`,
     beforeEnd: () => 'Must be before caption end time.',
     afterStart: () => 'Must be after caption start time.',
     minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
