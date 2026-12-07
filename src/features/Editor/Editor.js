@@ -65,10 +65,10 @@ function Editor({ openCamera, openPublisher }) {
       // change them in Wizard
       // from provider/hook use: 
       
-      //createEdit({ id, text, start, end, style, segments })
+      //createSidecarData({ id, text, start, end, style, segments })
       // might need a type param:
       // const type = 'captions'
-      // createEdit(type, {...})
+      // createSidecarData(type, {...})
       setData({
         id: crypto.randomUUID(),
         text: '',
