@@ -112,6 +112,10 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
   
+  const draftDuration = draft.start === '' || draft.end === ''
+      ? ''
+      : subtract(draft.end, draft.start)
+  
   return (
     <div className={styles.captionTime}>
       <Input
@@ -138,18 +142,18 @@ function CaptionTime({ start, end, onChange, duration }) {
         {/* consider a slider component */}
       <div>
         <label htmlFor="draftDuration">
-          {`Duration: ${subtract(draft.end, draft.start)} seconds`}
+          {`Duration: ${draftDuration === '' ? '' : draftDuration} seconds`}
         </label>
         <input 
           id="draftDuration"
-          value={subtract(draft.end, draft.start)}
+          value={draftDuration}
           onChange={handleOnChange} 
           type="range" 
           name="draftDuration" 
           min="1" 
           max={duration} 
           step=".01"
-          aria-valuetext={subtract(draft.end, draft.start)} />
+          aria-valuetext={draftDuration} />
       </div>
     </div>
   )
