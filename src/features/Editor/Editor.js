@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { renderCaption } from '../../utilities/renderCaption'
 import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
+import { errorHandler } from '../../utilities/errorHandler'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
@@ -9,7 +10,7 @@ import LiveCaptions from './LiveCaptions/LiveCaptions'
 import LiveCards from './LiveCards/LiveCards'
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
-import CaptionsMenu from './CaptionsMenu/CaptionsMenu'
+import TextEditor from './TextEditor/TextEditor'
 import CardsMenu from './CardsMenu/CardsMenu'
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Editor.module.css'
@@ -18,13 +19,14 @@ import styles from './Editor.module.css'
 
 // if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
-    const [activeCaption, setActiveCaption] = useState(() => {
+  const [data, setData] = useState(() => { 
+    // return localstorage if not null
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
       return {}
     }
-    // check that end doesnt overlap the start time of a possible following caption
-    // search for next caption after current time make sure its greater than currentTime + 3
+    // check that end doesnt overlap the start time of a possible following item
+    // search for next item after currentTime make sure its greater than currentTime + 3
 
     const currentTime = Math.min(Math.round(video.currentTime * 100) / 100, video.duration)
     const duration = Math.floor(video.duration * 100) / 100
@@ -44,25 +46,22 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-
-
-  const saveCaption = () => {
-    if (!activeCaption.text.trim()) {
-      return
-    }
+  // figure out where saving data will happen (textEditor?)
+  const saveData = () => {
     try {
-      validateCaption(activeCaption) // validation needs rework to onchange
-      const id = activeCaption.id
-      const text = validator.editor.captionText(activeCaption.text.trim())
-      const start = validator.editor.start(activeCaption.start)
-      const end = validator.editor.end(activeCaption.end)
-      const style = activeCaption.style
-      const segments = normalizeSegments(text, activeCaption.segments)
+      validateData(data)
+      const id = data.id
+      const text = validator.editor.captionText(data.text.trim())
+      const start = validator.editor.start(data.start)
+      const end = validator.editor.end(data.end)
+      const style = data.style
+      const segments = normalizeSegments(text, data.segments)
       /* All data will be moved to the parent so opening and closing menu wont lose existing data
          then, createCaption can exist affectivly inside the clicktoclose functionality in Editor.
       */
+      // captions provider, might change to data provider, or whatever this data ends up being called.
       createCaption({ id, text, start, end, style, segments })
-      setActiveCaption({
+      setData({
         id: crypto.randomUUID(),
         text: '',
         start: '',
@@ -91,6 +90,8 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     if (menuRef.current && !menuRef.current.contains(event.target)) {
+      // consider; 
+      // save data to localstorage, then lazyload it in useState on data state creation
       closeMenu()
     }
   }
@@ -116,9 +117,8 @@ function Editor({ openCamera, openPublisher }) {
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-          {activeMenu === 'captionsMenu' && <CaptionsMenu videoRef={videoRef} />}
-          {/* need to combine captions menu and cards menu into reusable <TextMenu /> or something */}
-          {/*activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />*/}
+          {activeMenu === 'captionsMenu' && <TextEditor videoRef={videoRef} data={data} setData={setData} />}
+          {activeMenu === 'cardsMenu' && <TextEditor videoRef={videoRef} data={data} setData={setData} />}
         </div>
       }
       {activeCaption?.text && 
