@@ -80,12 +80,22 @@ function CaptionTime({ start, end, onChange, duration }) {
     return { isValid: true }
   }
 
+  const normalizeTime = value => {
+    if (value === '') {
+      return value
+    }
+  
+    return value.startsWith('.')
+      ? `0${value}`
+      : value
+  }
+  
   const normalizeEvent = event => {
     const { id, value } = event.target
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
       ? add(draft.start, value)// String(Number(draft.start) + Number(value))
-      : value.trim()
+      : normalizeTime(value.trim())
     return { field, value: newValue }
   }
 
