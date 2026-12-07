@@ -1,6 +1,6 @@
 /* Editor Caption Menu Form */
 
-.captionsMenu {
+.textEditor {
  /* align-items: center; /* Vertically centers the div text with the button 
   display: flex;
   flex-wrap: wrap;
@@ -18,21 +18,7 @@
   justify-content: space-between;
 }
 
-/*
-.captionsMenu > :first-child {
-  flex: 0 0 100%;
-  width: 100%;
-}
-
-.captionsMenu > button,
-.captionsMenu > div {
-  flex: 0 1 auto;
-  width: auto;
-  margin: 0; /* Removes any default browser margins (especially on buttons) 
-}
-
-*/
-
+/* Flagged for deletion: */
 .liveCaptions {
   left: 8px;
   position: fixed;
