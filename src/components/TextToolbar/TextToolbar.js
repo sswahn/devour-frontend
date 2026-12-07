@@ -19,7 +19,7 @@ import styles from './TextToolbar.module.css'
 
 function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
-  const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style || {}
+  const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style ?? {}
 
   // this is a toggle; rename it: toggleDropdown
   const openDropdown = id => {
