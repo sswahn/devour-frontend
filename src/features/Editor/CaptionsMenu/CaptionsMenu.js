@@ -76,50 +76,6 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   // maximum of 42 characters per line, 2 lines max
   // and a reading speed around 15–20 characters per second (CPS) so viewers have time to read.
 
-  const validateCaption = caption => {
-    // this is required for user altered input times:
-    const hasOverlap = captions.some(existing => {
-      if (existing.id === caption.id) {
-        return false
-      }
-      return caption.start < existing.end && caption.end > existing.start
-    })
-    if (hasOverlap) {
-      throw new Error('Caption overlaps with an existing caption.')
-    }
-    return caption
-  }
-
-  // data and save or setData will be passed as props going forward:
-  const saveCaption = () => {
-    if (!activeCaption.text.trim()) {
-      return
-    }
-    try {
-      validateCaption(activeCaption) // validation needs rework to onchange
-      const id = activeCaption.id
-      const text = validator.editor.captionText(activeCaption.text.trim())
-      const start = validator.editor.start(activeCaption.start)
-      const end = validator.editor.end(activeCaption.end)
-      const style = activeCaption.style
-      const segments = normalizeSegments(text, activeCaption.segments)
-      /* All data will be moved to the parent so opening and closing menu wont lose existing data
-         then, createCaption can exist affectivly inside the clicktoclose functionality in Editor.
-      */
-      createCaption({ id, text, start, end, style, segments })
-      setActiveCaption({
-        id: crypto.randomUUID(),
-        text: '',
-        start: '',
-        end: '',
-        style: DEFAULT_TEXT_STYLE,
-        segments: []
-      })
-    } catch (error) {
-      errorHandler(error, setErrors)
-    }
-  }
-
   useEffect(() => {
     inputRef.current?.focus()
   }, [])
