@@ -122,11 +122,12 @@ function CaptionTime({ start, end, onChange, duration }) {
   // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
 
   
-  // removes trailing 0's from display
+  
   const formatDecimal = value => {
     if (value === '') {
       return
     }
+    // removes trailing 0's from value
     return String(value).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')
   }
   
