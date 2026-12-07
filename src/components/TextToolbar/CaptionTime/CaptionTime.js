@@ -14,13 +14,13 @@ function CaptionTime({ start, end, onChange, duration }) {
     nonNegative: value => Number(value) >= 0,
     beforeDuration: (value, duration) => Number(value) < duration,
     withinDuration: (value, duration) => Number(value) <= duration,
+    pattern: (value, pattern) => pattern.test(String(value)),
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
     minDuration: (value, {otherValue, field, min}) => 
       field === 'start' 
         ? otherValue - Number(value) >= min 
-        : Number(value) - otherValue >= min,
-    pattern: (value, pattern) => pattern.test(String(value))
+        : Number(value) - otherValue >= min
   }
 
   const errorMessages = {
@@ -28,10 +28,10 @@ function CaptionTime({ start, end, onChange, duration }) {
     nonNegative: () => 'Must be a non-negative number.',
     beforeDuration: () => 'Must begin before the video ends.',
     withinDuration: () => 'Must not exceed the video duration.',
+    pattern: ({ duration }) => `Must be between 0 and ${duration} with up to two decimal places.`,
     beforeEnd: () => 'Must be before caption end time.',
     afterStart: () => 'Must be after caption start time.',
-    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`,
-    pattern: ({ duration }) => `Enter a time between 0 and ${duration} with up to two decimal places.`
+    minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
   }
 
   const individualSchema = {
