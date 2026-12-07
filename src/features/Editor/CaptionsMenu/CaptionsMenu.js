@@ -15,26 +15,7 @@ import styles from './CaptionsMenu.module.css'
 // function Menu({ videoRef, closeMenu }) {
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
-  const [activeCaption, setActiveCaption] = useState(() => {
-    // in production this will always be available. check flagged for removal:
-    const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration)) {
-      return {}
-    }
-    // check that end doesnt overlap the start time of a possible following caption
-    // search for next caption after current time make sure its greater than currentTime + 3
-
-    const currentTime = Math.min(Math.round(video.currentTime * 100) / 100, video.duration)
-    const duration = Math.floor(video.duration * 100) / 100
-    return {
-      id: crypto.randomUUID(),
-      text: '',
-      start: currentTime, 
-      end: Math.min(add(currentTime, 3), duration),
-      style: DEFAULT_TEXT_STYLE,
-      segments: []
-    }
-  })
+  
   const [errors, setErrors] = useState({})
   const captionsRef = useRef(null)
   const inputRef = useRef(null)
@@ -144,41 +125,28 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   }, [])
 
   return (
-    <Fragment>
-      <section ref={captionsRef} className={styles.captionsMenu}>
-        <Input 
-          ref={inputRef}
-          id="text"
-          type="text"
-          label="Add a caption"
-          value={activeCaption.text}
-          error={errors.text}
-          onChange={updateActiveCaption} />
-        {/* 
-            Toolbar should be refactored - the Dropdown component is suspect. 
-            Drilling all those props through to CaptionTime is questionable.
-            Also CaptionsMenu should just be Menu or TextMenu, because Cards also uses it.
-        */}
-        <TextToolbar 
-          style={activeCaption.style} 
-          setStyle={updateActiveCaptionStyle} 
-          start={activeCaption.start} 
-          end={activeCaption.end} 
-          onChange={updateActiveCaption} 
-          duration={videoRef.current?.duration} />
-      </section>
+    <section ref={captionsRef} className={styles.captionsMenu}>
+      <Input 
+        ref={inputRef}
+        id="text"
+        type="text"
+        label="Add a caption"
+        value={activeCaption.text}
+        error={errors.text}
+        onChange={updateActiveCaption} />
       {/* 
-        If you pass data/saveData from the parent, then this can be displayed outside this component (which feels correct): 
-        Also, Cards will use this, so another reason to move ficCaption out.
-        Then you could display captions and cards in the same component, so they dont even have to validate,
-        It just plays them consecutively across the same timeline.
+          Toolbar should be refactored - the Dropdown component is suspect. 
+          Drilling all those props through to CaptionTime is questionable.
+          Also CaptionsMenu should just be Menu or TextMenu, because Cards also uses it.
       */}
-      {activeCaption?.text && 
-        <figcaption className={styles.liveCaptions} style={activeCaption.style}>
-          {renderCaption(activeCaption)}
-        </figcaption>
-      }
-    </Fragment>
+      <TextToolbar 
+        style={activeCaption.style} 
+        setStyle={updateActiveCaptionStyle} 
+        start={activeCaption.start} 
+        end={activeCaption.end} 
+        onChange={updateActiveCaption} 
+        duration={videoRef.current?.duration} />
+    </section>
   )
 }
 
