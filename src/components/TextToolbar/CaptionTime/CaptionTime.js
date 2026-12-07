@@ -20,7 +20,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     nonNegative: value => Number(value) >= 0,
     beforeDuration: (value, duration) => Number(value) < duration,
     withinDuration: (value, duration) => Number(value) <= duration,
-    pattern: (value, pattern) => pattern.test(String(value)),
+    pattern: (value, pattern) => pattern.test(String(value)), // what is this doing?
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
     minDuration: (value, { otherValue, field, min }) =>
