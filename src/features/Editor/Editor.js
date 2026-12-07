@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { renderCaption } from '../../../utilities/renderCaption'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
