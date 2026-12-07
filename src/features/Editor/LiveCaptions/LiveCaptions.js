@@ -10,7 +10,7 @@ function LiveCaptions({ videoRef }) {
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
     const matchingCaption = captions.find(caption => {
-      return (currentTime >= caption.start && currentTime <= caption.end)
+      return (currentTime >= Number(caption.start) && currentTime <= Number(caption.end))
     })
     setCurrentCaption(prev => {
       if (matchingCaption?.id === prev?.id) {
