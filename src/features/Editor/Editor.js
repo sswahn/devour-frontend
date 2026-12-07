@@ -15,6 +15,25 @@ import styles from './Editor.module.css'
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
 function Editor({ openCamera, openPublisher }) {
+    const [activeCaption, setActiveCaption] = useState(() => {
+    const video = videoRef.current
+    if (!video || !Number.isFinite(video.duration)) {
+      return {}
+    }
+    // check that end doesnt overlap the start time of a possible following caption
+    // search for next caption after current time make sure its greater than currentTime + 3
+
+    const currentTime = Math.min(Math.round(video.currentTime * 100) / 100, video.duration)
+    const duration = Math.floor(video.duration * 100) / 100
+    return {
+      id: crypto.randomUUID(),
+      text: '',
+      start: currentTime, 
+      end: Math.min(add(currentTime, 3), duration),
+      style: DEFAULT_TEXT_STYLE,
+      segments: []
+    }
+  })
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
