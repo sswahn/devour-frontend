@@ -19,7 +19,7 @@ function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
     // in production this will always be available. check flagged for removal:
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
-      return
+      return {}
     }
     // check that end doesnt overlap the start time of a possible following caption
     // search for next caption after current time make sure its greater than currentTime + 3
