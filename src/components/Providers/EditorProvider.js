@@ -7,29 +7,29 @@ import storage from '../../utilities/storage'
 const EditorContext = createContext(null)
 
 function EditorProvider({ children }) {
-  const [edits, setEdits] = useState([])
+  const [overlays, setOverlays] = useState([])
   const [isHydrated, setIsHydrated] = useState(false)
 
-  const createEdit = data => {
-    setEdits(prev => [ ...prev, data ])
+  const createOverlay = data => {
+    setOverlays(prev => [ ...prev, data ])
   }
   
-  const updateEdit = (id, data) => {
-    setEdits(prev => prev.map(edit =>
-      edit.id === id ? { ...edit, ...data } : edit
+  const updateOverlay = (id, data) => {
+    setOverlays(prev => prev.map(overlay =>
+      overlay.id === id ? { ...overlay, ...data } : overlay
     ))
   }
   
-  const deleteEdit = id => {
-    setEdits(prev => prev.filter(edit =>
-      edit.id !== id 
+  const deleteOverlay = id => {
+    setOverlays(prev => prev.filter(overlay =>
+      overlay.id !== id 
     ))
   }
 
   useEffect(() => {
-    const stored = storage.local.get(config.storage.edits)
+    const stored = storage.local.get(config.storage.overlays)
     if (stored !== null) {
-      setEdits(stored)
+      setOverlays(stored)
       setIsHydrated(true)
     }
   }, [])
@@ -38,11 +38,11 @@ function EditorProvider({ children }) {
     if (!isHydrated) {
       return
     }
-    storage.local.set(config.storage.edits, edits)
-  }, [edits, isHydrated])
+    storage.local.set(config.storage.overlays, edits)
+  }, [overlays, isHydrated])
   
   return (
-    <EditorContext.Provider value={{ edits, createEdit, updateEdit, deleteEdit }}>
+    <EditorContext.Provider value={{ overlays, createOverlay, updateOverlay, deleteOverlay }}>
       {children}
     </EditorContext.Provider>
   )
