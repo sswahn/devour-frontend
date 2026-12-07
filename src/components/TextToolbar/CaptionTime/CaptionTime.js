@@ -136,7 +136,7 @@ function CaptionTime({ start, end, onChange, duration }) {
           type="range" 
           name="draftDuration" 
           min="1" 
-          max={duration} 
+          max={subtract(duration, draft.start)} 
           step=".01"
           aria-valuetext={subtract(draft.end, draft.start)} />
       </div>
