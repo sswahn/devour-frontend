@@ -3,6 +3,8 @@ import { renderCaption } from '../../utilities/renderCaption'
 import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
 import { errorHandler } from '../../utilities/errorHandler'
 import { normalizeSegments } from '../../utilities/captionSegments'
+import { storage } from '../../utilities/storage'
+import * as config from '../../config'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
@@ -33,7 +35,6 @@ function Editor({ openCamera, openPublisher }) {
     const duration = Math.floor(video.duration * 100) / 100
     return {
       id: crypto.randomUUID(),
-      type: undefined, // 'caption', 'card' etc.
       text: '',
       start: currentTime, 
       end: Math.min(add(currentTime, 3), duration),
@@ -59,11 +60,17 @@ function Editor({ openCamera, openPublisher }) {
       const style = data.style
       const segments = normalizeSegments(text, data.segments)
 
-      // captions provider, might change to data provider, or whatever this data ends up being called.
-      // createCaption({ id, text, start, end, style, segments })
+      // copy captions provider functionality into "editor provider"
+      // then delete both captions and cards providers
+      // change them in Wizard
+      // from provider/hook use: 
+      
+      //createEdit({ id, text, start, end, style, segments })
+      // might need a type param:
+      // const type = 'captions'
+      // createEdit(type, {...})
       setData({
         id: crypto.randomUUID(),
-        type: undefined,
         text: '',
         start: '',
         end: '',
@@ -91,8 +98,6 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     if (menuRef.current && !menuRef.current.contains(event.target)) {
-      // consider; 
-      // save data to localstorage, then lazyload it in useState on data state creation
       closeMenu()
     }
   }
@@ -103,6 +108,10 @@ function Editor({ openCamera, openPublisher }) {
       document.removeEventListener('click', offClickToClose)
     }
   }, [offClickToClose])
+
+  useEffect(() => {
+    storage.local.set(config.storage.editor, data)
+  }, [data])
 
   return (
     <figure className={styles.editor}>
