@@ -4057,10 +4057,6 @@ const api = {
   session: '/api/v1/session'
 };
 const storage = {
-  activeCaption: 'activeCaption',
-  activeCard: 'activeCard',
-  captions: 'captions',
-  cards: 'cards',
   composition: 'composition',
   footage: 'footage',
   publisher: 'publisher',
@@ -7904,4 +7900,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.fe432b73b386bda135a7.js.map
+//# sourceMappingURL=main.f317fdca7dbc549d16fd.js.map
