@@ -68,6 +68,11 @@ function Editor({ openCamera, openPublisher }) {
           {/*activeMenu === 'cardsMenu' && <CardsMenu videoRef={videoRef} />*/}
         </div>
       }
+      {activeCaption?.text && 
+        <figcaption className={styles.liveCaptions} style={activeCaption.style}>
+          {renderCaption(activeCaption)}
+        </figcaption>
+      }
       {loading && <LoadingSpinner />}
     </figure>
   )
