@@ -45,9 +45,34 @@ function Editor({ openCamera, openPublisher }) {
 
 
 
-
-
-
+  const saveCaption = () => {
+    if (!activeCaption.text.trim()) {
+      return
+    }
+    try {
+      validateCaption(activeCaption) // validation needs rework to onchange
+      const id = activeCaption.id
+      const text = validator.editor.captionText(activeCaption.text.trim())
+      const start = validator.editor.start(activeCaption.start)
+      const end = validator.editor.end(activeCaption.end)
+      const style = activeCaption.style
+      const segments = normalizeSegments(text, activeCaption.segments)
+      /* All data will be moved to the parent so opening and closing menu wont lose existing data
+         then, createCaption can exist affectivly inside the clicktoclose functionality in Editor.
+      */
+      createCaption({ id, text, start, end, style, segments })
+      setActiveCaption({
+        id: crypto.randomUUID(),
+        text: '',
+        start: '',
+        end: '',
+        style: DEFAULT_TEXT_STYLE,
+        segments: []
+      })
+    } catch (error) {
+      errorHandler(error, setErrors)
+    }
+  }
     
   const openMenu = id => {
     videoRef.current.pause()
