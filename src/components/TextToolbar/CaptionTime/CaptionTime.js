@@ -111,7 +111,17 @@ function CaptionTime({ start, end, onChange, duration }) {
   }
 
   // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
+
   
+  // removes trailing 0's from display
+  const formatDecimal = value => {
+    if (value === '') {
+      return
+    }
+    return String(value).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')
+  }
+  
+  // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === ''
       ? ''
       : subtract(draft.end, draft.start)
@@ -142,7 +152,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         {/* consider a slider component */}
       <div>
         <label htmlFor="draftDuration">
-          {`Duration: ${draftDuration === '' ? '' : draftDuration} seconds`}
+          {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)} seconds`}
         </label>
         <input 
           id="draftDuration"
