@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
-import styles from './CaptionsMenu.module.css'
+import styles from './TextEditor.module.css'
 
 function TextEditor({ videoRef, data, setData }) {
   const [errors, setErrors] = useState({})
