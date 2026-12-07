@@ -16,6 +16,7 @@ import styles from './CaptionsMenu.module.css'
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
   const [activeCaption, setActiveCaption] = useState(() => {
+    // in production this will always be available. check flagged for removal:
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
       return
