@@ -94,7 +94,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     const { id, value } = event.target
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
-      ? add(draft.start, value)// String(Number(draft.start) + Number(value))
+      ? add(draft.start, value)
       : normalizeTime(value.trim())
     return { field, value: newValue }
   }
