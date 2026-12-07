@@ -127,7 +127,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (value === '') {
       return
     }
-    // removes trailing 0's from value
+    // removes trailing 0's from value: 2.00 => 2
     return String(value).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')
   }
   
