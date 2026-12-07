@@ -43,6 +43,12 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
+
+
+
+
+
+    
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
