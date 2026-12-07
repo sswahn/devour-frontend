@@ -16,15 +16,18 @@ import styles from './CaptionsMenu.module.css'
 function CaptionsMenu({ videoRef, closeCaptionsMenu }) {
   const { captions, createCaption } = useCaptions()
   const [activeCaption, setActiveCaption] = useState(() => {
-    const { currentTime, duration } = videoRef.current ?? {}
+    if (!videoRef.current) {
+      return
+    }
     // check that end doesnt overlap the start time of a possible following caption
     // search for next caption after current time make sure its greater than currentTime + 3
-    const now = Math.round(currentTime * 100) / 100
+    const currentTime = Math.round(videoRef.current.currentTime * 100) / 100
+    const duration = Math.floor(videoRef.current.duration * 100) / 100
     return {
       id: crypto.randomUUID(),
       text: '',
-      start: now, 
-      end: min(add(now, 3), duration),
+      start: currentTime, 
+      end: min(add(currentTime, 3), duration),
       style: DEFAULT_TEXT_STYLE,
       segments: []
     }
