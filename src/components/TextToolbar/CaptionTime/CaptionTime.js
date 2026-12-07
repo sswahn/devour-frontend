@@ -3,6 +3,8 @@ import { add, subtract } from '../../../utilities/math'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
+const TIME_PATTERN = /^(?:(?:[0-5]?\d)(?:\.\d{1,2})?|60(?:\.0{1,2})?)$/
+
 function CaptionTime({ start, end, onChange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
@@ -17,7 +19,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     minDuration: (value, {otherValue, field, min}) => 
       field === 'start' 
         ? otherValue - Number(value) >= min 
-        : Number(value) - otherValue >= min
+        : Number(value) - otherValue >= min,
+    pattern: (value, pattern) => pattern.test(value)
   }
 
   const errorMessages = {
@@ -34,11 +37,13 @@ function CaptionTime({ start, end, onChange, duration }) {
     start: {
       required: true,
       nonNegative: true,
-      beforeDuration: duration
+      pattern: TIME_PATTERN,
+      beforeDuration: duration,
     },
     end: {
       required: true,
       nonNegative: true,
+      pattern: TIME_PATTERN,
       withinDuration: duration,
     }
   }
