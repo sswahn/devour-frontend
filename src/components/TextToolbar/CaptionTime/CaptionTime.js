@@ -3,7 +3,7 @@ import { toInteger, add, subtract } from '../../../utilities/math'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
-const TIME_PATTERN = /^(?:(?:[0-5]?\d)(?:\.\d{1,2})?|60(?:\.0{1,2})?)$/
+const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
 
 function CaptionTime({ start, end, onChange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
@@ -20,7 +20,7 @@ function CaptionTime({ start, end, onChange, duration }) {
     nonNegative: value => Number(value) >= 0,
     beforeDuration: (value, duration) => Number(value) < duration,
     withinDuration: (value, duration) => Number(value) <= duration,
-    pattern: (value, pattern) => pattern.test(String(value)), // what is this doing?
+    pattern: (value, pattern) => pattern.test(String(value)),
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
     minDuration: (value, { otherValue, field, min }) =>
@@ -121,15 +121,11 @@ function CaptionTime({ start, end, onChange, duration }) {
 
   const onBlur = event => {
     const { id, value } = event.target
-    const newValue = normalizeTime(value)
-    if (newValue === value) {
-      return
+    const normalized = normalizeTime(value)
+    if (normalized !== value) {
+      setDraft(prev => ({ ...prev, [id]: normalized }))
     }
-    setDraft(prev => ({ ...prev, [id]: newValue }))
   }
-  // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
-
-  
   
   const formatDecimal = value => {
     if (value === '') {
