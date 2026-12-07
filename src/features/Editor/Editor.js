@@ -33,6 +33,7 @@ function Editor({ openCamera, openPublisher }) {
     const duration = Math.floor(video.duration * 100) / 100
     return {
       id: crypto.randomUUID(),
+      type: undefined, // 'caption', 'card' etc.
       text: '',
       start: currentTime, 
       end: Math.min(add(currentTime, 3), duration),
@@ -62,6 +63,7 @@ function Editor({ openCamera, openPublisher }) {
       // createCaption({ id, text, start, end, style, segments })
       setData({
         id: crypto.randomUUID(),
+        type: undefined,
         text: '',
         start: '',
         end: '',
@@ -120,7 +122,7 @@ function Editor({ openCamera, openPublisher }) {
           {activeMenu === 'cardsMenu' && <TextEditor videoRef={videoRef} data={data} setData={setData} />}
         </div>
       }
-      {activeCaption?.text && 
+      {data?.text && 
         <figcaption className={styles.liveCaptions} style={activeCaption.style}>
           {renderCaption(activeCaption)}
         </figcaption>
