@@ -2,7 +2,6 @@ const DECIMAL_PATTERN = /^\+?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/
 
 export const toInteger = value => {
   const decimal = String(value).trim()
-
   if (!DECIMAL_PATTERN.test(decimal)) {
     throw new TypeError('Expected a nonnegative decimal with at most two decimal places.')
   }
