@@ -84,7 +84,6 @@ function CaptionTime({ start, end, onChange, duration }) {
     if (value === '') {
       return value
     }
-  
     return value.startsWith('.')
       ? `0${value}`
       : value
