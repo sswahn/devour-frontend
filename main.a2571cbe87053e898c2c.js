@@ -4062,6 +4062,7 @@ const storage = {
   captions: 'captions',
   cards: 'cards',
   composition: 'composition',
+  edits: 'edits',
   footage: 'footage',
   publisher: 'publisher',
   queue: 'queue'
@@ -7903,4 +7904,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.972509f0db415d0cce1e.js.map
+//# sourceMappingURL=main.a2571cbe87053e898c2c.js.map
