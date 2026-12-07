@@ -98,6 +98,8 @@ function CaptionTime({ start, end, onChange, duration }) {
     }
     onChange({ target: { id: field, value } })
   }
+
+  // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
   
   return (
     <div className={styles.captionTime}>
