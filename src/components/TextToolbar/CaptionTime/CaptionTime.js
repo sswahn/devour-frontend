@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { add, subtract } from '../../../utilities/math'
+import { toInteger, add, subtract } from '../../../utilities/math'
 import Input from '../../Input/Input'
 import styles from './CaptionTime.module.css'
 
@@ -8,6 +8,12 @@ const TIME_PATTERN = /^(?:(?:[0-5]?\d)(?:\.\d{1,2})?|60(?:\.0{1,2})?)$/
 function CaptionTime({ start, end, onChange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
+
+  const compare = (a, b) => {
+    const left = toInteger(a)
+    const right = toInteger(b)
+    return left === right ? 0 : left > right ? 1 : -1
+  }
   
   const rules = {
     required: value => value !== '',
@@ -17,10 +23,15 @@ function CaptionTime({ start, end, onChange, duration }) {
     pattern: (value, pattern) => pattern.test(String(value)),
     beforeEnd: (value, end) => Number(value) < end,
     afterStart: (value, start) => Number(value) > start,
-    minDuration: (value, {otherValue, field, min}) => 
+    minDuration: (value, { otherValue, field, min }) =>
+    compare(field === 'start'
+      ? subtract(otherValue, value)
+      : subtract(value, otherValue),
+      min) >= 0
+    /*minDuration: (value, {otherValue, field, min}) => 
       field === 'start' 
         ? otherValue - Number(value) >= min 
-        : Number(value) - otherValue >= min
+        : Number(value) - otherValue >= min */
   }
 
   const errorMessages = {
