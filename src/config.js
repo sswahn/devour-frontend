@@ -28,10 +28,10 @@ export const storage = {
   captions: 'captions',
   cards: 'cards',
   composition: 'composition',
-  edits: 'edits',
   footage: 'footage',
   publisher: 'publisher',
-  queue: 'queue'
+  queue: 'queue',
+  sidecars: 'sidecars'
 }
 
 export const field = {
