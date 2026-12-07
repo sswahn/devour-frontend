@@ -3,6 +3,7 @@ import { renderCaption } from '../../../utilities/renderCaption'
 import useCaptions from '../../../hooks/useCaptions'
 import styles from './LiveCaptions.module.css'
 
+// this should be LiveOverlays or something and contain ALL the edits to the video (captions, cards, music, etc.)
 function LiveCaptions({ videoRef }) {
   const { captions } = useCaptions()
   const [currentCaption, setCurrentCaption] = useState({})
