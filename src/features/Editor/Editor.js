@@ -22,7 +22,7 @@ import styles from './Editor.module.css'
 
 // if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
-  const [data, setData] = useState(() => { 
+  const [data, setData] = useState(() => { // perhaps rename this to overlays as long as that name isnt taken elsewhere
     // return localstorage if not null
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
