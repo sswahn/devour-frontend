@@ -119,6 +119,14 @@ function CaptionTime({ start, end, onChange, duration }) {
     onChange({ target: { id: field, value } })
   }
 
+  const onBlur = event => {
+    const { id, value } = event.target
+    const newValue = normalizeTime(value)
+    if (newValue === value) {
+      return
+    }
+    setDraft(prev => ({ ...prev, [id]: newValue }))
+  }
   // errors display nice, but doesnt stop user from just doing whatever.. need strict control.
 
   
@@ -147,6 +155,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={draft.start}
         error={errors.start}
         onChange={handleOnChange}
+        onBlur={onBlur}
         required={true} />
       <Input
         id="end"
@@ -157,6 +166,7 @@ function CaptionTime({ start, end, onChange, duration }) {
         value={draft.end}
         error={errors.end}
         onChange={handleOnChange}
+        onBlur={onBlur}
         required={true} />
 
         {/* consider a slider component */}
