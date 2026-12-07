@@ -1,5 +1,8 @@
 
 export const toInteger = value => {
+  if (!Number.isFinite(Number(value))) {
+    throw new TypeError('Expected a finite number.')
+  }
   const [whole, decimal = ''] = String(value).split('.')
   return BigInt(whole + decimal.padEnd(2, '0'))
 }
