@@ -23,7 +23,7 @@ import styles from './Editor.module.css'
 
 // if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
-  const { createSidecarData } = useSidecar()
+  const { data, createSidecarData } = useSidecar()
   const [dataType, setDataType] = useState(undefined)
   const [activeData, setActiveData] = useState({})
   const [activeMenu, setActiveMenu] = useState(null)
@@ -52,19 +52,22 @@ function Editor({ openCamera, openPublisher }) {
 
   const createActiveData = id => {
     
-    // check that end doesnt overlap the start time of a possible following item
+    // check that end doesnt OVERLAP the start time of a possible following item
     // search for next item after currentTime make sure its greater than currentTime + 3
 
 
     // if loading styles from storage, need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.activeData) ?? {}
     const { currentTime, duration } = videoRef.current
+    // check sidecar data for existing item within this time frame and return that,
+    const existingData = data.find(item => 
+      currentTime >= Number(item.start) && currentTime <= Number(item.end)
+    )
+    if (existingData) {
+      return existingData
+    }
     const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
     const newDuration = Math.floor(duration * 100) / 100
-
-    // check sidecar data for existing item within this time frame and return that,
-    // otherwise return new:
-    
     return {
       id: crypto.randomUUID(),
       type: id.split('Menu')[0]
