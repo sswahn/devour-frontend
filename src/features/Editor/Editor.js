@@ -25,35 +25,13 @@ import styles from './Editor.module.css'
 function Editor({ openCamera, openPublisher }) {
   const { createSidecarData } = useSidecar()
   const [dataType, setDataType] = useState(undefined)
-  const [activeData, setActiveData] = useState(() => {
-    // return localstorage if not null
-    const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration)) {
-      return {}
-    }
-    // check that end doesnt overlap the start time of a possible following item
-    // search for next item after currentTime make sure its greater than currentTime + 3
-
-    // this should be set when the menu opens not here
-    const currentTime = Math.min(Math.round(video.currentTime * 100) / 100, video.duration)
-    const duration = Math.floor(video.duration * 100) / 100
-    return {
-      id: crypto.randomUUID(),
-      type: undefined,
-      text: '',
-      start: currentTime, 
-      end: Math.min(add(currentTime, 3), duration),
-      style: DEFAULT_TEXT_STYLE,
-      segments: []
-    }
-  })
+  const [activeData, setActiveData] = useState({})
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
-
   
   const saveActiveData = () => {
     try {
@@ -65,41 +43,35 @@ function Editor({ openCamera, openPublisher }) {
       const end = validator.editor.end(activeData.end)
       const style = activeData.style
       const segments = normalizeSegments(text, activeData.segments)
-
-      // copy captions provider functionality into "editor provider"
-      // then delete both captions and cards providers
-      // change them in Wizard
-      // from provider/hook use: 
-      
       createSidecarData({ id, text, start, end, style, segments })
-      // might need a type param:
-      // const type = 'captions'
-      // createSidecarData(type, {...})
       setActiveData({})
     } catch (error) {
-      errorHandler(error, setErrors)
+      errorHandler(error, setErrors) // displayed where, needs dialog, or alert
     }
   }
 
   const createActiveData = id => {
-    let type 
-    if (id === 'captionsMenu' || id === 'cardsMenu') {
-      type = id === 'captionsMenu' ? 'caption' : 'card'
-    }
     
     // check that end doesnt overlap the start time of a possible following item
     // search for next item after currentTime make sure its greater than currentTime + 3
+
+
+    // if loading styles from storage, need a 'reset to defaults' button
+    const { style: existingStyle } = storage.local.get(config.storage.activeData) ?? {}
     const { currentTime, duration } = videoRef.current
-    // this should be set when the menu opens not here
     const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
     const newDuration = Math.floor(duration * 100) / 100
+
+    // check sidecar data for existing item within this time frame and return that,
+    // otherwise return new:
+    
     return {
       id: crypto.randomUUID(),
-      type: type,
+      type: id.split('Menu')[0]
       text: '',
       start: newCurrentTime, 
       end: Math.min(add(newCurrentTime, 3), newDuration),
-      style: DEFAULT_TEXT_STYLE,
+      style: existingStyle ?? DEFAULT_TEXT_STYLE,
       segments: []
     }
   }
@@ -107,11 +79,14 @@ function Editor({ openCamera, openPublisher }) {
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
-    createActiveData(id)
     setActiveMenu(id)
+    if (id !== 'spliceToolMenu') {
+      createActiveData(id)
+    }
   }
 
   const closeMenu = () => {
+    saveActiveData()
     setActiveMenu(null)
   }
 
@@ -133,7 +108,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(config.storage.activeEdit, data)
+    storage.local.set(config.storage.activeData, data)
   }, [data])
 
   return (
