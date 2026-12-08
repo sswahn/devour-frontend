@@ -1,15 +1,15 @@
-// second param is from useCaptions hook
-export const validateCaption = (caption, captions) => {
-  const hasOverlap = captions.some(existing => {
-    if (existing.id === caption.id) {
+
+export const validateData = (activeData, data) => {
+  const hasOverlap = data.some(existing => {
+    if (existing.id === activeData.id) {
       return false
     }
-    return caption.start < existing.end && caption.end > existing.start
+    return activeData.start < existing.end && activeData.end > existing.start
   })
   if (hasOverlap) {
-    throw new Error('Caption overlaps with an existing caption.')
+    throw new Error('Data overlaps with an existing item.')
   }
-  return caption
+  return activeData
 }
 
   // maximum of 42 characters per line, 2 lines max
