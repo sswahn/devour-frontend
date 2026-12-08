@@ -37,6 +37,7 @@ function Editor({ openCamera, openPublisher }) {
     const duration = Math.floor(video.duration * 100) / 100
     return {
       id: crypto.randomUUID(),
+      type: undefined,
       text: '',
       start: currentTime, 
       end: Math.min(add(currentTime, 3), duration),
@@ -56,6 +57,7 @@ function Editor({ openCamera, openPublisher }) {
     try {
       // validateData(data) // has no overlap validation
       const id = activeData.id
+      const type = ''
       const text = validator.editor.captionText(activeData.text.trim())
       const start = validator.editor.start(activeData.start)
       const end = validator.editor.end(activeData.end)
@@ -71,14 +73,7 @@ function Editor({ openCamera, openPublisher }) {
       // might need a type param:
       // const type = 'captions'
       // createSidecarData(type, {...})
-      setData({
-        id: crypto.randomUUID(),
-        text: '',
-        start: '',
-        end: '',
-        style: DEFAULT_TEXT_STYLE,
-        segments: []
-      })
+      setData({})
     } catch (error) {
       errorHandler(error, setErrors)
     }
