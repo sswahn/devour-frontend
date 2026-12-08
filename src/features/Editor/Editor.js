@@ -16,7 +16,6 @@ import LiveCards from './LiveCards/LiveCards'
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import TextEditor from './TextEditor/TextEditor'
-import CardsMenu from './CardsMenu/CardsMenu'
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Editor.module.css'
 
