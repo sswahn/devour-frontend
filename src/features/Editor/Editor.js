@@ -24,6 +24,7 @@ import styles from './Editor.module.css'
 // if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
   const { createSidecarData } = useSidecar()
+  const [dataType, setDataType] = useState(undefined)
   const [activeData, setActiveData] = useState(() => { // perhaps rename this to overlays as long as that name isnt taken elsewhere
     // return localstorage if not null
     const video = videoRef.current
@@ -57,7 +58,7 @@ function Editor({ openCamera, openPublisher }) {
     try {
       // validateData(data) // has no overlap validation
       const id = activeData.id
-      const type = ''
+      const type = 
       const text = validator.editor.captionText(activeData.text.trim())
       const start = validator.editor.start(activeData.start)
       const end = validator.editor.end(activeData.end)
@@ -73,7 +74,7 @@ function Editor({ openCamera, openPublisher }) {
       // might need a type param:
       // const type = 'captions'
       // createSidecarData(type, {...})
-      setData({})
+      setActiveData({})
     } catch (error) {
       errorHandler(error, setErrors)
     }
@@ -82,6 +83,9 @@ function Editor({ openCamera, openPublisher }) {
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
+    if (id === 'captionsMenu' || id === 'cardsMenu') {
+      setActiveData(prev => ({ ...prev, type: id === 'captionsMenu' ? 'caption' : 'card' }))
+    }
     setActiveMenu(id)
   }
 
