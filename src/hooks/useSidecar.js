@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { SidecarContext } from '../components/Providers/SidecarContext'
+import { SidecarContext } from '../components/Providers/SidecarProvider'
 
 function useSidecar() {
   const { data, createSidecarData, updateSidecarData, deleteSidecarData } = useContext(SidecarContext)
