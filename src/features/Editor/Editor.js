@@ -11,8 +11,11 @@ import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
 import Video from './Video/Video'
+
+// these will consolidate to something like: LiveData
 import LiveCaptions from './LiveCaptions/LiveCaptions'
 import LiveCards from './LiveCards/LiveCards'
+
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import TextEditor from './TextEditor/TextEditor'
