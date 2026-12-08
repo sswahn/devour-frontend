@@ -9,7 +9,7 @@ function CardsButton({ openMenu }) {
   }
   
   return (
-    <button id="cardsMenu" className={styles.cardsButton} onClick={onClick} type="button" aria-label="open card menu">
+    <button id="cardMenu" className={styles.cardsButton} onClick={onClick} type="button" aria-label="open card menu">
       <LayerGroupIcon />
     </button>
   )
