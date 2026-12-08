@@ -5,6 +5,7 @@ import { errorHandler } from '../../utilities/errorHandler'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { storage } from '../../utilities/storage'
 import * as config from '../../config'
+import useSidecar from '../../hooks/useSidecar'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
@@ -22,7 +23,8 @@ import styles from './Editor.module.css'
 
 // if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
-  const [data, setData] = useState(() => { // perhaps rename this to overlays as long as that name isnt taken elsewhere
+  const { createSidecarData } = useSidecar()
+  const [activeData, setActiveData] = useState(() => { // perhaps rename this to overlays as long as that name isnt taken elsewhere
     // return localstorage if not null
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
@@ -53,19 +55,19 @@ function Editor({ openCamera, openPublisher }) {
   const saveData = () => {
     try {
       // validateData(data) // has no overlap validation
-      const id = data.id
-      const text = validator.editor.captionText(data.text.trim())
-      const start = validator.editor.start(data.start)
-      const end = validator.editor.end(data.end)
-      const style = data.style
-      const segments = normalizeSegments(text, data.segments)
+      const id = activeData.id
+      const text = validator.editor.captionText(activeData.text.trim())
+      const start = validator.editor.start(activeData.start)
+      const end = validator.editor.end(activeData.end)
+      const style = activeData.style
+      const segments = normalizeSegments(text, activeData.segments)
 
       // copy captions provider functionality into "editor provider"
       // then delete both captions and cards providers
       // change them in Wizard
       // from provider/hook use: 
       
-      //createSidecarData({ id, text, start, end, style, segments })
+      createSidecarData({ id, text, start, end, style, segments })
       // might need a type param:
       // const type = 'captions'
       // createSidecarData(type, {...})
@@ -127,13 +129,13 @@ function Editor({ openCamera, openPublisher }) {
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-          {activeMenu === 'captionsMenu' && <TextEditor videoRef={videoRef} data={data} setData={setData} />}
-          {activeMenu === 'cardsMenu' && <TextEditor videoRef={videoRef} data={data} setData={setData} />}
+          {activeMenu === 'captionsMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
+          {activeMenu === 'cardsMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
         </div>
       }
-      {data?.text && 
-        <figcaption className={styles.liveCaptions} style={activeCaption.style}>
-          {renderCaption(activeCaption)}
+      {activeData?.text && 
+        <figcaption className={styles.liveCaptions} style={activeData.style}>
+          {renderCaption(activeData)}
         </figcaption>
       }
       {loading && <LoadingSpinner />}
