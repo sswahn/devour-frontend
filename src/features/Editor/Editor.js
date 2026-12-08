@@ -25,7 +25,7 @@ import styles from './Editor.module.css'
 function Editor({ openCamera, openPublisher }) {
   const { createSidecarData } = useSidecar()
   const [dataType, setDataType] = useState(undefined)
-  const [activeData, setActiveData] = useState(() => { // perhaps rename this to overlays as long as that name isnt taken elsewhere
+  const [activeData, setActiveData] = useState(() => {
     // return localstorage if not null
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
@@ -34,6 +34,7 @@ function Editor({ openCamera, openPublisher }) {
     // check that end doesnt overlap the start time of a possible following item
     // search for next item after currentTime make sure its greater than currentTime + 3
 
+    // this should be set when the menu opens not here
     const currentTime = Math.min(Math.round(video.currentTime * 100) / 100, video.duration)
     const duration = Math.floor(video.duration * 100) / 100
     return {
@@ -53,8 +54,8 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  // figure out where saving data will happen (textEditor?)
-  const saveData = () => {
+  
+  const saveActiveData = () => {
     try {
       // validateData(data) // has no overlap validation
       const id = activeData.id
@@ -79,13 +80,34 @@ function Editor({ openCamera, openPublisher }) {
       errorHandler(error, setErrors)
     }
   }
+
+  const createActiveData = id => {
+    let type 
+    if (id === 'captionsMenu' || id === 'cardsMenu') {
+      type = id === 'captionsMenu' ? 'caption' : 'card'
+    }
+    
+    // check that end doesnt overlap the start time of a possible following item
+    // search for next item after currentTime make sure its greater than currentTime + 3
+    const { currentTime, duration } = videoRef.current
+    // this should be set when the menu opens not here
+    const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
+    const newDuration = Math.floor(duration * 100) / 100
+    return {
+      id: crypto.randomUUID(),
+      type: type,
+      text: '',
+      start: newCurrentTime, 
+      end: Math.min(add(newCurrentTime, 3), newDuration),
+      style: DEFAULT_TEXT_STYLE,
+      segments: []
+    }
+  }
     
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
-    if (id === 'captionsMenu' || id === 'cardsMenu') {
-      setActiveData(prev => ({ ...prev, type: id === 'captionsMenu' ? 'caption' : 'card' }))
-    }
+    createActiveData(id)
     setActiveMenu(id)
   }
 
