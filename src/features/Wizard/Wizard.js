@@ -2,11 +2,6 @@ import { useState } from 'react'
 import { FootageProvider } from '../../components/Providers/FootageProvider'
 import { CompositionProvider } from '../../components/Providers/CompositionProvider'
 import { SidecarProvider } from '../../components/Providers/SidecarProvider'
-
-// flagged for deletion:
-import { CaptionsProvider } from '../../components/Providers/CaptionsProvider'
-import { CardsProvider } from '../../components/Providers/CardsProvider'
-
 import Camera from '../Camera/Camera'
 import Editor from '../Editor/Editor'
 import Publisher from '../Publisher/Publisher'
@@ -36,13 +31,9 @@ function Wizard() {
       <FootageProvider>
         <CompositionProvider>
           <SidecarProvider>
-            <CaptionsProvider>
-              <CardsProvider>
-                {overlay === 'camera' && <Camera openEditor={openEditor} />}
-                {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
-                {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
-              </CardsProvider>
-            </CaptionsProvider>
+            {overlay === 'camera' && <Camera openEditor={openEditor} />}
+            {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
+            {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
           </SidecarProvider>
         </CompositionProvider>
       </FootageProvider>
