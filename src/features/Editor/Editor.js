@@ -68,19 +68,17 @@ function Editor({ openCamera, openPublisher }) {
     // check that end doesnt OVERLAP the start time of a possible following item:
     // search for next item after currentTime 
     // make sure its greater than currentTime + 3
-    const adjustedEnd = data.find(item => 
-      if (item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)) {
-        return item.start - 1
-      }
+    const hasOverlap = data.find(
+      item => item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
     )
-
+    const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
     
     return {
       id: crypto.randomUUID(),
-      type: id.split('Menu')[0]
+      type: id.split('Menu')[0],
       text: '',
       start: newCurrentTime, 
-      end: Math.min(defaultEnd, newDuration),
+      end: Math.min(adjustedEnd, newDuration),
       style: existingStyle ?? DEFAULT_TEXT_STYLE,
       segments: []
     }
