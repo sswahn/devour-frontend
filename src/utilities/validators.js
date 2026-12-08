@@ -2,7 +2,7 @@ import validator from './validator'
 
 // use schema with field instead of functions
 // then import schemas ans use one validation function
-
+// keep scema in related component directory
 export const editor = {
   cardText(value) {
     return validator(value, 'cardText', {
