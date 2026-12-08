@@ -9,7 +9,7 @@ function CaptionsButton({ openMenu }) {
   }
   
   return (
-    <button id="captionsMenu" className={styles.captionsButton} onClick={onClick} type="button" aria-label="open captions menu">
+    <button id="captionMenu" className={styles.captionsButton} onClick={onClick} type="button" aria-label="open captions menu">
       <SubtitleIcon />
     </button>
   )
