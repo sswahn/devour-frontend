@@ -4,6 +4,7 @@ import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
 import { errorHandler } from '../../utilities/errorHandler'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { storage } from '../../utilities/storage'
+import { validateData } = './validator'
 import * as config from '../../config'
 import useSidecar from '../../hooks/useSidecar'
 import TopNav from './TopNav/TopNav'
@@ -35,7 +36,7 @@ function Editor({ openCamera, openPublisher }) {
   
   const saveActiveData = () => {
     try {
-      // validateData(data) // has no overlap validation
+      validateData(activeData, data)
       const id = activeData.id
       const type = activeData.type
       const text = validator.editor.captionText(activeData.text.trim())
@@ -51,15 +52,9 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const createActiveData = id => {
-    
-    // check that end doesnt OVERLAP the start time of a possible following item
-    // search for next item after currentTime make sure its greater than currentTime + 3
-
-
-    // if loading styles from storage, need a 'reset to defaults' button
+    // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.activeData) ?? {}
     const { currentTime, duration } = videoRef.current
-    // check sidecar data for existing item within this time frame and return that,
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
     )
@@ -68,12 +63,24 @@ function Editor({ openCamera, openPublisher }) {
     }
     const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
     const newDuration = Math.floor(duration * 100) / 100
+    const defaultEnd = add(newCurrentTime, 3)
+
+    // check that end doesnt OVERLAP the start time of a possible following item:
+    // search for next item after currentTime 
+    // make sure its greater than currentTime + 3
+    const adjustedEnd = data.find(item => 
+      if (item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)) {
+        return item.start - 1
+      }
+    )
+
+    
     return {
       id: crypto.randomUUID(),
       type: id.split('Menu')[0]
       text: '',
       start: newCurrentTime, 
-      end: Math.min(add(newCurrentTime, 3), newDuration),
+      end: Math.min(defaultEnd, newDuration),
       style: existingStyle ?? DEFAULT_TEXT_STYLE,
       segments: []
     }
