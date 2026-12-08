@@ -37,13 +37,13 @@ function Editor({ openCamera, openPublisher }) {
     try {
       // validateData(data) // has no overlap validation
       const id = activeData.id
-      const type = 
+      const type = activeData.type
       const text = validator.editor.captionText(activeData.text.trim())
       const start = validator.editor.start(activeData.start)
       const end = validator.editor.end(activeData.end)
       const style = activeData.style
       const segments = normalizeSegments(text, activeData.segments)
-      createSidecarData({ id, text, start, end, style, segments })
+      createSidecarData({ id, type, text, start, end, style, segments })
       setActiveData({})
     } catch (error) {
       errorHandler(error, setErrors) // displayed where, needs dialog, or alert
@@ -125,8 +125,8 @@ function Editor({ openCamera, openPublisher }) {
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-          {activeMenu === 'captionsMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
-          {activeMenu === 'cardsMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
+          {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
+          {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
         </div>
       }
       {activeData?.text && 
