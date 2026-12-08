@@ -2,9 +2,9 @@ import { useContext } from 'react'
 import { SidecarContext } from '../components/Providers/SidecarContext'
 
 function useSidecar() {
-  const { captions, createCaption, updateCaption, deleteCaption } = useContext(SidecarContext)
+  const { data, createSidecarData, updateSidecarData, deleteSidecarData } = useContext(SidecarContext)
   
-  return { captions, createCaption, updateCaption, deleteCaption }
+  return { data, createSidecarData, updateSidecarData, deleteSidecarData }
 }
 
 export default useSidecar
