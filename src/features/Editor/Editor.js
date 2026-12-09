@@ -132,8 +132,6 @@ function Editor({ openCamera, openPublisher }) {
 
   return (
     <figure className={styles.editor}>
-      <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
-      <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} />
@@ -145,7 +143,10 @@ function Editor({ openCamera, openPublisher }) {
           {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
         </div>
       }
-      {loading && <LoadingSpinner />}
+      {loading ? <LoadingSpinner /> : <>
+        <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
+        <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
+      </>}
     </figure>
   )
 }
