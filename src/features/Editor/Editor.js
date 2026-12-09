@@ -47,7 +47,7 @@ function Editor({ openCamera, openPublisher }) {
 
   const createDraft = id => {
     // need a 'reset to defaults' button
-    const { style: existingStyle } = storage.local.get(config.storage.activeData) ?? {}
+    const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
     const { currentTime, duration } = videoRef.current
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
@@ -110,8 +110,8 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(config.storage.activeData, data)
-  }, [data])
+    storage.local.set(config.storage.draft, draft)
+  }, [draft])
 
   return (
     <figure className={styles.editor}>
