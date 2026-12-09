@@ -1,17 +1,16 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../../components/Input/Input'
 import styles from './SpliceToolMenu.module.css'
 
 function SpliceToolMenu({ videoRef }) {
   const [splice, setSplice] = useState({
-    start: '', // might want to get from current location in timeline, which means moving state up a level
+    start: '', 
     end: '',
     insert: ''
   })
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState({})
-  const spliceToolRef = useRef(null)
 
   const onChange = ({ target: { id, value }}) => {
     setSplice(prev => ({ ...prev, [id]: value }))
