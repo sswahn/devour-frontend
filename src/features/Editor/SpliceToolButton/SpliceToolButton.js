@@ -1,4 +1,4 @@
-import ScissorsIcon from '../../../components/Icons/ScissorsIcon/ScissorsIcon'
+import SpliceVideoIcon from '../../../components/Icons/SpliceVideoIcon/SpliceVideoIcon'
 import styles from './SpliceToolButton.module.css'
 
 function SpliceToolButton({ openMenu }) {
@@ -10,7 +10,7 @@ function SpliceToolButton({ openMenu }) {
 
   return (
     <button id="spliceToolMenu" className={styles.spliceToolButton} onClick={onClick} type="button" aria-label="open splice tool">
-      <ScissorsIcon />
+      <SpliceVideoIcon />
     </button>
   )
 }
