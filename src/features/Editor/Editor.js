@@ -111,7 +111,9 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(config.storage.draft, draft)
+    if (Object.keys(draft).length > 0) {
+      storage.local.set(config.storage.draft, draft)
+    }
   }, [draft])
 
   return (
