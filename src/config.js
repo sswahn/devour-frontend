@@ -24,6 +24,7 @@ export const api = {
 
 export const storage = {
   composition: 'composition',
+  draft: 'draft',
   footage: 'footage',
   publisher: 'publisher',
   queue: 'queue',
