@@ -47,8 +47,6 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const createDraft = id => {
-    // need a 'reset to defaults' button
-    const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
     const { currentTime, duration } = videoRef.current
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
@@ -68,7 +66,8 @@ function Editor({ openCamera, openPublisher }) {
       item => item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
     )
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
-    
+    // need a 'reset to defaults' button
+    const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
     return {
       id: crypto.randomUUID(),
       type: id.split('Menu')[0],
