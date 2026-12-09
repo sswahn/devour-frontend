@@ -1,4 +1,4 @@
-import SpliceVideoIcon from '../../../components/Icons/SpliceVideoIcon/SpliceVideoIcon'
+import SpliceVideoIcon from '../../../components/icons/SpliceVideoIcon/SpliceVideoIcon'
 import styles from './SpliceToolButton.module.css'
 
 function SpliceToolButton({ openMenu }) {
