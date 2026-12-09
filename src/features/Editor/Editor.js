@@ -2,10 +2,10 @@ import { useState, useRef, useEffect } from 'react'
 import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { textSchema, startSchema, endSchema } from './schema'
+import { validator } from '../../utilities/validator'
 import { validateData } from './validator'
 import { add } from '../../utilities/math'
 import * as config from '../../config'
-import * as validator from '../../utilities/validators'
 import storage from '../../utilities/storage'
 import useSidecar from '../../hooks/useSidecar'
 import TopNav from './TopNav/TopNav'
@@ -44,9 +44,9 @@ function Editor({ openCamera, openPublisher }) {
       validateData(draft, data)
       const id = draft.id
       const type = draft.type
-      const text = validator.editor.captionText(draft.text.trim()) // validator(draft.text.trim(), textSchema)
-      const start = validator.editor.start(draft.start) // validator(draft.start, startSchema)
-      const end = validator.editor.end(draft.end) // validator(draft.end, endSchema)
+      const text = validator(draft.text.trim(), textSchema)
+      const start = validator(draft.start, startSchema)
+      const end = validator(draft.end, endSchema)
       const style = draft.style
       const segments = normalizeSegments(text, draft.segments)
       createSidecarData({ id, type, text, start, end, style, segments })
