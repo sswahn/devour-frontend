@@ -25,7 +25,6 @@ import styles from './Editor.module.css'
 
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
-// if this gets too big, consider using providers for activeCaption/activeCards
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [dataType, setDataType] = useState(undefined)
