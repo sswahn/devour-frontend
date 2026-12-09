@@ -22,7 +22,13 @@ import styles from './Editor.module.css'
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [draft, setDraft] = useState({
-    style: {}
+    id: '',
+    type: '',
+    text: '',
+    start: '', 
+    end: '',
+    style: {},
+    segments: []
   })
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
@@ -113,9 +119,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    if (Object.keys(draft).length > 0) {
-      storage.local.set(config.storage.draft, draft)
-    }
+    storage.local.set(config.storage.draft, draft)
   }, [draft])
 
   return (
