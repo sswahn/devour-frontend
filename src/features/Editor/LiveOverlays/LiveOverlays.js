@@ -33,13 +33,13 @@ function LiveOverlays({ videoRef, draft }) {
   return (
     <Fragment>
       {draft?.start &&
-        <div className={styles.liveCards} style={draft.background?.style}>
+        <div className={styles.liveOverlays} style={draft.background?.style}>
           {draft.text && <p style={draft.text?.style}>{draft.text?.value}</p>}
           {draft.upload && <img src={draft.upload?.url} alt={draft.upload?.alt} style={draft.upload?.style} />}
         </div>
       }
       {currentItem?.start &&
-        <div className={styles.liveCards} style={currentItem.background?.style}>
+        <div className={styles.liveOverlays} style={currentItem.background?.style}>
           {currentCard.text && <p style={currentItem.text?.style}>{currentItem.text?.value}</p>}
           {currentCard.upload && <img src={currentItem.upload?.url} alt={currentItem.upload?.alt} style={currentItem.upload?.style} />}
         </div>
