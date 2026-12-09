@@ -72,12 +72,14 @@ const errorMessages = {
   pattern: () => 'Value does not match the required format.',
 }
 
-export const validator = (value, field, schema) => {
+export const validator = (value, schema) => {
   if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
     throw new TypeError('Validation schema must be an object.')
   }
-
-  for (const [ruleKey, ruleValue] of Object.entries(schema)) {
+  
+  const [ field ] = Object.keys(schema)
+  
+  for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
     const ruleFn = rules[ruleKey]
 
     if (!ruleFn) {
