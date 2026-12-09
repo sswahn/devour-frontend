@@ -32,17 +32,25 @@ function LiveOverlays({ videoRef, draft }) {
 
   return (
     <Fragment>
-      {draft?.start &&
-        <div className={styles.liveOverlays} style={draft.background?.style}>
-          {draft.text && <p style={draft.text?.style}>{draft.text?.value}</p>}
-          {draft.upload && <img src={draft.upload?.url} alt={draft.upload?.alt} style={draft.upload?.style} />}
+      {draft.type === 'cards' &&
+        <div className={styles.liveOverlays} style={draft.style}>
+          <p>{renderText(draft)}</p>
         </div>
       }
-      {currentItem?.start &&
-        <div className={styles.liveOverlays} style={currentItem.background?.style}>
-          {currentCard.text && <p style={currentItem.text?.style}>{currentItem.text?.value}</p>}
-          {currentCard.upload && <img src={currentItem.upload?.url} alt={currentItem.upload?.alt} style={currentItem.upload?.style} />}
+      {currentItem.type === 'cards' &&
+        <div className={styles.liveOverlays} style={currentItem.style}>
+          <p>{renderText(currentItem)}</p>
         </div>
+      }
+      {draft.type === 'captions' && 
+        <figcaption className={styles.liveCaptions} style={draft.style}>
+          {renderText(draft)}
+        </figcaption>
+      }
+      {currentItem.type === 'captions' && 
+        <figcaption className={styles.liveCaptions} style={currentCaption.style}>
+          {renderText(currentCaption)}
+        </figcaption>
       }
     </Fragment>
   )
