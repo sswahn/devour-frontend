@@ -13,10 +13,14 @@ function SpliceToolMenu({ videoRef }) {
   const [errors, setErrors] = useState({})
   const spliceToolRef = useRef(null)
 
-  const onSubmit = event => {
+  const onChange = ({ target: { id, value }}) => {
+    setSplice(prev => ({ ...prev, [id]: value }))
+  }
+
+  const onSubmit = async event => {
     event.preventDefault()
     try {
-      // spliceVideoClips(splice)
+      // spliceVideo(splice)
     } catch (error) {
       errorHandler(errors, setErrors)
     }
@@ -39,6 +43,7 @@ function SpliceToolMenu({ videoRef }) {
           step="any"
           label="Start"
           value={splice.start}
+          onChange={onChange}
           error={errors.start}
           required />
         <Input
@@ -48,6 +53,7 @@ function SpliceToolMenu({ videoRef }) {
           step="any"
           label="End"
           value={splice.end}
+          onChange={onChange}
           error={errors.end}
           required />
         <Input
@@ -57,6 +63,7 @@ function SpliceToolMenu({ videoRef }) {
           step="any"
           label="Insert"
           value={splice.insert}
+          onChange={onChange}
           error={errors.end}
           required />
         <button disabled={loading} type="submit">Submit</button>
