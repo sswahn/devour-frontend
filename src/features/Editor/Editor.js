@@ -90,7 +90,7 @@ function Editor({ openCamera, openPublisher }) {
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
-      style: existingStyle ?? DEFAULT_TEXT_STYLE,
+      style: { ...DEFAULT_TEXT_STYLE, ...existingStyle },
       segments: []
     })
   }
