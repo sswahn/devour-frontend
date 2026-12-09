@@ -21,7 +21,9 @@ import styles from './Editor.module.css'
 
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
-  const [draft, setDraft] = useState({})
+  const [draft, setDraft] = useState({
+    style: {}
+  })
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
