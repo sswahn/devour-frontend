@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { renderCaption } from '../../utilities/renderCaption'
 import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
-import { errorHandler } from '../../utilities/errorHandler'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { storage } from '../../utilities/storage'
 import { validateData } from './validator'
@@ -11,12 +10,7 @@ import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
 import Video from './Video/Video'
-
-// TODO: work on this next:
-// these will consolidate to something like: LiveData
-import LiveCaptions from './LiveCaptions/LiveCaptions'
-import LiveCards from './LiveCards/LiveCards'
-
+import LiveOverlays from './LiveOverlays/LiveOverlays' 
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import TextEditor from './TextEditor/TextEditor'
@@ -27,8 +21,7 @@ import styles from './Editor.module.css'
 
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
-  const [dataType, setDataType] = useState(undefined)
-  const [activeData, setActiveData] = useState({})
+  const [draft, setDraft] = useState({})
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -36,24 +29,24 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
   
-  const saveActiveData = () => {
+  const commitDraft = () => {
     try {
       validateData(activeData, data)
-      const id = activeData.id
-      const type = activeData.type
-      const text = validator.editor.captionText(activeData.text.trim())
-      const start = validator.editor.start(activeData.start)
-      const end = validator.editor.end(activeData.end)
-      const style = activeData.style
-      const segments = normalizeSegments(text, activeData.segments)
+      const id = draft.id
+      const type = draft.type
+      const text = validator.editor.captionText(draft.text.trim())
+      const start = validator.editor.start(draft.start)
+      const end = validator.editor.end(draft.end)
+      const style = draft.style
+      const segments = normalizeSegments(text, draft.segments)
       createSidecarData({ id, type, text, start, end, style, segments })
-      setActiveData({})
+      setDraft({})
     } catch (error) {
-      errorHandler(error, setErrors) // displayed where, needs dialog, or alert
+      alert(error)
     }
   }
 
-  const createActiveData = id => {
+  const createDraft = id => {
     // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.activeData) ?? {}
     const { currentTime, duration } = videoRef.current
@@ -91,12 +84,12 @@ function Editor({ openCamera, openPublisher }) {
     setProgrammaticPause(performance.now())
     setActiveMenu(id)
     if (id !== 'spliceToolMenu') {
-      createActiveData(id)
+      createDraft(id)
     }
   }
 
   const closeMenu = () => {
-    saveActiveData()
+    commitDraft()
     setActiveMenu(null)
   }
 
@@ -127,22 +120,14 @@ function Editor({ openCamera, openPublisher }) {
       <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
-      <LiveCaptions videoRef={videoRef} />
-      {/* LiveCaptions & LiveCards will be consolidated into <LiveFeatures />
-        <LiveCards videoRef={videoRef} activeCard={activeCard} />
-      */}
+      <LiveOverlays videoRef={videoRef} draft={draft} />
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
-          {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
-          {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} activeData={activeData} setActiveData={setActiveData} />}
+          {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
+          {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
         </div>
-      }
-      {activeData?.text && 
-        <figcaption className={styles.liveCaptions} style={activeData.style}>
-          {renderCaption(activeData)}
-        </figcaption>
       }
       {loading && <LoadingSpinner />}
     </figure>
