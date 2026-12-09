@@ -7,9 +7,9 @@ import * as config from '../../config'
 import useSidecar from '../../hooks/useSidecar'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
-import VideoTimeline from './VideoTimeline/VideoTimeline'
 import Video from './Video/Video'
-import LiveOverlays from './LiveOverlays/LiveOverlays' 
+import VideoOverlay from './VideoOverlay/VideoOverlay'
+import VideoTimeline from './VideoTimeline/VideoTimeline'
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import TextEditor from './TextEditor/TextEditor'
@@ -119,7 +119,7 @@ function Editor({ openCamera, openPublisher }) {
       <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
       <Video videoRef={videoRef} setLoading={setLoading} />
       <VideoTimeline videoRef={videoRef} />
-      <LiveOverlays videoRef={videoRef} draft={draft} />
+      <VideoOverlay videoRef={videoRef} draft={draft} />
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
