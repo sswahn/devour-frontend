@@ -39,7 +39,7 @@ function Editor({ openCamera, openPublisher }) {
   
   const commitDraft = () => {
     try {
-      validateData(activeData, data)
+      validateData(draft, data)
       const id = draft.id
       const type = draft.type
       const text = validator.editor.captionText(draft.text.trim())
@@ -48,7 +48,15 @@ function Editor({ openCamera, openPublisher }) {
       const style = draft.style
       const segments = normalizeSegments(text, draft.segments)
       createSidecarData({ id, type, text, start, end, style, segments })
-      setDraft({})
+      setDraft({
+        id: '',
+        type: '',
+        text: '',
+        start: 0, 
+        end: 0,
+        style: { ...style }, 
+        segments: []
+      })
     } catch (error) {
       alert(error)
     }
