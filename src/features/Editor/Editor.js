@@ -86,6 +86,7 @@ function Editor({ openCamera, openPublisher }) {
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
     // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
+    console.log('existingStyle: ', existingStyle)
     setDraft({
       id: crypto.randomUUID(),
       type: id.split('Menu')[0],
