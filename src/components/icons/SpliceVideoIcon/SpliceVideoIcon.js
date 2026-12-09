@@ -1,17 +1,17 @@
 function SpliceVideoIcon({ size = 24 }) {
-  return (        
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <rect width="24" height="24" fill="#ffffff" />
-      <rect x="6" y="5" width="13" height="12" rx="2" fill="#000000" />
+  return (
+    <svg xmlns="http://www.w3.org" viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
+      <rect width="48" height="48" fill="#ffffff" />
+      <rect x="12" y="10" width="26" height="24" rx="4" fill="#000000" />
       <g fill="#ffffff">
-        <rect x="7.5" y="6.8" width="2" height="2" rx="0.4" />
-        <rect x="7.5" y="10" width="2" height="2" rx="0.4" />
-        <rect x="7.5" y="13.2" width="2" height="2" rx="0.4" />
-        <rect x="15.5" y="6.8" width="2" height="2" rx="0.4" />
-        <rect x="15.5" y="10" width="2" height="2" rx="0.4" />
-        <rect x="15.5" y="13.2" width="2" height="2" rx="0.4" />
+        <rect x="15" y="13.6" width="4" height="4" rx="0.8" />
+        <rect x="15" y="20" width="4" height="4" rx="0.8" />
+        <rect x="15" y="26.4" width="4" height="4" rx="0.8" />
+        <rect x="31" y="13.6" width="4" height="4" rx="0.8" />
+        <rect x="31" y="20" width="4" height="4" rx="0.8" />
+        <rect x="31" y="26.4" width="4" height="4" rx="0.8" />
       </g>
-      <path d="M3.5 9.5V18a1.5 1.5 0 0 0 1.5 1.5h9.5" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M7 19V36a3 3 0 0 0 3 3h19" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   )
 }
