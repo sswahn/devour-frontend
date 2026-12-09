@@ -1,5 +1,5 @@
 
-export { 
+export const textSchema = { 
   text: {
     isString: true,
     minLength: 1,
@@ -8,7 +8,7 @@ export {
   }
 }
 
-export {  
+export const startSchema = {  
   start: {
     isNumber: true,
     minDigits: 4,
@@ -17,7 +17,7 @@ export {
   }
 }
 
-export {
+export const endSchema = {
   end: {
     isNumber: true,
     minDigits: 4,
