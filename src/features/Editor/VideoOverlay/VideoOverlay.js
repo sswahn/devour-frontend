@@ -33,24 +33,24 @@ function VideoOverlay({ videoRef, draft }) {
 
   return (
     <section className={styles.videoOverlay}>
-      {draft.type === 'cards' &&
-        <div style={draft.style}>
+      {/*draft.type === 'cards' &&
+        <div className={styles.card} style={draft.style}>
           <p>{renderText(draft)}</p>
         </div>
       }
       {currentItem.type === 'cards' &&
-        <div style={currentItem.style}>
+        <div className={styles.card} style={currentItem.style}>
           <p>{renderText(currentItem)}</p>
         </div>
-      }
+      */}
       {draft.type === 'captions' && 
-        <figcaption className={styles.liveCaptions} style={draft.style}>
+        <figcaption className={styles.caption} style={draft.style}>
           {renderText(draft)}
         </figcaption>
       }
       {currentItem.type === 'captions' && 
-        <figcaption className={styles.liveCaptions} style={currentCaption.style}>
-          {renderText(currentCaption)}
+        <figcaption className={styles.caption} style={currentItem.style}>
+          {renderText(currentItem)}
         </figcaption>
       }
     </section>
