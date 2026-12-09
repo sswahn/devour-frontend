@@ -98,10 +98,10 @@ function Editor({ openCamera, openPublisher }) {
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
-    setActiveMenu(id)
     if (id !== 'spliceToolMenu') {
       createDraft(id)
     }
+    setActiveMenu(id)
   }
 
   const closeMenu = () => {
