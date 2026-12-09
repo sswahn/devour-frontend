@@ -58,7 +58,7 @@ function Editor({ openCamera, openPublisher }) {
         segments: []
       })
     } catch (error) {
-      alert(error)
+      console.error('Editor: ', error)
     }
   }
 
