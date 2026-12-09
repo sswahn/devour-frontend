@@ -43,9 +43,9 @@ function Editor({ openCamera, openPublisher }) {
       validateData(draft, data)
       const id = draft.id
       const type = draft.type
-      const text = validator.editor.captionText(draft.text.trim())
-      const start = validator.editor.start(draft.start)
-      const end = validator.editor.end(draft.end)
+      const text = validator.editor.captionText(draft.text.trim()) // validator(draft.text.trim(), schema.text)
+      const start = validator.editor.start(draft.start) // validator(draft.start, schema.start)
+      const end = validator.editor.end(draft.end) // validator(draft.end, schema.end)
       const style = draft.style
       const segments = normalizeSegments(text, draft.segments)
       createSidecarData({ id, type, text, start, end, style, segments })
