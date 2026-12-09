@@ -1,4 +1,4 @@
-import validator from './validator'
+import { validator } from './validator'
 
 // use schema with field instead of functions
 // then import schemas ans use one validation function
