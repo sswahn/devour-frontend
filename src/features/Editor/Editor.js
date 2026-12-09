@@ -25,8 +25,8 @@ function Editor({ openCamera, openPublisher }) {
     id: '',
     type: '',
     text: '',
-    start: '', 
-    end: '',
+    start: 0, 
+    end: 0,
     style: {},
     segments: []
   })
