@@ -4058,6 +4058,7 @@ const api = {
 };
 const storage = {
   composition: 'composition',
+  draft: 'draft',
   footage: 'footage',
   publisher: 'publisher',
   queue: 'queue',
@@ -7900,4 +7901,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.f317fdca7dbc549d16fd.js.map
+//# sourceMappingURL=main.7b1f7bb8475fbf319857.js.map
