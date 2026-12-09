@@ -8,8 +8,6 @@ function TextEditor({ videoRef, draft, setDraft }) {
   const [errors, setErrors] = useState({})
   const inputRef = useRef(null)
 
-  console.log('draft in textEditor: ', draft)
-
   const updateText = text => {
     setDraft(prev => ({ 
       ...prev,
