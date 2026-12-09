@@ -67,7 +67,7 @@ function TextEditor({ videoRef, draft, setDraft }) {
         ref={inputRef}
         id="text"
         type="text"
-        label="Add a caption"
+        label={`Add a ${draft.type}`}
         value={draft.text}
         error={errors.text}
         onChange={updateDraft} />
