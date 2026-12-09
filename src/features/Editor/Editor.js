@@ -55,17 +55,14 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const createDraft = id => {
-    console.log('creating draft.')
     const { currentTime, duration } = videoRef.current
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
     )
-    console.log('looking for existing data')
     if (existingData) {
       console.log('returning existingData to edit: ', existingData)
       return existingData
     }
-    console.log('doing math.')
     const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
     const newDuration = Math.floor(duration * 100) / 100
     const defaultEnd = add(newCurrentTime, 3)
@@ -73,16 +70,13 @@ function Editor({ openCamera, openPublisher }) {
     // check that end doesnt OVERLAP the start time of a possible following item:
     // search for next item after currentTime 
     // make sure its greater than currentTime + 3
-    console.log('finding overlap.')
     const hasOverlap = data.find(
       item => item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
     )
-    console.log('adjusting end.')
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
     // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
-    console.log('returning formatted draft object.')
-    return {
+    setDraft({
       id: crypto.randomUUID(),
       type: id.split('Menu')[0],
       text: '',
@@ -90,14 +84,13 @@ function Editor({ openCamera, openPublisher }) {
       end: Math.min(adjustedEnd, newDuration),
       style: existingStyle ?? DEFAULT_TEXT_STYLE,
       segments: []
-    }
+    })
   }
     
   const openMenu = id => {
     videoRef.current.pause()
     setProgrammaticPause(performance.now())
     setActiveMenu(id)
-    console.log('opening menu')
     if (id !== 'spliceToolMenu') {
       createDraft(id)
     }
