@@ -14,8 +14,6 @@
 }
 
 .caption {
-  bottom: 16px;
-  left: 8px;
   paint-order: stroke fill;
   position: fixed;
   width: calc(100% - 16px);
