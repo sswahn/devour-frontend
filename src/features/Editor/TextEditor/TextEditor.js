@@ -4,12 +4,12 @@ import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './TextEditor.module.css'
 
-function TextEditor({ videoRef, data, setData }) {
+function TextEditor({ videoRef, draft, setDraft }) {
   const [errors, setErrors] = useState({})
   const inputRef = useRef(null)
 
   const updateText = text => {
-    setData(prev => ({ 
+    setDraft(prev => ({ 
       ...prev,
       text,
       segments: updateSegmentsForTextChange(
@@ -20,11 +20,11 @@ function TextEditor({ videoRef, data, setData }) {
     }))
   }
 
-  const updateData = ({ target: { id, value } }) => {
+  const updateDraft = ({ target: { id, value } }) => {
     if (id === 'text') {
       return updateText(value)
     }
-    setData(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // this will only ever be start or end
+    setDraft(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // this will only ever be start or end
   }
 
   // does selection need to be reset to default somewhere?
@@ -37,7 +37,7 @@ function TextEditor({ videoRef, data, setData }) {
         end: selectionEnd
       }
     }
-    setData(prev => {
+    setDraft(prev => {
       if (!selection) {
         return {
           ...prev,
@@ -68,15 +68,15 @@ function TextEditor({ videoRef, data, setData }) {
         id="text"
         type="text"
         label="Add a caption"
-        value={data.text}
+        value={draft.text}
         error={errors.text}
-        onChange={updateData} />
+        onChange={updateDraft} />
       <TextToolbar 
-        style={data.style} 
+        style={draft.style} 
         setStyle={updateStyle} 
-        start={data.start} 
-        end={data.end} 
-        onChange={updateData} 
+        start={draft.start} 
+        end={draft.end} 
+        onChange={updateDraft} 
         duration={videoRef.current?.duration} />
     </section>
   )
