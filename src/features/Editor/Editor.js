@@ -138,7 +138,7 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
-          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu />}
+          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
           {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
           {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
         </div>
