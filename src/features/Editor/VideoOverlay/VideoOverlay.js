@@ -1,9 +1,9 @@
 import { useState, useEffect, Fragment } from 'react'
 import { renderText } from '../../../utilities/renderText'
 import useSidecar from '../../../hooks/useSidecar'
-import styles from './LiveOverlays.module.css'
+import styles from './VideoOverlay.module.css'
 
-function LiveOverlays({ videoRef, draft }) {
+function VideoOverlay({ videoRef, draft }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
 
@@ -32,14 +32,14 @@ function LiveOverlays({ videoRef, draft }) {
   }, [onTimeUpdate])
 
   return (
-    <Fragment>
+    <section className={styles.videoOverlay}>
       {draft.type === 'cards' &&
-        <div className={styles.liveOverlays} style={draft.style}>
+        <div style={draft.style}>
           <p>{renderText(draft)}</p>
         </div>
       }
       {currentItem.type === 'cards' &&
-        <div className={styles.liveOverlays} style={currentItem.style}>
+        <div style={currentItem.style}>
           <p>{renderText(currentItem)}</p>
         </div>
       }
@@ -53,8 +53,8 @@ function LiveOverlays({ videoRef, draft }) {
           {renderText(currentCaption)}
         </figcaption>
       }
-    </Fragment>
+    </section>
   )
 }
 
-export default LiveCards
+export default VideoOverlay
