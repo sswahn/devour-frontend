@@ -7,6 +7,9 @@ function VideoOverlay({ videoRef, draft }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
 
+  console.log('draft in videoOverlay: ', draft)
+
+
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
     const matchingCard = data.find(item => 
