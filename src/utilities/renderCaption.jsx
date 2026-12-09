@@ -1,6 +1,6 @@
 import { normalizeSegments } from './captionSegments'
 
-export const renderCaption = caption => {
+export const renderText = caption => {
   const { text, segments } = caption
   if (!segments.length) {
     return text
