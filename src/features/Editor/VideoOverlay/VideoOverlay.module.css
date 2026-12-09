@@ -3,4 +3,23 @@
 .videoOverlay {
   height: 100%;
   width: 100%;
+  z-index: 300;
+}
+
+.cards {
+  background-color: black;
+  height: 100%;
+  width: 100%;
+  z-index: 350;
+}
+
+.captions {
+  bottom: 16px;
+  left: 8px;
+  paint-order: stroke fill;
+  position: fixed;
+  width: calc(100% - 16px);
+  white-space: pre-wrap;
+  word-break: break-word;
+  z-index: 350;
 }
