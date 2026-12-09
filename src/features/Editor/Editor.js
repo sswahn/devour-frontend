@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react'
-import { renderCaption } from '../../utilities/renderCaption'
 import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { storage } from '../../utilities/storage'
