@@ -54,6 +54,7 @@ function Editor({ openCamera, openPublisher }) {
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
     )
     if (existingData) {
+      console.log('returning existingData to edit: ', existingData)
       return existingData
     }
     const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
