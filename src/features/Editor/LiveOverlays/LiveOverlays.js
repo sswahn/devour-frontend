@@ -1,4 +1,5 @@
 import { useState, useEffect, Fragment } from 'react'
+import { renderText } from '../../../utilities/renderText'
 import useSidecar from '../../../hooks/useSidecar'
 import styles from './LiveOverlays.module.css'
 
