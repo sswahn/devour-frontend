@@ -10,7 +10,7 @@ function LiveOverlays({ videoRef, draft }) {
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
     const matchingCard = data.find(item => 
-      currentTime >= Number(item.start) && currentTime <= Number(item.end))
+      currentTime >= Number(item.start) && currentTime <= Number(item.end)
     )
     setCurrentItem(prev => {
       if (matchingCard?.id === prev?.id) {
