@@ -43,7 +43,7 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  const togglePause = event => {
+  const togglePause = () => {
     isPaused ? videoRef.current.play() : videoRef.current.pause()
     setIsPaused(prev => !prev) 
   }
