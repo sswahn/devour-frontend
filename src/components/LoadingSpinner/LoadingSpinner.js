@@ -3,8 +3,8 @@ function LoadingSpinner({ size = 48 }) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"  role="status" width={size} height={size} aria-label="loading">
       <defs>
         <linearGradient id="spinner-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#6366f1" />
+          <stop offset="0%" stopColor="#663399" />
+          <stop offset="100%" stopColor="#8d5cbd" />
         </linearGradient>
       </defs>
       <circle cx="25" cy="25" r="20" fill="none" stroke="#e2e8f0" strokeWidth="4" />
