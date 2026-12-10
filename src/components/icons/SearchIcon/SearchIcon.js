@@ -1,4 +1,4 @@
-function SearchIcon({ size = 24 }) {
+function SearchIcon({ size = 32 }) {
   return (
     <svg xmlns="http://w3.org" viewBox="0 0 512 512" width={size} height={size} aria-hidden="true">
       <defs>
