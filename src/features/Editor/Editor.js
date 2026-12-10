@@ -42,6 +42,13 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
+  const playVideo = () => {
+    if (isPaused) {
+      videoRef.current.play()
+      setIsPaused(false)
+    }
+  }
+
   const pauseVideo = () => {
     if (!isPaused) {
       videoRef.current.pause()
@@ -124,6 +131,7 @@ function Editor({ openCamera, openPublisher }) {
   const closeMenu = () => {
     commitDraft()
     setActiveMenu(null)
+    playVideo()
   }
 
   // make sure top nav buttons dont conflict
