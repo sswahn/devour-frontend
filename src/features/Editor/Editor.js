@@ -44,7 +44,6 @@ function Editor({ openCamera, openPublisher }) {
   const videoRef = useRef(null)
 
   const togglePause = event => {
-    navigator.vibrate?.(50)
     isPaused ? videoRef.current.play() : videoRef.current.pause()
     setIsPaused(prev => !prev) 
   }
