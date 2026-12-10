@@ -21,6 +21,8 @@ import styles from './Editor.module.css'
 
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
+// cards menu should allow, take photo, take photo from current frame, seledt from current photos
+
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [draft, setDraft] = useState({
