@@ -28,7 +28,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     }
     const prevCard = prevCardRef.current
     prevCardRef.current = currentItem
-    if (prevCard.id === currentItem.id) {
+    if (prevCard?.id === currentItem.id) {
       return
     }
     console.log('currentTime: ', videoRef.current.currentTime)
