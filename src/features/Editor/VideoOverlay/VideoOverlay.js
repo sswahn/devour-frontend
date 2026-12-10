@@ -31,10 +31,10 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     if (prevCard?.id === currentItem.id) {
       return
     }
-    console.log('currentTime: ', videoRef.current.currentTime)
+    console.log('pause currentTime: ', videoRef.current.currentTime)
     pauseVideo()
     const id = setTimeout(() => {
-      console.log('currentTime: ', videoRef.current.currentTime)
+      console.log('play currentTime: ', videoRef.current.currentTime)
       playVideo()
     }, subtract(currentItem.end, currentItem.start))
     return () => {
