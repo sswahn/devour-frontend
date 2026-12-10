@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { renderText } from '../../../utilities/renderText'
 import { subtract } from '../../../utilities/math'
 import useSidecar from '../../../hooks/useSidecar'
@@ -7,6 +7,7 @@ import styles from './VideoOverlay.module.css'
 function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
+  const prevCardRef = useRef(null)
 
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
@@ -23,6 +24,11 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
 
   useEffect(() => {
     if (currentItem.type !== 'card') {
+      return
+    }
+    const prevCard = prevCardRef.current
+    prevCardRef.current = currentItem
+    if (prevCard.id === currentItem.id) {
       return
     }
     console.log('currentTime: ', videoRef.current.currentTime)
