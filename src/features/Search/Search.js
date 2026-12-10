@@ -57,6 +57,7 @@ function Search() {
       <div onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
         <TopNav close={closeOverlay} />
         <form onSubmit={onSubmit}>
+          {/* use plus icon for image upload / recognition */}
           <SearchIcon size={10} />
           <SearchInput 
             searchValue={searchValue} 
