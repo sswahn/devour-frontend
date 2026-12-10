@@ -18,7 +18,7 @@ function PauseButton({ videoRef, programmaticPause }) {
 
   useEffect(() => {
     if (programmaticPause !== null) {
-      setIsPaused(true)
+      setIsPaused(prev => !prev)
     }
   }, [programmaticPause])
 
