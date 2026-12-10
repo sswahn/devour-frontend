@@ -1,17 +1,16 @@
 function SpliceVideoIcon({ size = 24 }) {
   return (
     <svg xmlns="http://www.w3.org" viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <rect width="48" height="48" fill="#ffffff" />
-      <rect x="12" y="10" width="26" height="24" rx="4" fill="#000000" />
-      <g fill="#ffffff">
-        <rect x="15" y="13.6" width="4" height="4" rx="0.8" />
-        <rect x="15" y="20" width="4" height="4" rx="0.8" />
-        <rect x="15" y="26.4" width="4" height="4" rx="0.8" />
-        <rect x="31" y="13.6" width="4" height="4" rx="0.8" />
-        <rect x="31" y="20" width="4" height="4" rx="0.8" />
-        <rect x="31" y="26.4" width="4" height="4" rx="0.8" />
-      </g>
-      <path d="M7 19V36a3 3 0 0 0 3 3h19" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path fill="currentColor" fill-rule="evenodd" d="
+        M16 10h18a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z
+        M15.8 13.6h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+        M15.8 20h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+        M15.8 26.4h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+        M31.8 13.6h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+        M31.8 20h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+        M31.8 26.4h2.4a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8v-2.4a.8.8 0 0 1 .8-.8z
+      " />
+      <path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M7 19v17a3 3 0 0 0 3 3h19" />
     </svg>
   )
 }
