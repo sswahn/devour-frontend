@@ -5,24 +5,9 @@ import styles from './PauseButton.module.css'
 function PauseButton({ videoRef, isPaused, togglePause }) {
 
   const onClick = event => {
-    
+    navigator.vibrate?.(50)
     togglePause()
   }
-
-  // should be in video component:
-  const onEnded = () => {
-    togglePause()
-  }
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) {
-      return 
-    }
-    video.addEventListener('ended', onEnded) 
-    return () => {
-      video.removeEventListener('ended', onEnded)
-    }
-  }, [])
   
   return (
     <button 
