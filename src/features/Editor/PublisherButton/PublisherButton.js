@@ -1,4 +1,4 @@
-import PaperPlaneIcon from '../../../components/Icons/PaperPlaneIcon/PaperPlaneIcon'
+import CircleRightIcon from '../../../components/icons/CircleRightIcon/CircleRightIcon'
 import styles from './PublisherButton.module.css'
 
 function PublisherButton({ openPublisher }) {
@@ -10,7 +10,7 @@ function PublisherButton({ openPublisher }) {
 
   return (
     <button className={styles.publisherButton} onClick={onClick} type="button" aria-label="continue to publish video">
-      <PaperPlaneIcon />
+      <CircleRightIcon />
     </button>
   )
 }
