@@ -144,7 +144,7 @@ function Editor({ openCamera, openPublisher }) {
 
   return (
     <figure className={styles.editor}>
-      <Video videoRef={videoRef} setLoading={setLoading} />
+      <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} />
       {activeMenu !== null && 
@@ -156,7 +156,7 @@ function Editor({ openCamera, openPublisher }) {
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
-        <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
+        <TopNav videoRef={videoRef} openCamera={openCamera} togglePause={togglePause} /> 
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
