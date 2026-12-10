@@ -59,7 +59,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
           {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} setColors={setStyle} />}
-          {activeDropdown === 'position' && <CartesianPlane position={{ top: style.top, left: style.left }} setPosition={setStyle} />}
+          {activeDropdown === 'position' && <CartesianPlane position={{ bottom: style.bottom, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
     </div>
