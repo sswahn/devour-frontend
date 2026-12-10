@@ -39,17 +39,17 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  const playVideo = () => {
-    if (isPaused) {
-      videoRef.current.play()
-      setIsPaused(false)
-    }
-  }
-
   const pauseVideo = () => {
     if (!isPaused) {
       videoRef.current.pause()
       setIsPaused(true)
+    }
+  }
+
+  const playVideo = () => {
+    if (isPaused) {
+      videoRef.current.play()
+      setIsPaused(false)
     }
   }
 
@@ -163,7 +163,7 @@ function Editor({ openCamera, openPublisher }) {
     <figure className={styles.editor}>
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
-      <VideoOverlay videoRef={videoRef} draft={draft} />
+      <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
