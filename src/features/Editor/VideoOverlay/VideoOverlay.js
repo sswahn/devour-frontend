@@ -4,7 +4,7 @@ import { subtract } from '../../../utilities/math'
 import useSidecar from '../../../hooks/useSidecar'
 import styles from './VideoOverlay.module.css'
 
-function VideoOverlay({ videoRef, draft }) {
+function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
 
