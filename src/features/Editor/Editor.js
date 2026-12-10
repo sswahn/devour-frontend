@@ -21,6 +21,9 @@ import styles from './Editor.module.css'
 
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
+// pause state should live here, and be passed to the 3 locations that use it
+// then there is a simple single source, and setter.
+
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [draft, setDraft] = useState({
