@@ -105,7 +105,12 @@ function Editor({ openCamera, openPublisher }) {
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
     // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
-    console.log('existingStyle: ', existingStyle)
+    // existingStyle will be different depending on the type, 
+    // if prevType was a caption, and current is a card, wouldnt use existingStyle
+    // so, type === draft.type then existingStyle, else default?
+    // maybe store styles specifically, by type
+    // const { style: prevStyle } = storage.local.get(type) ?? {}
+
     const type = id.split('Menu')[0]
     const defaultBackground = type === 'card' ? 'black': 'transparent'
     setDraft({
@@ -114,7 +119,7 @@ function Editor({ openCamera, openPublisher }) {
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
-      style: { ...DEFAULT_TEXT_STYLE, backgroundColor: defaultBackground, ...existingStyle },
+      style: { ...DEFAULT_TEXT_STYLE, backgroundColor: defaultBackground  }, // eventual prevStyle 
       segments: []
     })
   }
