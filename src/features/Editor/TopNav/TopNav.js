@@ -4,12 +4,12 @@ import PauseButton from '../PauseButton/PauseButton'
 import MuteButton from '../MuteButton/MuteButton'
 import styles from './TopNav.module.css'
 
-function TopNav({ videoRef, openCamera, programmaticPause }) {
+function TopNav({ videoRef, openCamera, togglePause }) {
   return (
     <nav className={styles.topNav}>
       <BackButton overlay={overlay.editor} close={openCamera} />
       <div>
-        <PauseButton videoRef={videoRef} programmaticPause={programmaticPause} />
+        <PauseButton videoRef={videoRef} togglePause={togglePause} />
         <MuteButton videoRef={videoRef} />
       </div>
     </nav>
