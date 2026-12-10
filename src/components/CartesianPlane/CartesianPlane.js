@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import styles from './CartesianPlane.module.css'
 
@@ -10,6 +9,10 @@ const DEFAULT_PADDING = {
 }
 
 const getRatio = (value, start, end) => {
+  if (typeof value !== 'string') {
+    return 0
+  }
+
   const match = value.match(/calc\((\d+)px \+ ([\d.]+) \* \(100% - \d+px\)\)/)
 
   if (match) {
@@ -38,7 +41,7 @@ function CartesianPlane({
 
   const initialPosition = {
     x: xRatio * (range * 2) - range,
-    y: range - yRatio * (range * 2)
+    y: yRatio * (range * 2) - range
   }
 
   const [pt, setPt] = useState(initialPosition)
