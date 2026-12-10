@@ -46,7 +46,7 @@ function VideoOverlay({ videoRef, draft }) {
           <p>{renderText(currentItem)}</p>
         </div>
       */}
-      {draft.type === 'caption' && videoRef.current.paused
+      {draft.type === 'caption' && 
         <figcaption className={styles.caption} style={draft.style}>
           {renderText(draft)}
         </figcaption>
