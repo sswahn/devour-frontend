@@ -39,6 +39,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
       playVideo()
     }, duration)
     return () => {
+      console.log('clearing timeout')
       clearTimeout(id)
     }
   }, [currentItem, pauseVideo, playVideo])
