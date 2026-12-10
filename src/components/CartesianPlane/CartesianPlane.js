@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react'
 import styles from './CartesianPlane.module.css'
 
@@ -22,13 +23,18 @@ const getRatio = (value, start, end) => {
   if (value === `calc(100% - ${end}px)`) {
     return 1
   }
-  
+
   return 0
 }
 
-function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_PADDING }) {
+function CartesianPlane({
+  position,
+  setPosition,
+  range = 10,
+  padding = DEFAULT_PADDING
+}) {
   const xRatio = getRatio(position.left, padding.left, padding.right)
-  const yRatio = getRatio(position.top, padding.top, padding.bottom)
+  const yRatio = getRatio(position.bottom, padding.bottom, padding.top)
 
   const initialPosition = {
     x: xRatio * (range * 2) - range,
@@ -116,20 +122,20 @@ function CartesianPlane({ position, setPosition, range = 10, padding = DEFAULT_P
         setPt({ x, y })
 
         const xRatio = (s.x + range) / (range * 2)
-        const yRatio = (range - s.y) / (range * 2)
+        const yRatio = (s.y + range) / (range * 2)
 
         const left =
           `calc(${padding.left}px + ` +
           `${xRatio} * (100% - ${padding.left + padding.right}px))`
 
-        const top =
-          `calc(${padding.top}px + ` +
+        const bottom =
+          `calc(${padding.bottom}px + ` +
           `${yRatio} * (100% - ${padding.top + padding.bottom}px))`
 
         setPosition(prev => ({
           ...prev,
           left,
-          top
+          bottom
         }))
       }
 
