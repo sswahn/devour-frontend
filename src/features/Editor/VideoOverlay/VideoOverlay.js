@@ -7,6 +7,7 @@ function VideoOverlay({ videoRef, draft }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
 
+  console.log('draft: ', draft)
   console.log('data: ', data)
   console.log('currentItem: ', currentItem)
 
