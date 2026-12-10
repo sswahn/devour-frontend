@@ -30,7 +30,7 @@ function SpliceToolMenu({ videoRef }) {
   // and inserting it in at a given location (insertion time)
   
   return (
-    <section ref={spliceToolRef} className={styles.spliceToolMenu}>
+    <section className={styles.spliceToolMenu}>
       <form onSubmit={onSubmit}>
         <Input
           id="start"
