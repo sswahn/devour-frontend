@@ -1,6 +1,7 @@
 
 export const DEFAULT_TEXT_STYLE = {
   backgroundColor: 'transparent',
+  bottom: '16px',
   color: '#ffffff',
   // fontFamily: '', dont forget popular foreign options.
   fontSize: '16px',
@@ -8,8 +9,6 @@ export const DEFAULT_TEXT_STYLE = {
   fontWeight: 'normal',
   left: '8px',
   lineHeight: 'normal',
-  position: 'fixed',
-  top: 'calc(100% - 16px)',
   textAlign: 'left',
   textDecoration: 'none',
   WebkitTextStrokeWidth: '0px',
