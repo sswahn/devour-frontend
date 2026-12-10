@@ -34,7 +34,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     return () => {
       clearTimeout(id)
     }
-  }, [currentItem])
+  }, [currentItem, pauseVideo, playVideo])
 
   useEffect(() => {
     const video = videoRef?.current
