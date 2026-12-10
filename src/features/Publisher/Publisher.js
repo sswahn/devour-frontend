@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import useComposition from '../../hooks/useComposition'
-import useCaptions from '../../hooks/useCaptions'
+import useSidecar from '../../hooks/useSidecar'
 import * as config from '../../config'
 import { errorHandler } from '../../utilities/errorHandler'
 import storage from '../../utilities/storage'
@@ -14,7 +14,7 @@ import styles from './Publisher.module.css'
 
 function Publisher({ openEditor }) {
   const { composition } = useComposition()
-  const { captions } = useCaptions()
+  const { data } = useSidecar()
   const [input, setInput] = useState(() => 
     storage.local.get(config.storage.publisher) ?? {
       location: '',
@@ -41,16 +41,16 @@ function Publisher({ openEditor }) {
       const formData = new FormData(event.target)
       const location = formData.get(config.field.location).trim()
       const description = formData.get(config.field.description).trim()
-      const data = {
+      const queue = {
         composition: composition,
-        captions: captions.length ? captions : [],
+        sideCar: data.length ? data : [],
         location: validate.location(location),
         description: validate.description(description)
       }
 
       console.log('queue data: ', data)
       
-      await database().put({ id: config.storage.queue, queue: data })
+      await database().put({ id: config.storage.queue, queue })
       setMessage('Your content was submitted successfully!')
 
       // The Following is temporary. It will eventually be offloaded,
