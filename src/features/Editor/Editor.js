@@ -111,7 +111,7 @@ function Editor({ openCamera, openPublisher }) {
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
       backgroundColor: type === 'card' ? 'black': 'transparent', 
-      ...existingStyle
+    //  ...existingStyle
     }
     setDraft({
       id: crypto.randomUUID(),
