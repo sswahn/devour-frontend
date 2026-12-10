@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { overlay } from '../../../config'
 import useOverlay from '../../../hooks/useOverlay'
-import SearchIcon from '../../Icons/SearchIcon/SearchIcon'
+import SearchIcon from '../../icons/SearchIcon/SearchIcon'
 import styles from './SearchButton.module.css'
 
 function SearchButton() {
