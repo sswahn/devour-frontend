@@ -2664,69 +2664,108 @@ function Interface() {
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
-/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", {
-  width: "48",
-  height: "48",
-  viewBox: "0 0 50 50",
-  xmlns: "http://www.w3.org/2000/svg",
-  role: "status",
-  "aria-label": "Loading",
-  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("linearGradient", {
-      id: "spinner-gradient",
-      x1: "0%",
-      y1: "0%",
-      x2: "100%",
-      y2: "100%",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
-        offset: "0%",
-        "stop-color": "#3b82f6"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
-        offset: "100%",
-        "stop-color": "#6366f1"
+
+function LoadingSpinner(t0) {
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(5);
+  const {
+    size: t1
+  } = t0;
+  const size = t1 === undefined ? 48 : t1;
+  let t2;
+  let t3;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("defs", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("linearGradient", {
+        id: "spinner-gradient",
+        x1: "0%",
+        y1: "0%",
+        x2: "100%",
+        y2: "100%",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("stop", {
+          offset: "0%",
+          stopColor: "#3b82f6"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("stop", {
+          offset: "100%",
+          stopColor: "#6366f1"
+        })]
+      })
+    });
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("circle", {
+      cx: "25",
+      cy: "25",
+      r: "20",
+      fill: "none",
+      stroke: "#e2e8f0",
+      strokeWidth: "4"
+    });
+    $[0] = t2;
+    $[1] = t3;
+  } else {
+    t2 = $[0];
+    t3 = $[1];
+  }
+  let t4;
+  if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("circle", {
+      cx: "25",
+      cy: "25",
+      r: "20",
+      fill: "none",
+      stroke: "url(#spinner-gradient)",
+      strokeWidth: "4",
+      strokeLinecap: "round",
+      strokeDasharray: "90 150",
+      strokeDashoffset: "0",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("animateTransform", {
+        attributeName: "transform",
+        type: "rotate",
+        from: "0 25 25",
+        to: "360 25 25",
+        dur: "1.4s",
+        repeatCount: "indefinite"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("animate", {
+        attributeName: "stroke-dasharray",
+        values: "10 150; 95 150; 10 150",
+        keyTimes: "0; 0.5; 1",
+        dur: "1.4s",
+        repeatCount: "indefinite"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("animate", {
+        attributeName: "stroke-dashoffset",
+        values: "0; -30; -125",
+        keyTimes: "0; 0.5; 1",
+        dur: "1.4s",
+        repeatCount: "indefinite"
       })]
-    })
-  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("circle", {
-    cx: "25",
-    cy: "25",
-    r: "20",
-    fill: "none",
-    stroke: "#e2e8f0",
-    "stroke-width": "4"
-  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("circle", {
-    cx: "25",
-    cy: "25",
-    r: "20",
-    fill: "none",
-    stroke: "url(#spinner-gradient)",
-    "stroke-width": "4",
-    "stroke-linecap": "round",
-    "stroke-dasharray": "90 150",
-    "stroke-dashoffset": "0",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animateTransform", {
-      attributeName: "transform",
-      type: "rotate",
-      from: "0 25 25",
-      to: "360 25 25",
-      dur: "1.4s",
-      repeatCount: "indefinite"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animate", {
-      attributeName: "stroke-dasharray",
-      values: "10 150; 95 150; 10 150",
-      keyTimes: "0; 0.5; 1",
-      dur: "1.4s",
-      repeatCount: "indefinite"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animate", {
-      attributeName: "stroke-dashoffset",
-      values: "0; -30; -125",
-      keyTimes: "0; 0.5; 1",
-      dur: "1.4s",
-      repeatCount: "indefinite"
-    })]
-  })]
-});
+    });
+    $[2] = t4;
+  } else {
+    t4 = $[2];
+  }
+  let t5;
+  if ($[3] !== size) {
+    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 50 50",
+      role: "status",
+      width: size,
+      height: size,
+      "aria-label": "loading",
+      children: [t2, t3, t4]
+    });
+    $[3] = size;
+    $[4] = t5;
+  } else {
+    t5 = $[4];
+  }
+  return t5;
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LoadingSpinner);
 
 /***/ },
 
@@ -7906,4 +7945,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.7528640f503370d58b91.js.map
+//# sourceMappingURL=main.5d7bab797b457e029b9a.js.map
