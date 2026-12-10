@@ -148,7 +148,7 @@ function Editor({ openCamera, openPublisher }) {
       }
       {loading ? <LoadingSpinner /> : <>
         <TopNav videoRef={videoRef} openCamera={openCamera} programmaticPause={programmaticPause} /> 
-        <SideNav sideNavRef={sideNavRef} openMenu={openMenu} />
+        <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
   )
