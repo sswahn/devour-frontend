@@ -59,7 +59,7 @@ function Video({ videoRef, setLoading, togglePause }) {
   }, [footage])
 
   return (
-    <video className={styles.video} ref={videoRef} onClick={onClick} src={source} autoPlay playsInline 
+    <video className={styles.video} ref={videoRef} onClick={onClick} src={source} autoPlay playsInline onEnded={togglePause}
       onError={e => console.error('Video error:', e.currentTarget.error)}
     />
   )
