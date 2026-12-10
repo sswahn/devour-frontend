@@ -7,9 +7,7 @@ import styles from './TextEditor.module.css'
 function TextEditor({ videoRef, draft, setDraft }) {
   const [errors, setErrors] = useState({})
   const inputRef = useRef(null)
-
-  console.log('what are the position values (top, left): ', draft)
-
+  
   const updateText = text => {
     setDraft(prev => ({ 
       ...prev,
