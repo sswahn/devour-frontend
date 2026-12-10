@@ -2689,10 +2689,10 @@ function LoadingSpinner(t0) {
         y2: "100%",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("stop", {
           offset: "0%",
-          stopColor: "#3b82f6"
+          stopColor: "#663399"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("stop", {
           offset: "100%",
-          stopColor: "#6366f1"
+          stopColor: "#8d5cbd"
         })]
       })
     });
@@ -7945,4 +7945,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.5d7bab797b457e029b9a.js.map
+//# sourceMappingURL=main.b99ba8fcf90d40315432.js.map
