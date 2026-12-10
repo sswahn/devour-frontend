@@ -36,7 +36,7 @@ function Editor({ openCamera, openPublisher }) {
     segments: []
   })
   const [activeMenu, setActiveMenu] = useState(null)
-  const [isPaused, seIsPaused] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
   const sideNavRef = useRef(null)
