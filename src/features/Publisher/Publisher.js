@@ -100,6 +100,7 @@ function Publisher({ openEditor }) {
             error={errors.description}
             required 
           />
+            {/* need preview button */}
           {!message && <button type="submit" disabled={loading}>Submit</button>}
           {message && <p>{message}</p>}
         </form>
