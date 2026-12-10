@@ -42,6 +42,11 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
+  const pauseVideo = () => {
+    videoRef.current.pause()
+    setIsPaused(false)
+  }
+
   const togglePause = () => {
     isPaused ? videoRef.current.play() : videoRef.current.pause()
     setIsPaused(prev => !prev) 
@@ -107,8 +112,7 @@ function Editor({ openCamera, openPublisher }) {
   }
     
   const openMenu = id => {
-    videoRef.current.pause()
-    setProgrammaticPause(performance.now())
+    pauseVideo()
     if (id !== 'spliceToolMenu') {
       createDraft(id)
     }
