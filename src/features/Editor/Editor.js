@@ -106,13 +106,15 @@ function Editor({ openCamera, openPublisher }) {
     // need a 'reset to defaults' button
     const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
     console.log('existingStyle: ', existingStyle)
+    const type = id.split('Menu')[0]
+    const defaultBackground = type === 'card' ? 'black': 'transparent'
     setDraft({
       id: crypto.randomUUID(),
-      type: id.split('Menu')[0],
+      type: type,
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
-      style: { ...DEFAULT_TEXT_STYLE, ...existingStyle },
+      style: { ...DEFAULT_TEXT_STYLE, backgroundColor: defaultBackground, ...existingStyle },
       segments: []
     })
   }
