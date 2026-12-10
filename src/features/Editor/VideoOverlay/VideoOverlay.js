@@ -1,5 +1,6 @@
 import { useState, useEffect, Fragment } from 'react'
 import { renderText } from '../../../utilities/renderText'
+import { subtract } from '../../utilities/math'
 import useSidecar from '../../../hooks/useSidecar'
 import styles from './VideoOverlay.module.css'
 
@@ -25,13 +26,17 @@ function VideoOverlay({ videoRef, draft }) {
   }
 
   useEffect(() => {
-    if (currentItem.type === 'card') {
+    if (currentItem.type !== 'card') {
+      return
+    }
+    console.log('currentTime: ', videoRef.current.currentTime)
+    pauseVideo()
+    const id = setTimeout(() => {
       console.log('currentTime: ', videoRef.current.currentTime)
-      pauseVideo()
-      setTimeout(() => {
-        console.log('currentTime: ', videoRef.current.currentTime)
-        playVideo()
-      }, currentItem.end - currentItem.start) // import subtract
+      playVideo()
+    }, subtract(currentItem.end, currentItem.start))
+    return () => {
+      clearTimeout(id)
     }
   }, [currentItem])
 
