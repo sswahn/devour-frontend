@@ -3990,7 +3990,7 @@ function SearchIcon(t0) {
   const {
     size: t1
   } = t0;
-  const size = t1 === undefined ? 24 : t1;
+  const size = t1 === undefined ? 32 : t1;
   let t2;
   let t3;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
@@ -7932,4 +7932,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.31fa1feb70a8965f1b31.js.map
+//# sourceMappingURL=main.5642e86020d9b1266fa9.js.map
