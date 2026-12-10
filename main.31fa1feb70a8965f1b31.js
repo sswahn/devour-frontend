@@ -3996,34 +3996,34 @@ function SearchIcon(t0) {
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("defs", {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("mask", {
-        id: "circle-search-cutout-48",
+        id: "circle-search-cutout-512",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("rect", {
-          width: "48",
-          height: "48",
+          width: "512",
+          height: "512",
           fill: "white"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("circle", {
-          cx: "22",
-          cy: "22",
-          r: "7",
+          cx: "234.67",
+          cy: "234.67",
+          r: "74.67",
           fill: "none",
           stroke: "black",
-          strokeWidth: "4"
+          "stroke-width": "42.67"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("line", {
-          x1: "32",
-          y1: "32",
-          x2: "27",
-          y2: "27",
+          x1: "341.33",
+          y1: "341.33",
+          x2: "288",
+          y2: "288",
           stroke: "black",
-          strokeWidth: "4",
-          strokeLinecap: "round"
+          "stroke-width": "42.67",
+          "stroke-linecap": "round"
         })]
       })
     });
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("circle", {
-      cx: "24",
-      cy: "24",
-      r: "20",
-      mask: "url(#circle-search-cutout-48)"
+      cx: "256",
+      cy: "256",
+      r: "213.33",
+      mask: "url(#circle-search-cutout-512)"
     });
     $[0] = t2;
     $[1] = t3;
@@ -4034,8 +4034,8 @@ function SearchIcon(t0) {
   let t4;
   if ($[2] !== size) {
     t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("svg", {
-      xmlns: "http://w3.org/2000/svg",
-      viewBox: "0 0 48 48",
+      xmlns: "http://w3.org",
+      viewBox: "0 0 512 512",
       width: size,
       height: size,
       "aria-hidden": "true",
@@ -7932,4 +7932,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.5792bf4b7bd2d048e95f.js.map
+//# sourceMappingURL=main.31fa1feb70a8965f1b31.js.map
