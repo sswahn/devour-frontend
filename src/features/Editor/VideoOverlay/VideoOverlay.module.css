@@ -2,6 +2,7 @@
 
 .videoOverlay {
   height: 100%;
+  position: fixed;
   width: 100%;
   z-index: 400;
 }
@@ -9,7 +10,6 @@
 .card {
   height: 100%;
   width: 100%;
-  z-index: 410;
 }
 
 .card p {
@@ -17,7 +17,6 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 420;
 }
 
 .caption {
