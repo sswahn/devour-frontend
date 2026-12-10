@@ -103,23 +103,22 @@ function Editor({ openCamera, openPublisher }) {
       item => item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
     )
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
-    // need a 'reset to defaults' button
-    const { style: existingStyle } = storage.local.get(config.storage.draft) ?? {}
-    // existingStyle will be different depending on the type, 
-    // if prevType was a caption, and current is a card, wouldnt use existingStyle
-    // so, type === draft.type then existingStyle, else default?
-    // maybe store styles specifically, by type
-    // const { style: prevStyle } = storage.local.get(type) ?? {}
-
+    // need a 'reset to defaults' button for styles in textEditor
+    // consider consolidating textAlign and positioning sliders
+    // then replace cartesian plane with reset button
     const type = id.split('Menu')[0]
-    const defaultBackground = type === 'card' ? 'black': 'transparent'
+    const styleOverides = { 
+      ...DEFAULT_TEXT_STYLE, 
+      backgroundColor: type === 'card' ? 'black': 'transparent', 
+      ...(storage.local.get(type) ?? {}) 
+    }
     setDraft({
       id: crypto.randomUUID(),
       type: type,
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
-      style: { ...DEFAULT_TEXT_STYLE, backgroundColor: defaultBackground  }, // eventual prevStyle 
+      style: styleOverides, // eventual prevStyle 
       segments: []
     })
   }
@@ -156,7 +155,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(config.storage.draft, draft)
+    storage.local.set(draft.type, draft)
   }, [draft])
 
   return (
