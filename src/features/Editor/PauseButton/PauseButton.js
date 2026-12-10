@@ -1,33 +1,24 @@
-import { useState, useEffect } from 'react'
 import PlayIcon from '../../../components/Icons/PlayIcon/PlayIcon'
 import PauseIcon from '../../../components/Icons/PauseIcon/PauseIcon'
 import styles from './PauseButton.module.css'
 
-function PauseButton({ videoRef, programmaticPause }) {
-  const [isPaused, setIsPaused] = useState(false)
+function PauseButton({ videoRef, isPaused, togglePause }) {
+
+  const onClick = event => {
     
-  const togglePause = event => {
-    navigator.vibrate?.(50)
-    isPaused ? videoRef.current.play() : videoRef.current.pause()
-    setIsPaused(prev => !prev) 
+    togglePause()
   }
 
+  // should be in video component:
   const onEnded = () => {
-    setIsPaused(true)
+    togglePause()
   }
-
-  useEffect(() => {
-    if (programmaticPause !== null) {
-      setIsPaused(prev => !prev)
-    }
-  }, [programmaticPause])
-
   useEffect(() => {
     const video = videoRef.current
     if (!video) {
       return 
     }
-    video.addEventListener('ended', onEnded)
+    video.addEventListener('ended', onEnded) 
     return () => {
       video.removeEventListener('ended', onEnded)
     }
@@ -36,7 +27,7 @@ function PauseButton({ videoRef, programmaticPause }) {
   return (
     <button 
       className={styles.pauseButton} 
-      onClick={togglePause} 
+      onClick={onClick} 
       type="button" 
       aria-label={`${isPaused ? 'play' : 'pause'} video`} 
       aria-controls="video-editor">
