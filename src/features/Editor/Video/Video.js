@@ -5,14 +5,14 @@ import { concatenateVideos } from '../../../utilities/videoEditor'
 import LoadingSpinner from '../../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Video.module.css'
 
-function Video({ videoRef, setLoading }) {
+function Video({ videoRef, setLoading, togglePause }) {
   const { composition, setComposition } = useComposition()
   const { footage } = useFootage()
   const [source, setSource] = useState(null)
 
   const onClick = event => {
-    const video = event.currentTarget
-    video.paused ? video.play() : video.pause()
+    navigator.vibrate?.(50)
+    togglePause()
   }
 
   const getBlob = async () => {
