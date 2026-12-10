@@ -7,7 +7,7 @@ export const DEFAULT_TEXT_STYLE = {
   fontStyle: 'normal',
   fontWeight: 'normal',
   left: '8px',
-  lineHeight: '19px',
+  lineHeight: 'normal',
   position: 'absolute',
   top: 'calc(100% - 16px)',
   textAlign: 'left',
