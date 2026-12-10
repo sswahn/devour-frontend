@@ -10,7 +10,6 @@
   background-color: black;
   height: 100%;
   width: 100%;
-  z-index: 350;
 }
 
 .caption {
@@ -19,5 +18,4 @@
   width: calc(100% - 16px); /* is this appropriate */
   white-space: pre-wrap;
   word-break: break-word;
-  z-index: 350;
 }
