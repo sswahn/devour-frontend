@@ -12,6 +12,13 @@
   width: 100%;
 }
 
+.card p {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .caption {
   paint-order: stroke fill;
   position: fixed;
