@@ -12,7 +12,7 @@ export const startSchema = {
   start: {
     required: true,
     isNumber: true,
-    minDigits: 4,
+    minDigits: 1,
     maxDigits: 4
   }
 }
@@ -21,7 +21,7 @@ export const endSchema = {
   end: {
     required: true,
     isNumber: true,
-    minDigits: 4,
+    minDigits: 1,
     maxDigits: 4
   }
 }
