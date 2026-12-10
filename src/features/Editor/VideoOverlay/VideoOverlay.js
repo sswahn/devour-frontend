@@ -25,6 +25,17 @@ function VideoOverlay({ videoRef, draft }) {
   }
 
   useEffect(() => {
+    if (currentItem.type === 'card') {
+      console.log('currentTime: ', videoRef.current.currentTime)
+      pauseVideo()
+      setTimeout(() => {
+        console.log('currentTime: ', videoRef.current.currentTime)
+        playVideo()
+      }, currentItem.end - currentItem.start) // import subtract
+    }
+  }, [currentItem])
+
+  useEffect(() => {
     const video = videoRef?.current
     if (!video) {
       return
