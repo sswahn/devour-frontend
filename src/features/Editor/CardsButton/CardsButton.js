@@ -1,4 +1,4 @@
-import LayerGroupIcon from '../../../components/Icons/LayerGroupIcon/LayerGroupIcon'
+import PhotoFilmIcon from '../../../components/icons/PhotoFilmIcon/PhotoFilmIcon'
 import styles from './CardsButton.module.css'
 
 function CardsButton({ openMenu }) {
@@ -10,7 +10,7 @@ function CardsButton({ openMenu }) {
   
   return (
     <button id="cardMenu" className={styles.cardsButton} onClick={onClick} type="button" aria-label="open card menu">
-      <LayerGroupIcon />
+      <PhotoFilmIcon />
     </button>
   )
 }
