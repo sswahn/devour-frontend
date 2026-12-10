@@ -1,6 +1,6 @@
 import { useState, useEffect, Fragment } from 'react'
 import { renderText } from '../../../utilities/renderText'
-import { subtract } from '../../utilities/math'
+import { subtract } from '../../../utilities/math'
 import useSidecar from '../../../hooks/useSidecar'
 import styles from './VideoOverlay.module.css'
 
