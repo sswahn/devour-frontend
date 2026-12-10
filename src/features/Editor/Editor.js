@@ -69,7 +69,7 @@ function Editor({ openCamera, openPublisher }) {
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
     )
-    if (existingData) {
+    if (Object.keys(existingData).length > 0) {
       console.log('returning existingData to edit: ', existingData)
       return existingData
     }
