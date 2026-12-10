@@ -37,10 +37,17 @@ function Editor({ openCamera, openPublisher }) {
   })
   const [activeMenu, setActiveMenu] = useState(null)
   const [programmaticPause, setProgrammaticPause] = useState(null)
+  const [isPaused, seIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
+
+  const togglePause = event => {
+    navigator.vibrate?.(50)
+    isPaused ? videoRef.current.play() : videoRef.current.pause()
+    setIsPaused(prev => !prev) 
+  }
   
   const commitDraft = () => {
     try {
