@@ -2664,49 +2664,69 @@ function Interface() {
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
-/* harmony import */ var _styles_module_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./styles.module.css */ 6074);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
-
-
-const LoadingSpinner = t0 => {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(3);
-  const {
-    size: t1
-  } = t0;
-  const size = t1 === undefined ? 24 : t1;
-  let t2;
-  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("path", {
-      d: "M222.7 32.1c5 16.9-4.6 34.8-21.5 39.8C121.8 95.6 64 169.1 64 256c0 106 86 192 192 192s192-86 192-192c0-86.9-57.8-160.4-137.1-184.1c-16.9-5-26.6-22.9-21.5-39.8s22.9-26.6 39.8-21.5C434.9 42.1 512 140 512 256c0 141.4-114.6 256-256 256S0 397.4 0 256C0 140 77.1 42.1 182.9 10.6c16.9-5 34.8 4.6 39.8 21.5z"
-    });
-    $[0] = t2;
-  } else {
-    t2 = $[0];
-  }
-  let t3;
-  if ($[1] !== size) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("svg", {
-      className: _styles_module_css__WEBPACK_IMPORTED_MODULE_1__["default"].spinner,
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 512 512",
-      width: size,
-      height: size,
-      "aria-hidden": "true",
-      children: t2
-    });
-    $[1] = size;
-    $[2] = t3;
-  } else {
-    t3 = $[2];
-  }
-  return t3;
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LoadingSpinner);
+/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", {
+  width: "48",
+  height: "48",
+  viewBox: "0 0 50 50",
+  xmlns: "http://www.w3.org/2000/svg",
+  role: "status",
+  "aria-label": "Loading",
+  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("linearGradient", {
+      id: "spinner-gradient",
+      x1: "0%",
+      y1: "0%",
+      x2: "100%",
+      y2: "100%",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
+        offset: "0%",
+        "stop-color": "#3b82f6"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("stop", {
+        offset: "100%",
+        "stop-color": "#6366f1"
+      })]
+    })
+  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("circle", {
+    cx: "25",
+    cy: "25",
+    r: "20",
+    fill: "none",
+    stroke: "#e2e8f0",
+    "stroke-width": "4"
+  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("circle", {
+    cx: "25",
+    cy: "25",
+    r: "20",
+    fill: "none",
+    stroke: "url(#spinner-gradient)",
+    "stroke-width": "4",
+    "stroke-linecap": "round",
+    "stroke-dasharray": "90 150",
+    "stroke-dashoffset": "0",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animateTransform", {
+      attributeName: "transform",
+      type: "rotate",
+      from: "0 25 25",
+      to: "360 25 25",
+      dur: "1.4s",
+      repeatCount: "indefinite"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animate", {
+      attributeName: "stroke-dasharray",
+      values: "10 150; 95 150; 10 150",
+      keyTimes: "0; 0.5; 1",
+      dur: "1.4s",
+      repeatCount: "indefinite"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("animate", {
+      attributeName: "stroke-dashoffset",
+      values: "0; -30; -125",
+      keyTimes: "0; 0.5; 1",
+      dur: "1.4s",
+      repeatCount: "indefinite"
+    })]
+  })]
+});
 
 /***/ },
 
@@ -7537,21 +7557,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 6074
-/*!*********************************************************!*\
-  !*** ./src/components/LoadingSpinner/styles.module.css ***!
-  \*********************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"spinner":"JSakJNmRTraPgvlafis2","spin":"hM4c7jIc3EU9mwjKA04L"});
-
-/***/ },
-
 /***/ 8745
 /*!*********************************************!*\
   !*** ./src/components/Main/Main.module.css ***!
@@ -7901,4 +7906,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.7b1f7bb8475fbf319857.js.map
+//# sourceMappingURL=main.7528640f503370d58b91.js.map

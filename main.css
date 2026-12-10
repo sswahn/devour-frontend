@@ -626,26 +626,6 @@ dialog::backdrop {
   position: absolute;
 }
 
-/*!***************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/LoadingSpinner/styles.module.css ***!
-  \***************************************************************************************************/
-@keyframes hM4c7jIc3EU9mwjKA04L {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-.JSakJNmRTraPgvlafis2 {
-  animation: hM4c7jIc3EU9mwjKA04L .7s linear infinite;
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-}
-
 /*!*************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./src/features/Feed/Feed.module.css ***!
   \*************************************************************************************/
