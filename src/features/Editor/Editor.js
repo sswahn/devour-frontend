@@ -156,7 +156,7 @@ function Editor({ openCamera, openPublisher }) {
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
-        <TopNav videoRef={videoRef} openCamera={openCamera} togglePause={togglePause} /> 
+        <TopNav videoRef={videoRef} openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} /> 
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
