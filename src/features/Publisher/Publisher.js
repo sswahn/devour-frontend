@@ -43,7 +43,7 @@ function Publisher({ openEditor }) {
       const description = formData.get(config.field.description).trim()
       const queue = {
         composition: composition,
-        sideCar: data.length ? data : [],
+        sidecar: data.length ? data : [],
         location: validate.location(location),
         description: validate.description(description)
       }
