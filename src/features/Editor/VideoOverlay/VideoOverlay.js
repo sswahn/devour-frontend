@@ -37,7 +37,7 @@ function VideoOverlay({ videoRef, draft }) {
 
   return (
     <section className={styles.videoOverlay}>
-      {/*draft.type === 'card' &&
+      {draft.type === 'card' &&
         <div className={styles.card} style={draft.style}>
           <p>{renderText(draft)}</p>
         </div>
@@ -46,7 +46,7 @@ function VideoOverlay({ videoRef, draft }) {
         <div className={styles.card} style={currentItem.style}>
           <p>{renderText(currentItem)}</p>
         </div>
-      */}
+      }
       {draft.type === 'caption' && 
         <figcaption className={styles.caption} style={draft.style}>
           {renderText(draft)}
