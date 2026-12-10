@@ -36,7 +36,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     const id = setTimeout(() => {
       console.log('play currentTime: ', videoRef.current.currentTime)
       playVideo()
-    }, subtract(currentItem.end, currentItem.start))
+    }, Number(subtract(currentItem.end, currentItem.start)))
     return () => {
       clearTimeout(id)
     }
