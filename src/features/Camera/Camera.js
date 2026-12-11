@@ -56,9 +56,11 @@ function Camera({ openEditor }) {
   }
 
   const next = () => {
+    /*
     if (footage.length === 0) {
       return alert('Must record video footage to continue.')
-    }
+    } 
+    */
     stopCamera()
     openEditor()
   }
