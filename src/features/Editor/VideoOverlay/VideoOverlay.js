@@ -23,11 +23,11 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   }
 
   useEffect(() => {
-    const prevCard = prevCardRef.current
-    prevCardRef.current = currentItem
     if (currentItem.type !== 'card') {
       return
     }
+    const prevCard = prevCardRef.current
+    prevCardRef.current = currentItem
     if (prevCard?.id === currentItem.id) {
       return
     }
