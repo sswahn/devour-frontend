@@ -51,6 +51,7 @@ function Camera({ openEditor }) {
 
   const openSettings = () => {
     // show settings overlay ui
+    // get from storage if have
     const capabilities = camera.getCapabilities(streamRef.current)
     console.log('capabilities: ', capabilities)
   }
