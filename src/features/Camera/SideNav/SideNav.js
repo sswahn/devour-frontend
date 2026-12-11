@@ -1,5 +1,5 @@
 import useFootage from '../../../hooks/useFootage'
-import EditorButton from '../EditorButton/EditorButton'
+import NextButton from '../NextButton/NextButton'
 import styles from './SideNav.module.css'
 
 function SideNav({ openEditor }) {
@@ -12,7 +12,7 @@ function SideNav({ openEditor }) {
   
   return (
     <nav className={styles.sideNav}>
-      <EditorButton openEditor={openEditor} />
+      <NextButton openEditor={openEditor} />
     </nav>
   )
 }
