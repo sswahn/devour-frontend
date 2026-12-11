@@ -9,7 +9,7 @@ function CameraButton() {
 
   return (
     <button className={styles.cameraButton} onClick={onClick} type="button" aria-label="change mode to camera">
-      <LocationIcon />
+      <CameraIcon />
     </button>
   )
 }
