@@ -50,6 +50,8 @@ function Camera({ openEditor }) {
 
   const openSettings = () => {
     // show settings overlay ui
+    const capabilities = camera.getCapabilities(streamRef.current)
+    console.log('capabilities: ', capabilities)
   }
 
   const next = () => {
