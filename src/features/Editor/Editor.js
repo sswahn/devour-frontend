@@ -157,6 +157,8 @@ function Editor({ openCamera, openPublisher }) {
     storage.local.set(draft.type, draft)
   }, [draft])
 
+  // input in text editor should not be required at least for cards
+
   return (
     <figure className={styles.editor}>
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
