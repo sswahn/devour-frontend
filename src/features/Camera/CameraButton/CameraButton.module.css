@@ -1,0 +1,12 @@
+/* Camera Camera Button */
+
+.cameraButton {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 22px; 
+  height: 45px;
+  width: 45px; 
+}
