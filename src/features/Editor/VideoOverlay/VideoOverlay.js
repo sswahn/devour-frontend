@@ -7,6 +7,7 @@ import styles from './VideoOverlay.module.css'
 function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
+  const prevCardRef = useRef(null)
 
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
