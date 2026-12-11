@@ -1,7 +1,7 @@
 import MusicButton from '../MusicButton/MusicButton'
 import SpliceToolButton from '../SpliceToolButton/SpliceToolButton'
 import CardButton from '../CardButton/CardButton'
-import CaptionsButton from '../CaptionsButton/CaptionsButton'
+import CaptionButton from '../CaptionButton/CaptionButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './SideNav.module.css'
 
@@ -11,7 +11,7 @@ function SideNav({ sideNavRef, openMenu, openPublisher }) {
       <MusicButton openMenu={openMenu} />
       <SpliceToolButton openMenu={openMenu} />
       <CardButton openMenu={openMenu} />
-      <CaptionsButton openMenu={openMenu} />
+      <CaptionButton openMenu={openMenu} />
       <NextButton openPublisher={openPublisher} />
     </nav>
   )
