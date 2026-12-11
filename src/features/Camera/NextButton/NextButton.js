@@ -1,4 +1,4 @@
-import FileVideoIcon from '../../../components/Icons/FileVideoIcon/FileVideoIcon'
+import CircleRightIcon from '../../../components/icons/CircleRightIcon/CircleRightIcon'
 import styles from './NextButton.module.css'
 
 function NextButton({ openEditor }) {
