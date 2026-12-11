@@ -7,11 +7,14 @@ import styles from './VideoOverlay.module.css'
 function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
+  const completedItemsRef = useRef(new Set())
 
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
     const matchingItem = data.find(item => 
-      currentTime >= Number(item.start) && currentTime <= Number(item.end)
+      currentTime >= Number(item.start) && 
+      currentTime <= Number(item.end) &&
+      !completedItemsRef.current.has(item.id)
     )
     setCurrentItem(prev => {
       if (matchingItem?.id === prev?.id) {
@@ -28,6 +31,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     pauseVideo()
     const duration = subtract(currentItem.end, currentItem.start) * 1000
     const id = setTimeout(() => {
+      completedItemsRef.current.add(currentItem.id)
       setCurrentItem({})
       playVideo()
     }, duration)
