@@ -1,7 +1,7 @@
 import FileVideoIcon from '../../../components/Icons/FileVideoIcon/FileVideoIcon'
-import styles from './EditorButton.module.css'
+import styles from './NextButton.module.css'
 
-function EditorButton({ openEditor }) {
+function NextButton({ openEditor }) {
 
   const onClick = event => {    
     navigator.vibrate?.(50)
@@ -9,10 +9,10 @@ function EditorButton({ openEditor }) {
   }
   
   return (
-    <button className={styles.editorButton} onClick={onClick} type="button" aria-label="view footage">
+    <button className={styles.nextButton} onClick={onClick} type="button" aria-label="view footage">
       <FileVideoIcon />
     </button>
   )
 }
 
-export default EditorButton
+export default NextButton
