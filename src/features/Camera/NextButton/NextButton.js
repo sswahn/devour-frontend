@@ -10,7 +10,7 @@ function NextButton({ openEditor }) {
   
   return (
     <button className={styles.nextButton} onClick={onClick} type="button" aria-label="view footage">
-      <FileVideoIcon />
+      <CircleRightIcon />
     </button>
   )
 }
