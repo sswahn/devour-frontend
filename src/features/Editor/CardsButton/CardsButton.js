@@ -9,7 +9,7 @@ function CardsButton({ openMenu }) {
   }
   
   return (
-    <button id="cardMenu" className={styles.cardsButton} onClick={onClick} type="button" aria-label="open card menu">
+    <button id="cardMenu" className={styles.cardsButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open card menu">
       <PhotoFilmIcon />
     </button>
   )
