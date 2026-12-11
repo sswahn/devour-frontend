@@ -1,4 +1,4 @@
-import VideoCameraIcon from '../../../components/Icons/CameraIcon/CameraIcon'
+import VideoIcon from '../../../components/Icons/CameraIcon/CameraIcon'
 import styles from './VideoCameraButton.module.css'
 
 function VideoCameraButton() {
@@ -9,7 +9,7 @@ function VideoCameraButton() {
 
   return (
     <button className={styles.videoCameraButton} onClick={onClick} type="button" aria-label="change mode to video camera">
-      <VideoCameraIcon />
+      <VideoIcon />
     </button>
   )
 }
