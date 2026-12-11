@@ -26,6 +26,9 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     if (currentItem.type !== 'card') {
       return
     }
+    
+    console.log('effect:', currentItem.id)
+    
     const prevCard = prevCardRef.current
     prevCardRef.current = currentItem
     if (prevCard?.id === currentItem.id) {
@@ -40,6 +43,11 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     }, duration)
     return () => {
       console.log('clearing timeout')
+      console.log('cleanup:', {
+        currentItem: currentItem.id,
+        pauseVideo,
+        playVideo
+      })
       clearTimeout(id)
     }
   }, [ currentItem ])
