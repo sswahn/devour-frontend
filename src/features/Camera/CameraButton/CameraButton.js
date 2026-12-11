@@ -8,7 +8,7 @@ function CameraButton() {
   }
 
   return (
-    <button className={styles.cameraButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="change mode to camera">
+    <button className={styles.cameraButton} onClick={onClick} type="button" aria-label="change mode to camera">
       <LocationIcon />
     </button>
   )
