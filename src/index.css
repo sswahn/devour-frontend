@@ -18,6 +18,7 @@
   --temp-9000k: #b3d5ff; /* Deep Blue Sky / Twilight */
 
   /* implementation:
+    Call it "Temperature" in the UI, with a subtle secondary label showing the Kelvin value (e.g., 5500K)
     background-color: var(--temp-2700k);
     Use mix-blend-mode: multiply with an opacity around 0.35 to 0.50 
     for a natural photographic gel look (note: this will slightly darken bright highlights, just like a real lens filter)
