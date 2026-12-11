@@ -4,11 +4,11 @@ import SettingsButton from '../SettingsButton/SettingsButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './SideNav.module.css'
 
-function SideNav({ setMode, openSettings, openEditor }) {
+function SideNav({ cameraType, setCameraType, openSettings, openEditor }) {
   return (
     <nav className={styles.sideNav}>
-      <CameraButton setMode={setMode} />
-      <VideoCameraButton setMode={setMode} />
+      <CameraButton cameraType={cameraType} setCameraType={setCameraType} />
+      <VideoCameraButton cameraType={cameraType} setCameraType={setCameraType} />
       <SettingsButton openSettings={openSettings} />
       <NextButton openEditor={openEditor} />
     </nav>
