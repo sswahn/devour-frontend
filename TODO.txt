@@ -1,27 +1,55 @@
-Make CaptionMenu reuseable across, the editor. (captions, cards)
 
-Camera "settings" button and menu,
-for interfacing with camera api,
-all useful available options within interface.
+Build a full pro-style adjustment suite using the same CSS filter + mix-blend-mode overlay architecture giving you Tint, Vignette, Fade, and Duotone washes without needing heavy WebGL shaders.
+Here are the best high-impact controls to add alongside Temperature, broken down by how they work under the hood:
 
-setting backgroundColor make sure it is decoupled from text in width, 
-add padding, and border radius. might need its own UI.
 
-functionality for Editor music feature: 
+1. More Overlay Effects (Same div + mix-blend-mode Pattern)
+
+You can stack additional lightweight overlay layers (or combine them with CSS gradients) for classic darkroom and cinema effects:
+
+• Tint (Green ↔ Magenta): The twin slider to Temperature in every pro editor. Use a solid overlay (mix-blend-mode: color or multiply) shifting between soft green (#b8f5c8) and soft magenta (#f7b8e8) to fix fluorescent lighting or add cinematic stylization.
+• Vignette: Darkens the edges of the frame to draw focus to the center. Use a radial-gradient(circle, transparent 50%, #000000 100%) with mix-blend-mode: multiply and an opacity slider.
+• Fade / Matte (Lifted Blacks): Gives photos and videos that trendy, washed-out film look. Use a dark gray overlay (#2a2a2a or #333333) with mix-blend-mode: lighten—this raises pure blacks to soft charcoal without blowing out highlights.
+• Duotone / Color Wash: A bold creative preset (like Spotify or retro poster styles) using a linear gradient overlay (e.g., #ff007f to #00d2ff) with mix-blend-mode: screen or overlay.
+
+
+2. Native CSS filter Controls (Applied Directly to Media)
+
+Since you are already using CSS filter on your <video> or <img> for Brightness, Contrast, Sepia, and B&W, you can easily expose these remaining native properties:
+• Saturation (saturate()): Boosts or mutes color intensity (0% = B&W, 100% = normal, 150% = vibrant).
+• Hue Shift (hue-rotate()): Rotates all colors around the color wheel (0deg to 360deg), great for surreal or psychedelic creative presets.
+• Blur (blur()): Softens the image (0px to 20px), useful for background videos, dreamy soft-focus looks, or privacy blurring.
+
+
+3. Pro-Level "Look" Presets (Combining Both)
+
+Once you have Temperature, Tint, Fade, Vignette, and CSS filters wired up, you can bundle specific settings into one-click presets:
+• Golden Hour: Temperature: 3500K + Contrast: 108% + Saturate: 115%
+• Moody Film: Temperature: 6500K + Fade: 30% + Contrast: 115% + Vignette: 40%
+• Vintage Polaroid: Temperature: 2700K + Sepia: 25% + Fade: 40% + Saturate: 85%
+
+
+
+
+Music feature: 
   Show Volume, Fade In/Out, Denoise, Detach Audio.
-
 
 Text animations, ex. slide from left.
 
-should references to "captions" be instead "subtitles"?
+
+
+
+
+
+
+
 
 
 For AI code review:
-Look at:
 
 Security
+Correctness/Logic
 Performance
-Logic
-Testing
+Testability
 Consistancy
-Styling approach
+Styling
