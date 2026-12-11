@@ -83,7 +83,6 @@ function Camera({ openEditor }) {
       <MuteButton streamRef={streamRef} />
       <ViewPort videoRef={videoRef} />
       <RecordButton mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
-   
     </section>
   )
 }
