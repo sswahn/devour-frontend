@@ -1,7 +1,6 @@
 
 export const textSchema = { 
   text: {
-    required: true,
     isString: true,
     minLength: 1,
     maxLength: 200
