@@ -22,7 +22,7 @@ function Camera({ openEditor }) {
     try {
       const stream = await camera.on()
       if (!mounted) { // avoids race condition with stopCamra on unmount
-        // return camera.off(stream) // turned this off for debugging fullscreen in desktop
+        // return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
       streamRef.current = stream
       videoRef.current.srcObject = stream
@@ -35,9 +35,6 @@ function Camera({ openEditor }) {
 
   const stopCamera = event => {
     if (streamRef.current) {
-      
-      console.log('turning camera off. next should be unmounting.')
-      
       camera.off(streamRef.current) 
       streamRef.current = null
     }
@@ -51,9 +48,20 @@ function Camera({ openEditor }) {
     }
   }
 
+  const openSettings = () => {
+    // show settings overlay ui
+  }
+
+  const next = () => {
+    if (footage.length === 0) {
+      return alert('Must record video footage to continue.')
+    }
+    stopCamera()
+    openEditor()
+  }
+
   useEffect(() => {
     if (isExpired) {
-      console.log('stopping camera because isExpired is true in Camera component.')
       stopCamera()
     }
   }, [isExpired])
@@ -63,7 +71,6 @@ function Camera({ openEditor }) {
       startCamera()
     }
     return () => {
-      console.log('unmounting Camera.')
       mounted = false
       stopCamera()
     }
@@ -72,14 +79,10 @@ function Camera({ openEditor }) {
   return (
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} streamRef={streamRef} />
+      <SideNav setMode={setMode} openEditor={next} />
       <MuteButton streamRef={streamRef} />
       <ViewPort videoRef={videoRef} />
       <RecordButton mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
-      {/* footage.length > 0 && */ }
-    <EditorButton openEditor={() => { // break this out into a function
-      stopCamera()
-      openEditor()
-    }} />
    
     </section>
   )
