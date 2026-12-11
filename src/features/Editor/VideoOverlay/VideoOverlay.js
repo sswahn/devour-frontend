@@ -11,6 +11,9 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
 
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
+    if (currentTime === 0) {
+      completedItemsRef.current.clear()
+    }
     const matchingItem = data.find(item => 
       currentTime >= Number(item.start) && 
       currentTime <= Number(item.end) &&
