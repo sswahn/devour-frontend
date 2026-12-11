@@ -7,7 +7,6 @@ import styles from './VideoOverlay.module.css'
 function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
   const { data } = useSidecar()
   const [currentItem, setCurrentItem] = useState({})
-  const prevCardRef = useRef(null)
 
   const onTimeUpdate = event => {
     const { currentTime } = event.currentTarget
@@ -26,28 +25,13 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     if (currentItem.type !== 'card') {
       return
     }
-    
-    console.log('effect:', currentItem.id)
-    
-    const prevCard = prevCardRef.current
-    prevCardRef.current = currentItem
-    if (prevCard?.id === currentItem.id) {
-      return
-    }
     pauseVideo()
     const duration = subtract(currentItem.end, currentItem.start) * 1000
     const id = setTimeout(() => {
-      console.log('timeout function fired!')
       setCurrentItem({})
       playVideo()
     }, duration)
     return () => {
-      console.log('clearing timeout')
-      console.log('cleanup:', {
-        currentItem: currentItem.id,
-        pauseVideo,
-        playVideo
-      })
       clearTimeout(id)
     }
   }, [ currentItem ])
