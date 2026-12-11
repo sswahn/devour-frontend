@@ -1,3 +1,5 @@
+import CameraButton from '../CameraButton/CameraButton'
+import VideoCameraButton from '../VideoCameraButton/VideoCameraButton'
 import SettingsButton from '../SettingsButton/SettingsButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './SideNav.module.css'
@@ -5,7 +7,8 @@ import styles from './SideNav.module.css'
 function SideNav({ openEditor }) {
   return (
     <nav className={styles.sideNav}>
-      {/* camera and video buttons*/}
+      <CameraButton />
+      <VideoCameraButton />
       <SettingsButton />
       <NextButton openEditor={openEditor} />
     </nav>
