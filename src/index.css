@@ -3,20 +3,30 @@
 :root {
   
   /*  Kelvin Color Temperature for Editor Overlays */
-  --temp-1800k: #ff7b00; /* Candlelight / Warm Glow */
-  --temp-2700k: #ffb46b; /* Soft White / Incandescent */
-  --temp-3500k: #ffd1a3; /* Neutral Warm */
-  --temp-4000k: #ffe4ce; /* Neutral White */
-  --temp-5000k: #fff6ed; /* Daylight (D50 Cool white) */
-  --temp-6500k: #f0f8ff; /* Overcast / Cool Blue Daylight */
+  /* Warm Spectrum (Amber to Soft White) */
+  --temp-1800k: #ff7b00; /* Candlelight / Firelight */
+  --temp-2700k: #ffb46b; /* Warm Incandescent */
+  --temp-3500k: #ffd1a3; /* Soft / Halogen White */
+  --temp-4500k: #ffebd6; /* Morning / Afternoon Sun */
+
+  /* Neutral Anchor (Invisible in multiply/overlay) */
+  --temp-5500k: #ffffff; /* Pure Daylight / Neutral */
+
+  /* Cool Spectrum (Crisp White to Deep Shade) */
+  --temp-6500k: #e6f2ff; /* Overcast / Cool Daylight */
+  --temp-7500k: #cce4ff; /* Open Shade / Crisp Blue */
+  --temp-9000k: #b3d5ff; /* Deep Blue Sky / Twilight */
 
   /* implementation:
     background-color: var(--temp-2700k);
+    Use mix-blend-mode: multiply with an opacity around 0.35 to 0.50 
+    for a natural photographic gel look (note: this will slightly darken bright highlights, just like a real lens filter)
     mix-blend-mode: multiply; /* Acts like a physical lens filter 
     opacity: 0.35;
     pointer-events: none; /* Lets users still click video controls 
   */
 
+  
   color-scheme: light dark;
   
   --notch-height: 0px;
