@@ -1,4 +1,4 @@
-import VideoIcon from '../../../components/Icons/CameraIcon/CameraIcon'
+import VideoIcon from '../../../components/Icons/VideoIcon/VideoIcon'
 import styles from './VideoCameraButton.module.css'
 
 function VideoCameraButton({ cameraType, setCameraType }) {
