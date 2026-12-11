@@ -34,6 +34,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
     console.log('pause currentTime: ', videoRef.current.currentTime)
     pauseVideo()
     const duration = subtract(currentItem.end, currentItem.start) * 1000
+    console.log('duration: ', duration)
     const id = setTimeout(() => {
       console.log('play currentTime: ', videoRef.current.currentTime)
       playVideo()
@@ -42,12 +43,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
       console.log('clearing timeout')
       clearTimeout(id)
     }
-  }, [
-  currentItem.id,
-  currentItem.type,
-  currentItem.start,
-  currentItem.end
-])
+  }, [ currentItem, pauseVideo, playVideo ])
 
   useEffect(() => {
     const video = videoRef?.current
