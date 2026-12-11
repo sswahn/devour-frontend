@@ -919,6 +919,13 @@ its the element within as well, whose height and position need adjusting.
   --temp-5000k: #fff6ed; /* Daylight (D50 Cool white) */
   --temp-6500k: #f0f8ff; /* Overcast / Cool Blue Daylight */
 
+  /* implementation:
+    background-color: var(--temp-2700k);
+    mix-blend-mode: multiply; /* Acts like a physical lens filter 
+    opacity: 0.35;
+    pointer-events: none; /* Lets users still click video controls 
+  */
+
   color-scheme: light dark;
   
   --notch-height: 0px;
