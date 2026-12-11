@@ -1,10 +1,13 @@
 import VideoIcon from '../../../components/Icons/CameraIcon/CameraIcon'
 import styles from './VideoCameraButton.module.css'
 
-function VideoCameraButton() {
+function VideoCameraButton({ cameraType, setCameraType }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
+    if (cameraType !== 'video') {
+      setCameraType('video')
+    }
   }
 
   return (
