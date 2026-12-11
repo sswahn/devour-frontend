@@ -1,10 +1,13 @@
 import CameraIcon from '../../../components/Icons/CameraIcon/CameraIcon'
 import styles from './CameraButton.module.css'
 
-function CameraButton() {
+function CameraButton({ cameraType, setCameraType }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
+    if (cameraType !== 'camera') {
+      setCameraType('camera')
+    }
   }
 
   return (
