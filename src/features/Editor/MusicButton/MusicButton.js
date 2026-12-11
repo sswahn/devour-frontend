@@ -9,7 +9,7 @@ function MusicButton({ openMenu }) {
   }
 
   return (
-    <button id="musicMenu" className={styles.musicButton} onClick={onClick} type="button" aria-label="open music menu">
+    <button id="musicMenu" className={styles.musicButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open music menu">
       <MusicIcon />
     </button>
   )
