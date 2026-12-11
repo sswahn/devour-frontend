@@ -9,7 +9,7 @@ function SpliceToolButton({ openMenu }) {
   }
 
   return (
-    <button id="spliceToolMenu" className={styles.spliceToolButton} onClick={onClick} type="button" aria-label="open splice tool">
+    <button id="spliceToolMenu" className={styles.spliceToolButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open splice tool">
       <SpliceVideoIcon />
     </button>
   )
