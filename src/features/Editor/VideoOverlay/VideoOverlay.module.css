@@ -10,18 +10,25 @@
 
 .card {
   height: 100%;
+  pointer-events: auto;
   width: 100%;
 }
 
 .card p {
-  position: fixed;
-  top: 50%;
   left: 50%;
+  paint-order: stroke fill;
+  pointer-events: auto;
+  position: fixed;
+  width: calc(100% - 16px); /* is this appropriate */
+  white-space: pre-wrap;
+  word-break: break-word;
+  top: 50%;
   transform: translate(-50%, -50%);
 }
 
 .caption {
   paint-order: stroke fill;
+  pointer-events: auto;
   position: fixed;
   width: calc(100% - 16px); /* is this appropriate */
   white-space: pre-wrap;
