@@ -61,7 +61,7 @@ function Editor({ openCamera, openPublisher }) {
       validateData(draft, data)
       const id = draft.id
       const type = draft.type
-      const text = validator(draft.text.trim(), textSchema)
+      const text = validator(draft.text.trim(), textSchema)   // text should not be required at least for cards, required: false override?
       const start = validator(draft.start, startSchema)
       const end = validator(draft.end, endSchema)
       const style = draft.style
@@ -156,8 +156,6 @@ function Editor({ openCamera, openPublisher }) {
   useEffect(() => {
     storage.local.set(draft.type, draft)
   }, [draft])
-
-  // input in text editor should not be required at least for cards
 
   return (
     <figure className={styles.editor}>
