@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
+import usePhotos from '../../../hooks/usePhotos'
 import { preloadShutterAudio, playShutterSound } from '../../../utilities/shutterSound'
 import shutterSound from '../camera-shutter.wav';
 import camera from '../../../utilities/camera'
@@ -9,6 +10,7 @@ import styles from './RecordButton.module.css'
 
 function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   const { footage, setFootage } = useFootage()
+  cont { photos, setPhotos } = usePhotos()
   const framesRef = useRef([])
   const recordingRef = useRef(null)
   
@@ -55,17 +57,22 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
       setFootage(clips)
       await database().put({ id: 'footage', footage: clips })
     } catch (error) {
-      console.error('Failed to stop recording:', error) // polish error handling: use setErrorMessage
+      console.error('Failed when recording stopped:', error) // polish error handling: use setErrorMessage
     } finally {
       recordingRef.current = null
     }
   }
 
   const takePhoto = async () => {
+    try {
     playShutterSound()
     const photo = await camera.takePhoto(streamRef.current)
-    const photos = [] // goona need photos context
-    db.put({ id: 'photos', photos })
+    const images = [ photos, photo]
+    setPhoto(images)
+    await database().put({ id: 'photos', photos: images })
+    } catch (error) {
+      console.error('Error taking photo: ', error)
+    }
   }
   
   const onClick = event => {
