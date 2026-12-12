@@ -57,10 +57,11 @@ function Camera({ openEditor }) {
   }
 
   const getCapabilities = () => {
-    const capabilities = storage.local.get(config.storage.capabilities) ?? 
-      camera.getCapabilities(streamRef.current)
+    let capabilities = storage.local.get(config.storage.capabilities)
+    console.log('storage capabilities', capabilities)
+    capabilities = camera.getCapabilities(streamRef.current)
+    console.log('camera capabilities', capabilities)
     
-    console.log('capabilities: ', capabilities)
     setCapabilities(capabilities)
   }
 
