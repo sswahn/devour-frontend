@@ -1,16 +1,17 @@
 import { useRef } from 'react'
+import { playShutterSound } from '../../../utilities/shutterSound'
 import useFootage from '../../../hooks/useFootage'
 import camera from '../../../utilities/camera'
 import { getDuration } from '../../../utilities/videoEditor'
 import database from '../../../utilities/database'
 import styles from './RecordButton.module.css'
 
-function RecordButton({ mode, setMode, streamRef, isExpired }) {
+function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   const { footage, setFootage } = useFootage()
   const framesRef = useRef([])
   const recordingRef = useRef(null)
   
-  const startRecord = () => {
+  const startRecording = () => {
     if (isExpired) {
       return alert('No recording time remaining.')
     }
@@ -29,7 +30,7 @@ function RecordButton({ mode, setMode, streamRef, isExpired }) {
     }
   }
   
-  const stopRecord = async () => {
+  const stopRecording = async () => {
     try {
       if (!recordingRef.current) {
         throw new Error('No active recording found.')
@@ -58,10 +59,21 @@ function RecordButton({ mode, setMode, streamRef, isExpired }) {
       recordingRef.current = null
     }
   }
+
+  const takePhoto = async () => {
+    playShutterSound()
+    const photo = await camera.takePhoto(streamRef.current)
+    const photos = [] // goona need photos context
+    db.put({ id: 'photos', photos })
+  }
   
   const onClick = event => {
     navigator.vibrate?.(50)
-    mode === 'on' ? stopRecord() : startRecord()
+    if (cameraType === 'video') {
+      mode === 'on' ? stopRecording() : startRecording()
+    } else {
+      takePhoto()
+    }
   }
   
   return (
