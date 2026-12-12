@@ -1,14 +1,13 @@
-// shutterSound.js
-let audioCtx = null;
+let audioCtx = null
 
-export function playSmartphoneShutter() {
+export function playShutterSound() {
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioContextClass();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext
+    audioCtx = new AudioContextClass()
   }
 
   if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    audioCtx.resume()
   }
 
   const now = audioCtx.currentTime;
