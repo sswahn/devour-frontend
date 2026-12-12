@@ -57,6 +57,7 @@ function Camera({ openEditor }) {
     // get from storage if have
     const capabilities = camera.getCapabilities(streamRef.current)
     console.log('capabilities: ', capabilities)
+    
     setCapabilities(capabilities)
   }
 
@@ -106,6 +107,10 @@ function Camera({ openEditor }) {
       stopCamera()
     }
   }, [])
+
+  useEffect(() => {
+    // store capability change
+  }, [capabilities])
   
   return (
     <section className={styles.camera}>
@@ -114,7 +119,7 @@ function Camera({ openEditor }) {
       <MuteButton mute={mute} toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
       <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
-      {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} />}
+      {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
   )
 }
