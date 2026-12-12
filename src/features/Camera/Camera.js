@@ -61,7 +61,6 @@ function Camera({ openEditor }) {
     console.log('storage capabilities', capabilities)
     capabilities = camera.getCapabilities(streamRef.current)
     console.log('camera capabilities', capabilities)
-    
     setCapabilities(capabilities)
   }
 
