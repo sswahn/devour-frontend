@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { playShutterSound } from '../../../utilities/shutterSound'
 import useFootage from '../../../hooks/useFootage'
 import camera from '../../../utilities/camera'
 import { getDuration } from '../../../utilities/videoEditor'
@@ -61,7 +60,6 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   }
 
   const takePhoto = async () => {
-    playShutterSound()
     const photo = await camera.takePhoto(streamRef.current)
     const photos = [] // goona need photos context
     db.put({ id: 'photos', photos })
