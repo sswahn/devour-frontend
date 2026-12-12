@@ -17,7 +17,7 @@ function TopNav({ closeCamera, mode, setIsExpired, toggleLight, openSettings }) 
     <nav className={styles.topNav}>
       <BackButton overlay={overlay.camera} close={closeCamera} />
       <RecordTimer mode={mode} setIsExpired={setIsExpired} />
-      <LightButton streamRef={streamRef} />
+      <Dropdown options={dropdown} />
     </nav>
   )
 }
