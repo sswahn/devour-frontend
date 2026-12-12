@@ -2,9 +2,9 @@ import { useContext } from 'react'
 import { FootageContext } from '../components/Providers/FootageProvider'
 
 function useFootage() {
-  const { footage, setFootage } = useContext(FootageContext)
+  const { footage, createFootage } = useContext(FootageContext)
 
-  return { footage, setFootage }
+  return { footage, createFootage }
 }
 
 export default useFootage
