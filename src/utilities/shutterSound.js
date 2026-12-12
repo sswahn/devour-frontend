@@ -1,7 +1,7 @@
 // shutterSound.js
 let audioCtx = null;
 
-export function playSmartphoneShutter() {
+export const playShutterSound = () => {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioContextClass();
