@@ -82,6 +82,9 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const createDraft = id => {
+    if (!videoRef.current) {
+      return
+    }
     const { currentTime, duration } = videoRef.current
     const existingData = data.find(item => 
       currentTime >= Number(item.start) && currentTime <= Number(item.end)
