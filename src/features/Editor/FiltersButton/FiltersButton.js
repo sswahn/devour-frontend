@@ -1,4 +1,4 @@
-import SubtitleIcon from '../../../components/icons/SubtitleIcon/SubtitleIcon'
+import SlidersIcon from '../../../components/icons/SlidersIcon/SlidersIcon'
 import styles from './FiltersButton.module.css'
 
 function FiltersButton({ openMenu }) {
@@ -10,7 +10,7 @@ function FiltersButton({ openMenu }) {
   
   return (
     <button id="filtersMenu" className={styles.filtersButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open filters menu">
-      <SubtitleIcon />
+      <SlidersIcon />
     </button>
   )
 }
