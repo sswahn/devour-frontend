@@ -61,7 +61,7 @@ function VideoOverlay({ videoRef, draft, pauseVideo, playVideo }) {
           <p>{renderText(draft)}</p>
         </div>
       }
-      {currentItem.type === 'card' &&
+      {draft.type === '' && currentItem.type === 'card' &&
         <div className={styles.card} style={currentItem.style}>
           <p>{renderText(currentItem)}</p>
         </div>
