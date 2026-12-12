@@ -4088,6 +4088,7 @@ const api = {
   session: '/api/v1/session'
 };
 const storage = {
+  capabilities: 'capabilities',
   composition: 'composition',
   draft: 'draft',
   footage: 'footage',
@@ -7932,4 +7933,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.5642e86020d9b1266fa9.js.map
+//# sourceMappingURL=main.0f95b9c7af367f0ceb5a.js.map
