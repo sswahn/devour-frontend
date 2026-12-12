@@ -15,6 +15,7 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
+  const [capabilities, setCapabilities] = useState({})
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null)
@@ -56,7 +57,7 @@ function Camera({ openEditor }) {
     // get from storage if have
     const capabilities = camera.getCapabilities(streamRef.current)
     console.log('capabilities: ', capabilities)
-    // setState
+    setCapabilities(capabilities)
   }
 
   const toggleLight = () => {
@@ -74,8 +75,6 @@ function Camera({ openEditor }) {
       return mute
     })
   }
-
-  const toggleMute = () => {}
 
   const openMenu = id => {
     setActiveMenu(id)
