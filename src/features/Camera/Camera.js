@@ -16,6 +16,7 @@ function Camera({ openEditor }) {
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
   const [light, setLight] = useState(false)
+  const [mute, setMute] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null)
   const streamRef = useRef(null)
   const videoRef = useRef(null)
@@ -66,6 +67,14 @@ function Camera({ openEditor }) {
     })
   }
 
+  const toggleMute = () => {
+    setMute(prev => {
+      const mute = !prev
+      mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
+      return mute
+    })
+  }
+
   const toggleMute = () => {}
 
   const openMenu = id => {
@@ -103,7 +112,7 @@ function Camera({ openEditor }) {
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
-      <MuteButton streamRef={streamRef} />
+      <MuteButton toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
       <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
       {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} />}
