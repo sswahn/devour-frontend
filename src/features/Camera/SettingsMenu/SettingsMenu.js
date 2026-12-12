@@ -1,4 +1,4 @@
-import styles from './SettingsMenu.module,css'
+import styles from './SettingsMenu.module.css'
 
 function SettingsMenu({ capabilities, setCapabilities }) {
 
