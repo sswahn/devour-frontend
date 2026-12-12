@@ -1,16 +1,12 @@
-import { useState } from 'react'
-import camera from '../../../utilities/camera'
 import MicrophoneIcon from '../../../components/Icons/MicrophoneIcon/MicrophoneIcon'
 import MicrophoneSlashIcon from '../../../components/Icons/MicrophoneIcon/MicrophoneSlashIcon'
 import styles from './MuteButton.module.css'
 
-function MuteButton({ streamRef }) {
-  const [mute, setMute] = useState(false)
-  
+function MuteButton({ mute, toggleMute }) {
+
   const onClick = event => {
     navigator.vibrate?.(50)
-    !mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
-    setMute(!mute)
+    toggleMute()
   }
   
   return (
