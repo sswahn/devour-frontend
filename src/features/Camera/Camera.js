@@ -7,6 +7,7 @@ import storage from '../../utilities/storage'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import RecordButton from './RecordButton/RecordButton'
+import LightButton from './LightButton/LightButton'
 import MuteButton from './MuteButton/MuteButton'
 import ViewPort from './ViewPort/ViewPort'
 import SettingsMenu from './SettingsMenu/SettingsMenu'
@@ -121,6 +122,7 @@ function Camera({ openEditor }) {
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
+      <LightButton light={light} toggleLight={toggleLight} />
       <MuteButton mute={mute} toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
       <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
