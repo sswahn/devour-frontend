@@ -8,6 +8,10 @@ function PhotosProvider({ children }) {
   const [photos, setPhotos] = useState([])
   const [isHydrated, setIsHydrated] = useState(false)
 
+  const createPhoto = obj => {
+    setPhotos(prev => [ ...prev, obj ])
+  }
+
   useEffect(() => {
     const hydrate = async () => {
       const data = await database().get(config.storage.photos)
@@ -27,7 +31,7 @@ function PhotosProvider({ children }) {
   }, [photos, isHydrated])
   
   return (
-    <PhotosContext.Provider value={{ photos, setPhotos }}>
+    <PhotosContext.Provider value={{ photos, createPhoto }}>
       {children}
     </PhotosContext.Provider>
   )
