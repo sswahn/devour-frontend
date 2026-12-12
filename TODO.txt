@@ -1,7 +1,8 @@
+Draggable expandable/contractible spot blur instances for privacy shielding. requires start/end like all overlays.
+
 
 Build a full pro-style adjustment suite using the same CSS filter + mix-blend-mode overlay architecture giving you Tint, Vignette, Fade, and Duotone washes without needing heavy WebGL shaders.
 Here are the best high-impact controls to add alongside Temperature, broken down by how they work under the hood:
-
 
 1. More Overlay Effects (Same div + mix-blend-mode Pattern)
 
