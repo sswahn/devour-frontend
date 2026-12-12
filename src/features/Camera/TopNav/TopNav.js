@@ -6,11 +6,11 @@ import SunIcon from '../../../components/Icons/SunIcon/SunIcon'
 import GearIcon from '../../../components/icons/GearIcon/GearIcon'
 import styles from './TopNav.module.css'
 
-function TopNav({ closeCamera, mode, setIsExpired, streamRef }) {
+function TopNav({ closeCamera, mode, setIsExpired, toggleLight, openSettings }) {
 
   const dropdown = [
     { icon: <SunIcon />, text: 'Light', method: () => toggleLight() },
-    { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
+    { icon: <GearIcon />, text: 'Settings', method: () => openSettings() },
   ]
   
   return (
