@@ -93,7 +93,7 @@ function Camera({ openEditor }) {
   
   return (
     <section className={styles.camera}>
-      <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} streamRef={streamRef} />
+      <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} />
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openSettings={openSettings} openEditor={next} />
       <MuteButton streamRef={streamRef} />
       <ViewPort videoRef={videoRef} />
