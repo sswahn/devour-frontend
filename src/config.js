@@ -27,6 +27,7 @@ export const storage = {
   composition: 'composition',
   draft: 'draft',
   footage: 'footage',
+  photos: 'photos',
   publisher: 'publisher',
   queue: 'queue',
   sidecars: 'sidecars'
