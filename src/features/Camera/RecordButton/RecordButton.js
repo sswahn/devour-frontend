@@ -1,5 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
+import { preloadShutterAudio, playShutterSound } from '../../../utilities/shutterSound'
+import shutterSound from '../camera-shutter.wav';
 import camera from '../../../utilities/camera'
 import { getDuration } from '../../../utilities/videoEditor'
 import database from '../../../utilities/database'
@@ -60,6 +62,7 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   }
 
   const takePhoto = async () => {
+    playShutterSound()
     const photo = await camera.takePhoto(streamRef.current)
     const photos = [] // goona need photos context
     db.put({ id: 'photos', photos })
@@ -73,6 +76,10 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
       takePhoto()
     }
   }
+
+  useEffect(() => {
+    preloadShutterAudio(shutterSound).catch(console.error)
+  }, [])
   
   return (
     <div className={styles.recordButtonContainer}>
