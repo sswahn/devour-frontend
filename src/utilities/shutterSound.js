@@ -1,7 +1,7 @@
 // shutterSound.js
 let audioCtx = null;
 
-export const playShutterSound = () => {
+export function playSmartphoneShutter() {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioContextClass();
@@ -13,54 +13,48 @@ export const playShutterSound = () => {
 
   const now = audioCtx.currentTime;
 
-  const triggerBlade = (startTime, pitch, duration) => {
-    // 1. Bright, high-passed noise burst (no low-end knock)
-    const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.18));
-    }
+  // Synthesizes a metallic mechanical click using inharmonic partials
+  const triggerMetallicSnap = (startTime, baseFreqs, duration, volume) => {
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(volume, startTime);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = buffer;
+    // Subtle metallic resonant filter
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(3600, startTime);
+    filter.Q.setValueAtTime(1.4, startTime);
 
-    const highpass = audioCtx.createBiquadFilter();
-    highpass.type = 'highpass';
-    highpass.frequency.setValueAtTime(1800, startTime);
+    filter.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
 
-    const bandpass = audioCtx.createBiquadFilter();
-    bandpass.type = 'bandpass';
-    bandpass.frequency.setValueAtTime(pitch, startTime);
-    bandpass.Q.setValueAtTime(2.2, startTime);
+    baseFreqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const partialGain = audioCtx.createGain();
 
-    const noiseGain = audioCtx.createGain();
-    noiseGain.gain.setValueAtTime(1.2, startTime);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      // Square/triangle mix gives metallic edges without white-noise crackle
+      osc.type = idx % 2 === 0 ? 'square' : 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+      // Slight downward pitch bend mimics a spring releasing tension
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.82, startTime + duration);
 
-    noise.connect(highpass);
-    highpass.connect(bandpass);
-    bandpass.connect(noiseGain);
-    noiseGain.connect(audioCtx.destination);
-    noise.start(startTime);
+      partialGain.gain.setValueAtTime(1 / baseFreqs.length, startTime);
+      partialGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * (0.7 + idx * 0.08));
 
-    // 2. Tiny metallic ring (high-frequency triangle click)
-    const osc = audioCtx.createOscillator();
-    const oscGain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(pitch * 1.15, startTime);
-    osc.frequency.exponentialRampToValueAtTime(pitch * 0.7, startTime + 0.014);
+      osc.connect(partialGain);
+      partialGain.connect(filter);
 
-    oscGain.gain.setValueAtTime(0.25, startTime);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.014);
-
-    osc.connect(oscGain);
-    oscGain.connect(audioCtx.destination);
-    osc.start(startTime);
-    osc.stop(startTime + 0.014);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    });
   };
 
-  // Fast "ka-chik": first blade at 0ms, second blade 32ms later
-  triggerBlade(now, 3400, 0.025);
-  triggerBlade(now + 0.032, 4600, 0.035);
+  // Stage 1 (0ms): Initial shutter release ("ka-")
+  triggerMetallicSnap(now, [1950, 2840, 4120, 5690], 0.024, 0.35);
+
+  // Stage 2 (34ms): Main shutter blade catch ("-chik" with metallic ring)
+  triggerMetallicSnap(now + 0.034, [2420, 3580, 4890, 6450, 7820], 0.055, 0.55);
+
+  // Stage 3 (72ms): Faint tiny spring settle
+  triggerMetallicSnap(now + 0.072, [3100, 4700], 0.018, 0.12);
 }
