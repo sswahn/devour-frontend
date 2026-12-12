@@ -23,6 +23,7 @@ export const api = {
 }
 
 export const storage = {
+  capabilities: 'capabilities',
   composition: 'composition',
   draft: 'draft',
   footage: 'footage',
