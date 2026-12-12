@@ -79,6 +79,9 @@ function Camera({ openEditor }) {
   }
 
   const openMenu = id => {
+    if (id === 'settingsMenu'){
+      getCapabilities()
+    }
     setActiveMenu(id)
   }
 
@@ -101,7 +104,6 @@ function Camera({ openEditor }) {
   useEffect(() => {
     if (!streamRef.current) {
       startCamera()
-      getCapabilities()
     }
     return () => {
       mounted = false
