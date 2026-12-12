@@ -1,6 +1,6 @@
 import { useState, createContext, useEffect } from 'react'
 import * as config from '../../config'
-import storage from '../../utilities/storage'
+import database from '../../utilities/database'
 
 const PhotosContext = createContext(null)
 
@@ -8,33 +8,26 @@ function PhotosProvider({ children }) {
   const [photos, setPhotos] = useState([])
   const [isHydrated, setIsHydrated] = useState(false)
 
-  const createPhoto = data => {
-    setPhotos(prev => [ ...prev, data ])
-  }
-  
-  const deletePhoto = id => {
-    setPhotos(prev => prev.filter(caption =>
-      caption.id !== id 
-    ))
-  }
-
   useEffect(() => {
-    const stored = storage.local.get(config.storage.photos)
-    if (stored !== null) {
-      setPhotos(stored)
-      setIsHydrated(true)
+    const hydrate = async () => {
+      const data = await database().get(config.storage.photos)
+      if (data?.photos.length > 0) {
+        setPhotos(data.photos)
+        setIsHydrated(true)
+      }
     }
+    hydrate()
   }, [])
   
   useEffect(() => {
     if (!isHydrated) {
       return
     }
-    storage.local.set(config.storage.photos, photos)
+    database().put({ id: config.storage.photos, photos })
   }, [photos, isHydrated])
   
   return (
-    <PhotosContext.Provider value={{ photos, createPhoto, deletePhoto }}>
+    <PhotosContext.Provider value={{ photos, setPhotos }}>
       {children}
     </PhotosContext.Provider>
   )
