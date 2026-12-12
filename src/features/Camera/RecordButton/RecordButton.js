@@ -8,7 +8,7 @@ import { getDuration } from '../../../utilities/videoEditor'
 import styles from './RecordButton.module.css'
 
 function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
-  const { footage, setFootage } = useFootage()
+  const { footage, createFootage } = useFootage()
   const { photos, createPhoto } = usePhotos()
   const framesRef = useRef([])
   const recordingRef = useRef(null)
@@ -52,8 +52,7 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
         trimStart: 0,
         trimEnd: duration
       }
-      const clips = [...(footage ?? []), data] // move this to createFootage
-      setFootage(clips) 
+      createFootage(data) 
     } catch (error) {
       console.error('Failed when recording stopped:', error) // polish error handling: use setErrorMessage
     } finally {
