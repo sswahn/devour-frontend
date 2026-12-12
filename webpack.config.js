@@ -43,6 +43,10 @@ module.exports = (env, argv) => {
             isDev ? 'style-loader' : MiniCssExtractPlugin.loader,
             'css-loader'
           ]
+        },
+        {
+          test: /\.wav$/i,
+          type: 'asset/resource'
         }
       ]
     },
