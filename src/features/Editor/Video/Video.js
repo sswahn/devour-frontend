@@ -6,7 +6,7 @@ import LoadingSpinner from '../../../components/LoadingSpinner/LoadingSpinner'
 import styles from './Video.module.css'
 
 function Video({ videoRef, setLoading, togglePause }) {
-  const { composition, setComposition } = useComposition()
+  const { composition, setComposition } = useComposition() // set should be createComposition
   const { footage } = useFootage()
   const [source, setSource] = useState(null)
 
