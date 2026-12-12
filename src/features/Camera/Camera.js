@@ -7,6 +7,7 @@ import SideNav from './SideNav/SideNav'
 import RecordButton from './RecordButton/RecordButton'
 import MuteButton from './MuteButton/MuteButton'
 import ViewPort from './ViewPort/ViewPort'
+import SettingsMenu from './SettingsMenu/SettingsMenu'
 import styles from './Camera.module.css'
 
 function Camera({ openEditor }) {
