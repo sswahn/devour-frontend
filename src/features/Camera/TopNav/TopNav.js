@@ -9,7 +9,6 @@ import styles from './TopNav.module.css'
 function TopNav({ closeCamera, mode, setIsExpired, toggleLight, openMenu }) {
 
   const dropdown = [
-    { icon: <SunIcon />, text: 'Light', method: () => toggleLight() },
     { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
   ]
   
