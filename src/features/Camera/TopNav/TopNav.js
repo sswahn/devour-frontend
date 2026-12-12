@@ -17,7 +17,7 @@ function TopNav({ closeCamera, mode, setIsExpired, toggleLight, openSettings }) 
     <nav className={styles.topNav}>
       <BackButton overlay={overlay.camera} close={closeCamera} />
       <RecordTimer mode={mode} setIsExpired={setIsExpired} />
-      <Dropdown options={dropdown} />
+      <Dropdown items={dropdown} /> {/* prop should be "options" not items, needs changing everywhere.. */}
     </nav>
   )
 }
