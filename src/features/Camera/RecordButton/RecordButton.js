@@ -5,12 +5,11 @@ import { preloadShutterAudio, playShutterSound } from '../../../utilities/shutte
 import shutterSound from '../camera-shutter.wav';
 import camera from '../../../utilities/camera'
 import { getDuration } from '../../../utilities/videoEditor'
-import database from '../../../utilities/database'
 import styles from './RecordButton.module.css'
 
 function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   const { footage, setFootage } = useFootage()
-  cont { photos, setPhotos } = usePhotos()
+  const { photos, createPhoto } = usePhotos()
   const framesRef = useRef([])
   const recordingRef = useRef(null)
   
@@ -53,9 +52,8 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
         trimStart: 0,
         trimEnd: duration
       }
-      const clips = [...(footage ?? []), data]
-      setFootage(clips)
-      await database().put({ id: 'footage', footage: clips })
+      const clips = [...(footage ?? []), data] // move this to createFootage
+      setFootage(clips) 
     } catch (error) {
       console.error('Failed when recording stopped:', error) // polish error handling: use setErrorMessage
     } finally {
@@ -65,11 +63,9 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
 
   const takePhoto = async () => {
     try {
-    playShutterSound()
-    const photo = await camera.takePhoto(streamRef.current)
-    const images = [ photos, photo]
-    setPhoto(images)
-    await database().put({ id: 'photos', photos: images })
+      playShutterSound()
+      const photo = await camera.takePhoto(streamRef.current)
+      createPhoto(photo)
     } catch (error) {
       console.error('Error taking photo: ', error)
     }
