@@ -15,6 +15,7 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
+  const [light, setLight] = useState(false)
   const streamRef = useRef(null)
   const videoRef = useRef(null)
   let mounted = true
@@ -54,6 +55,14 @@ function Camera({ openEditor }) {
     const capabilities = camera.getCapabilities(streamRef.current)
     console.log('capabilities: ', capabilities)
     // show settings overlay ui
+  }
+
+  const toggleLight = () => {
+    setLight(prev => {
+      const light = !prev
+      light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
+      return light
+    })
   }
 
   const next = () => {
