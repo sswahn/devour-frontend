@@ -114,7 +114,7 @@ function Camera({ openEditor }) {
   }, [])
 
   useEffect(() => {
-    // store capability change
+    storage.local.set(config.storage.capabilities, capabilities)
   }, [capabilities])
   
   return (
