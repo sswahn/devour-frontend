@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FootageProvider } from '../../components/Providers/FootageProvider'
+import { PhotosProvider } from '../../components/Providers/PhotosProvider'
 import { CompositionProvider } from '../../components/Providers/CompositionProvider'
 import { SidecarProvider } from '../../components/Providers/SidecarProvider'
 import Camera from '../Camera/Camera'
@@ -29,13 +30,15 @@ function Wizard() {
   return (
     <section className={styles.wizard}>
       <FootageProvider>
-        <CompositionProvider>
-          <SidecarProvider>
-            {overlay === 'camera' && <Camera openEditor={openEditor} />}
-            {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
-            {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
-          </SidecarProvider>
-        </CompositionProvider>
+        <PhotosProvider>
+          <CompositionProvider>
+            <SidecarProvider>
+              {overlay === 'camera' && <Camera openEditor={openEditor} />}
+              {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
+              {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
+            </SidecarProvider>
+          </CompositionProvider>
+        </PhotosProvider>
       </FootageProvider>
     </section>
   )
