@@ -4,6 +4,7 @@ function SettingsMenu({ capabilities, setCapabilities }) {
 
   return (
     <section className={styles.settinsMenu}>
+      settings
     </section>
   )
 }
