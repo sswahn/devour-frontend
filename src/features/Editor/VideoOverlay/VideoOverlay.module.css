@@ -19,7 +19,6 @@
   paint-order: stroke fill;
   pointer-events: auto;
   position: fixed;
-  width: calc(100% - 16px); /* is this appropriate */
   white-space: pre-wrap;
   word-break: break-word;
   top: 50%;
