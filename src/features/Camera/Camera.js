@@ -51,11 +51,11 @@ function Camera({ openEditor }) {
     }
   }
 
-  const openSettings = () => {
+  const getCapabilities = () => {
     // get from storage if have
     const capabilities = camera.getCapabilities(streamRef.current)
     console.log('capabilities: ', capabilities)
-    // show settings overlay ui
+    // setState
   }
 
   const toggleLight = () => {
@@ -91,6 +91,7 @@ function Camera({ openEditor }) {
   useEffect(() => {
     if (!streamRef.current) {
       startCamera()
+      getCapabilities()
     }
     return () => {
       mounted = false
@@ -101,7 +102,7 @@ function Camera({ openEditor }) {
   return (
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
-      <SideNav cameraType={cameraType} setCameraType={setCameraType} openSettings={openSettings} openEditor={next} />
+      <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
       <MuteButton streamRef={streamRef} />
       <ViewPort videoRef={videoRef} />
       <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
