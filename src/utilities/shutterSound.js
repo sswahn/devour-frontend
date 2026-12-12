@@ -1,6 +1,6 @@
 let audioCtx = null
 
-export function playShutterSound() {
+export const playShutterSound = () => {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext
     audioCtx = new AudioContextClass()
