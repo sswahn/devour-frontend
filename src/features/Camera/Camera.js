@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import useOverlay from '../../hooks/useOverlay'
 import useFootage from '../../hooks/useFootage'
+import * as config from '../../config'
 import camera from '../../utilities/camera'
+import storage from '../../utilities/storage'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import RecordButton from './RecordButton/RecordButton'
@@ -55,10 +57,10 @@ function Camera({ openEditor }) {
   }
 
   const getCapabilities = () => {
-    // get from storage if have
-    const capabilities = camera.getCapabilities(streamRef.current)
-    console.log('capabilities: ', capabilities)
+    const capabilities = storage.local.get(config.storage.capabilities) ?? 
+      camera.getCapabilities(streamRef.current)
     
+    console.log('capabilities: ', capabilities)
     setCapabilities(capabilities)
   }
 
