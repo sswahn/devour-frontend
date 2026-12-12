@@ -73,7 +73,7 @@ function playMechanicalThump(ctx, time) {
   osc.stop(time + 0.05);
 }
 
-export function playSmartphoneShutter() {
+export function playShutterSound() {
   const ctx = getAudioContext();
 
   if (ctx.state === 'suspended') {
