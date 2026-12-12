@@ -3,13 +3,14 @@ import BackButton from '../../../components/BackButton/BackButton'
 import RecordTimer from '../RecordTimer/RecordTimer'
 import Dropdown from '../../../components/Dropdown/Dropdown'
 import SunIcon from '../../../components/Icons/SunIcon/SunIcon'
+import GearIcon from '../../../components/icons/GearIcon/GearIcon'
 import styles from './TopNav.module.css'
 
 function TopNav({ closeCamera, mode, setIsExpired, streamRef }) {
 
   const dropdown = [
     { icon: <SunIcon />, text: 'Light', method: () => toggleLight() },
-    { icon: <SearchIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
+    { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
   ]
   
   return (
