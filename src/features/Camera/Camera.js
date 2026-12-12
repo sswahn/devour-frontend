@@ -88,7 +88,7 @@ function Camera({ openEditor }) {
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openSettings={openSettings} openEditor={next} />
       <MuteButton streamRef={streamRef} />
       <ViewPort videoRef={videoRef} />
-      <RecordButton mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
+      <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
     </section>
   )
 }
