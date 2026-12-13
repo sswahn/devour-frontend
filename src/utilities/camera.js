@@ -102,6 +102,16 @@ const camera = {
     return track.getCapabilities()
   },
 
+  getSettings(stream) {
+    const [track] = getTracks(stream, 'video', 'camera.getSettings')
+
+    if (typeof track.getSettings !== 'function') {
+      return null
+    }
+
+    return track.getSettings()
+  },
+
   async light(stream) {
     const [track] = getTracks(stream, 'video', 'camera.light')
 
