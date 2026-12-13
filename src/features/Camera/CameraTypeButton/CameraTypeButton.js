@@ -9,7 +9,7 @@ function CameraTypeButton({ cameraType, setCameraType }) {
   }
 
   return (
-    <button className={styles.cameraButton} onClick={onClick} type="button" aria-label={`change to ${prev === 'video' ? 'still' : 'video'} camera`}>
+    <button className={styles.cameraTypeButton} onClick={onClick} type="button" aria-label={`change to ${prev === 'video' ? 'still' : 'video'} camera`}>
       {cameraType === 'video' ? </> : <CameraIcon /> }
     </button>
   )
