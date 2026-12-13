@@ -1,4 +1,4 @@
-import MotionIcon from '../../components/icons/MotionIcon/MotionIcon'
+import MotionIcon from '../../../components/icons/MotionIcon/MotionIcon'
 import styles from './CrankingButton.module.css'
 
 function CrankingButton({ openMenu }) {
