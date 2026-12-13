@@ -9,7 +9,7 @@ function CrankingButton({ openMenu }) {
   }
 
   return (
-    <button id="crankingMenu" className={styles.crankingButton} onClick={onClick} type="button" aria-label="alter video speed">
+    <button id="crankingMenu" className={styles.crankingButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="alter video speed">
       <MotionIcon />
     </button>
   )
