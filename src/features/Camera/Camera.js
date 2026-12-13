@@ -83,12 +83,12 @@ function Camera({ openEditor }) {
     })
   }
 
-  const changeFacingMode = () => {
+  const changeFacingMode = async () => {
     try {
       stopCamera()
       setFacingMode(prev => {
         const facingMode = prev === 'environment' ? 'user' : 'environment'
-        startCamera(facingMode)
+        await startCamera(facingMode)
         return facingMode
       })
     } catch (error) {
