@@ -87,6 +87,8 @@ function Camera({ openEditor }) {
         width: { ideal: 720 },
         height: { ideal: 1280 }
       })
+
+      One important detail: ideal and max are requests, not guarantees. Always read getSettings() afterward to see what was actually applied.
     */
     
     let capabilities = storage.local.get(config.storage.capabilities)
