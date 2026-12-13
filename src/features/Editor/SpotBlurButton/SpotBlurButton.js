@@ -1,4 +1,4 @@
-import UserShieldIcon from '../../components/icons/UserShieldIcon/UserShieldIcon'
+import UserShieldIcon from '../../../components/icons/UserShieldIcon/UserShieldIcon'
 import styles from './SpotBlurButton.module.css'
 
 function SpotBlurButton({ openMenu }) {
