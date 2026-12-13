@@ -6,8 +6,10 @@ import styles from './SideNav.module.css'
 function SideNav({ cameraType, setCameraType, openSettings, openEditor }) {
   return (
     <nav className={styles.sideNav}>
-      <CameraButton cameraType={cameraType} setCameraType={setCameraType} />
-      <VideoCameraButton cameraType={cameraType} setCameraType={setCameraType} />
+      {cameraType === 'video' 
+         ? <VideoCameraButton cameraType={cameraType} setCameraType={setCameraType} /> 
+         : <CameraButton cameraType={cameraType} setCameraType={setCameraType} />
+       }
       <NextButton openEditor={openEditor} />
     </nav>
   )
