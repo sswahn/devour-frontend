@@ -1,4 +1,5 @@
 import MusicButton from '../MusicButton/MusicButton'
+import CrankingButton from '../CrankingButton/CrankingButton'
 import SpliceToolButton from '../SpliceToolButton/SpliceToolButton'
 import CardButton from '../CardButton/CardButton'
 import CaptionButton from '../CaptionButton/CaptionButton'
@@ -9,6 +10,7 @@ function SideNav({ sideNavRef, openMenu, openPublisher }) {
   return (
     <nav ref={sideNavRef} className={styles.sideNav} aria-label="editor actions">
       <MusicButton openMenu={openMenu} />
+      <CrankingButton openMenu={openMenu} />
       <SpliceToolButton openMenu={openMenu} />
       <CardButton openMenu={openMenu} />
       <CaptionButton openMenu={openMenu} />
