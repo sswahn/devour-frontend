@@ -9,7 +9,7 @@ function FootageProvider({ children }) {
   const [isHydrated, setIsHydrated] = useState(false)
 
   const createFootage = obj => {
-    setPhotos(prev => [ ...prev, obj ])
+    setFootage(prev => [ ...prev, obj ])
   }
   
   useEffect(() => {
