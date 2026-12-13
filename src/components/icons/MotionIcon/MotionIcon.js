@@ -1,7 +1,7 @@
 function MotionIcon({ size = 24 }) {
   return (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-    <g fill="#162c4e" stroke="#162c4e" strokeLinecap="round" strokeLinejoin="round">
+    <g fill="currentColor" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="31.2" cy="11.52" r="3.12" stroke="none" />
       <path d="M 28.8 17.28 L 26.4 25.92" strokeWidth="5.28" fill="none" />
       <path d="M 19.92 22.08 L 21.12 18.72 C 21.6 17.52 22.56 17.28 24 17.28 L 29.76 17.28 C 30.96 17.28 31.68 18 32.16 19.2 L 33.6 22.32 L 38.88 22.32" stroke-width="3.6" fill="none" />
