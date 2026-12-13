@@ -29,9 +29,9 @@ function Camera({ openEditor }) {
   const videoRef = useRef(null)
   let mounted = true
  
-  const startCamera = async (mode = 'environment') => {
+  const startCamera = async (options = { facingMode: 'environment'}) => {
     try {
-      const stream = await camera.on(mode)
+      const stream = await camera.on(options)
       if (!mounted) { // avoids race condition with stopCamra on unmount
         // return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
@@ -85,12 +85,12 @@ function Camera({ openEditor }) {
 
   const changeFacingMode = async () => {
     try {
+      // consider loading
       stopCamera()
-      setFacingMode(prev => {
-        const facingMode = prev === 'environment' ? 'user' : 'environment'
-        await startCamera(facingMode)
-        return facingMode
-      })
+      const nextMode = facingMode === 'environment' ? 'user' : 'environment'
+      setFacingMode(nextMode)
+      await startCamera({ facingMode: nextMode })
+      
     } catch (error) {
       console.error('Change facing mode error: ', error)
     }
