@@ -1,4 +1,4 @@
-function MotionIcon({ size = 24 }) {
+function MotionIcon({ size = 32 }) {
   return (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
     <g fill="currentColor" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
