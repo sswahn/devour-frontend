@@ -4,7 +4,7 @@ import styles from './CrankingButton.module.css'
 function CrankingButton({ openMenu }) {
 
   const onClick = event => {
-    // haptic response
+    navigator.vibrate?.(50)
     openMenu(event.target.id)
   }
 
