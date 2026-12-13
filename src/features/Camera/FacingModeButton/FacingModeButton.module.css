@@ -1,6 +1,6 @@
-/* Camera Settings Button */
+/* Camera FacingMode Button */
 
-.settingsButton {
+.facingModeButton {
   align-items: center; 
   background-color: rgba(0, 0, 0, 0.5);
   border: none;
