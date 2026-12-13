@@ -4,8 +4,8 @@
   bottom: 16px;
   display: flex;
   flex-direction: column;
-  height: 240px;
-  justify-content: space-between;
+  gap: 8px;
+  height: auto;
   position: absolute;
   right: 8px;
   touch-action: auto;
