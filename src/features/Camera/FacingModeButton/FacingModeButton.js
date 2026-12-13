@@ -1,4 +1,4 @@
-import GearIcon from '../../../components/icons/GearIcon/GearIcon'
+import MobileIcon from '../../../components/icons/MobileIcon/MobileIcon'
 import styles from './FacingModeButton.module.css'
 
 function FacingModeButton({ facingMode, toggleFacingMode }) {
@@ -9,8 +9,8 @@ function FacingModeButton({ facingMode, toggleFacingMode }) {
   }
   
   return (
-    <button className={styles.facingModeButton} onClick={onClick} type="button" aria-label={`use the ${facingMode === 'environment' ? 'back' : 'front'} camera`}>
-      {facingMode === 'environment' ? <GearIcon /> : <GearIcon />}
+    <button className={styles.facingModeButton} onClick={onClick} type="button" aria-label={`use the ${facingMode === 'environment' ? 'front' : 'back'} camera`}>
+      {facingMode === 'environment' ? <GearIcon /> : <MobileIcon />}
     </button>
   )
 }
