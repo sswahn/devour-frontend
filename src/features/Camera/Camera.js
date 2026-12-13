@@ -60,6 +60,7 @@ function Camera({ openEditor }) {
   }
 
   const getCapabilities = () => {
+    // display dynamiccally. ex. torch, faceMode, etc.
     /*
       - capabilities: Determines which settings and values can be offered.
       - settings: Determines what the camera is currently doing.
