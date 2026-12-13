@@ -1,3 +1,4 @@
+import MobileScreenButtonIcon from '../../../components/icons/MobileScreenButtonIcon/MobileScreenButtonIcon'
 import MobileIcon from '../../../components/icons/MobileIcon/MobileIcon'
 import styles from './FacingModeButton.module.css'
 
@@ -10,7 +11,7 @@ function FacingModeButton({ facingMode, toggleFacingMode }) {
   
   return (
     <button className={styles.facingModeButton} onClick={onClick} type="button" aria-label={`use the ${facingMode === 'environment' ? 'front' : 'back'} camera`}>
-      {facingMode === 'environment' ? <GearIcon /> : <MobileIcon />}
+      {facingMode === 'environment' ? <MobileScreenButtonIcon /> : <MobileIcon />}
     </button>
   )
 }
