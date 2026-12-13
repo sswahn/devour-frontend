@@ -1,6 +1,9 @@
 
+function validateGenre(genre) {
   if (!GENRE_PRESETS[genre]) {
-    throw new TypeError(`Unsupported genre "${genre}". Choose one of: ${GENRES.map(({ id }) => id).join(', ')}.`)
+    throw new TypeError(
+      `Unsupported genre "${genre}". Choose one of: ${GENRES.map(({ id }) => id).join(', ')}.`
+    )
   }
 }
 
