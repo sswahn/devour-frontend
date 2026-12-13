@@ -1,5 +1,4 @@
-import CameraButton from '../CameraButton/CameraButton'
-import VideoCameraButton from '../VideoCameraButton/VideoCameraButton'
+import CameraTypeButton from '../CameraTypeButton/CameraTypeButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './SideNav.module.css'
 
