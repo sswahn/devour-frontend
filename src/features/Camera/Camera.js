@@ -60,6 +60,35 @@ function Camera({ openEditor }) {
   }
 
   const getCapabilities = () => {
+    /*
+      - capabilities: Determines which settings and values can be offered.
+      - settings: Determines what the camera is currently doing.
+      - preferences: Remembers what the user wants.
+
+      // Hardware capabilities
+      const capabilities = camera.getCapabilities(stream)
+      
+      // Current hardware settings
+      const settings = camera.getSettings(stream)
+      
+      // User preferences
+      const preferences = storage.local.get(config.storage.camera)
+
+      const applyConstraints = async (stream, constraints) => {
+        const track = stream.getVideoTracks()[0]
+      
+        await track.applyConstraints(constraints)
+      
+        return track.getSettings()
+      }
+
+      await applyConstraints(streamRef.current, {
+        frameRate: { ideal: 30, max: 30 },
+        width: { ideal: 720 },
+        height: { ideal: 1280 }
+      })
+    */
+    
     let capabilities = storage.local.get(config.storage.capabilities)
     console.log('storage capabilities', capabilities)
     capabilities = camera.getCapabilities(streamRef.current)
