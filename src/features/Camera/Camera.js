@@ -7,6 +7,7 @@ import storage from '../../utilities/storage'
 import TopNav from './TopNav/TopNav'
 import SideNav from './SideNav/SideNav'
 import RecordButton from './RecordButton/RecordButton'
+import FacingModeButton from './FacingModeButton/FacingModeButton'
 import LightButton from './LightButton/LightButton'
 import MuteButton from './MuteButton/MuteButton'
 import ViewPort from './ViewPort/ViewPort'
@@ -20,6 +21,7 @@ function Camera({ openEditor }) {
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
   const [capabilities, setCapabilities] = useState({})
+  const [facingMode, setFacingMode] = useState('environment')
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null)
@@ -122,6 +124,7 @@ function Camera({ openEditor }) {
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
+      <FacingModeButton facingMode={facingMode} setFacingMode={setFacingMode} />
       <LightButton light={light} toggleLight={toggleLight} />
       <MuteButton mute={mute} toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
