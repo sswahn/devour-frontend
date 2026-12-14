@@ -20,11 +20,13 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
-  const [preferences, setPreferences] = useState(() => storage.local.get(config.storage.preferences) ?? {})
   const [facingMode, setFacingMode] = useState('environment')
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null)
+  const [preferences, setPreferences] = useState(() => 
+    storage.local.get(config.storage.preferences) ?? {}
+  )
   const streamRef = useRef(null)
   const videoRef = useRef(null)
   let mounted = true
