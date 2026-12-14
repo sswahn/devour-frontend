@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { FootageProvider } from '../../components/Providers/FootageProvider'
 import { PhotosProvider } from '../../components/Providers/PhotosProvider'
 import { CompositionProvider } from '../../components/Providers/CompositionProvider'
 import { SidecarProvider } from '../../components/Providers/SidecarProvider'
 import Camera from '../Camera/Camera'
-import Editor from '../Editor/Editor'
-import Publisher from '../Publisher/Publisher'
+const loadEditor = () => import('../Editor/Editor')
+const loadPublisher = () => import('../Publisher/Publisher')
+const Editor = lazy(loadEditor)
+const Publisher = lazy(loadPublisher)
 import styles from './Wizard.module.css'
 
 function Wizard() {
@@ -26,6 +28,23 @@ function Wizard() {
   const openPublisher = () => {
     setOverlay('publisher')
   }
+
+  const prefetch = loader => {
+    return window.requestIdleCallback?.(loader) ?? setTimeout(loader, 1500)
+  }
+
+  useEffect(() => {
+    let id
+    if (overlay === 'camera') {
+      id = prefetch(loadEditor)
+    }
+    if (overlay === 'editor') {
+      id = prefetch(loadPublisher)
+    }
+    return () => {
+      clearTimeout(id)
+    }
+  }, [overlay])
   
   return (
     <section className={styles.wizard}>
@@ -34,8 +53,10 @@ function Wizard() {
           <CompositionProvider>
             <SidecarProvider>
               {overlay === 'camera' && <Camera openEditor={openEditor} />}
-              {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
-              {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
+              <Suspense fallback={<LoadingSpinner />}>
+                {overlay === 'editor' && <Editor openCamera={openCamera} openPublisher={openPublisher} />}
+                {overlay === 'publisher' && <Publisher openEditor={openEditor} />} 
+              </Suspense>
             </SidecarProvider>
           </CompositionProvider>
         </PhotosProvider>
