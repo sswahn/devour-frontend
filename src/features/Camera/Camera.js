@@ -44,7 +44,7 @@ function Camera({ openEditor }) {
     }
   }
 
-  const stopCamera = event => {
+  const stopCamera = () => {
     if (streamRef.current) {
       camera.off(streamRef.current) 
       videoRef.current.srcObject = null
@@ -52,7 +52,7 @@ function Camera({ openEditor }) {
     }
   }
 
-  const closeCamera = event => {
+  const closeCamera = () => {
     stopCamera()
     closeOverlay() 
     if (document.fullscreenElement) {
