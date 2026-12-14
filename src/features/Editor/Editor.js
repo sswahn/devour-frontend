@@ -123,7 +123,7 @@ function Editor({ openCamera, openPublisher }) {
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
-      style: styleOverides, // eventual prevStyle 
+      style: styleOverides,
       segments: []
     })
   }
