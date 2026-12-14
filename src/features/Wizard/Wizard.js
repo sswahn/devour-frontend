@@ -5,14 +5,22 @@ import { CompositionProvider } from '../../components/Providers/CompositionProvi
 import { SidecarProvider } from '../../components/Providers/SidecarProvider'
 import Camera from '../Camera/Camera'
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
+import usePrefetch from '../../hooks/usePrefetch'
 const loadEditor = () => import('../Editor/Editor')
 const loadPublisher = () => import('../Publisher/Publisher')
 const Editor = lazy(loadEditor)
 const Publisher = lazy(loadPublisher)
 import styles from './Wizard.module.css'
 
+const LOADERS = {
+  camera: loadEditor,
+  editor: loadPublisher
+}
+
 function Wizard() {
   const [overlay, setOverlay] = useState('camera')
+  
+  usePrefetch(LOADERS[overlay])
     
   const openCamera = () => {
     setOverlay('camera')
@@ -29,36 +37,6 @@ function Wizard() {
   const openPublisher = () => {
     setOverlay('publisher')
   }
-
-  const getLoader = () => {
-    switch (overlay) {
-      case 'camera':
-        return loadEditor
-      case 'editor':
-        return loadPublisher
-      default:
-        return null
-    }
-  }
-
-  const prefetch = loader => {
-    return window.requestIdleCallback?.(loader) ?? setTimeout(loader, 1500)
-  }
-
-  const cleanup = id => {
-    window.cancelIdleCallback?.(id) ?? clearTimeout(id)
-  }
-
-  useEffect(() => {
-    const loader = getLoader()
-    if (!loader) {
-      return
-    }
-    const id = prefetch(loader)
-    return () => {
-      cleanup(id)
-    }
-  }, [overlay])
   
   return (
     <section className={styles.wizard}>
