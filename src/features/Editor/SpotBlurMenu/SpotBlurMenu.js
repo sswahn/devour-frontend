@@ -16,6 +16,9 @@ function SpotBlurMenu() {
     Consider: if you dont burn this into the video, a user could just
     remove the css and reveal whatevers hidden.
     
+    This is to suit privacy laws in other countries. 
+    If a user chooses it, they are choosing to alter their composition permanently.
+    
   */
   return (
     <section className={styles.spotBlurMenu}></section>
