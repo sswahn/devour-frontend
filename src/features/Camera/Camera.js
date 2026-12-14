@@ -33,6 +33,9 @@ function Camera({ openEditor }) {
  
   const startCamera = async () => {
     try {
+      if (isExpired) {
+        return alert('Maximum video duration exceeded.')
+      }
       const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
       if (!mounted) { // avoids race condition with stopCamra on unmount
         // return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
@@ -137,7 +140,6 @@ function Camera({ openEditor }) {
   }
 
   useEffect(() => {
-    // check isExpired, perhaps in startCamera
     stopCamera()
     startCamera()
   }, [facingMode])
