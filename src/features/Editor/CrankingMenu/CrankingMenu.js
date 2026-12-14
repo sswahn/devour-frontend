@@ -20,9 +20,14 @@ function CrankingMenu({ videoRef, draft }) {
     }
   }
 
-  // Generally, when menus close video playback should restart. solves card issue. make that happen on all menu close buttons
   // here we could make a new video (overlay similar to cardMenu) where we 
   // take a segment of video based on the start/end time.
+  // or clamp the controls with videoRef.current.currentTime = start for rewind
+  // and fast forward end at end time.
+  // speed would have to be a propety on the draft object.
+  // similar to music and blur, it should overlay other overlays such as captions and cards,
+  // in fact only cards and captions which cannot overlay each other.
+  // all other overlays can display at the same time.
   
   useEffect(() => {
     // need a timeupdate listener, to find the start/end point and begin cranking
