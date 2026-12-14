@@ -36,6 +36,8 @@ function Wizard() {
         return loadEditor
       case 'editor':
         return loadPublisher
+      default:
+        return null
     }
   }
 
@@ -49,6 +51,9 @@ function Wizard() {
 
   useEffect(() => {
     const loader = getLoader()
+    if (!loader) {
+      return
+    }
     const id = prefetch(loader)
     return () => {
       cleanup(id)
