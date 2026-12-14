@@ -29,6 +29,7 @@ function Camera({ openEditor }) {
   )
   const streamRef = useRef(null)
   const videoRef = useRef(null)
+  const isFirstRender = useRef(true)
   let mounted = true
  
   const startCamera = async () => {
@@ -140,7 +141,10 @@ function Camera({ openEditor }) {
   }
 
   useEffect(() => {
-    // prevent initial
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     stopCamera()
     startCamera()
   }, [facingMode])
