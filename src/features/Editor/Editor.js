@@ -130,7 +130,7 @@ function Editor({ openCamera, openPublisher }) {
     
   const openMenu = id => {
     pauseVideo()
-    if (id !== 'spliceToolMenu') {
+    if (id !== 'spliceToolMenu') { // more menus means this condition should change.
       createDraft(id)
     }
     setActiveMenu(id)
