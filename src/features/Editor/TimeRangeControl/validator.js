@@ -1,3 +1,4 @@
+import { toInteger, subtract } from '../../../utilities/math'
 
 const compare = (a, b) => {
   const left = toInteger(a)
