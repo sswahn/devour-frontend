@@ -9,7 +9,7 @@ function TimeRangeControlButton({ activeDropdown, openDropdown }) {
   }
   
   return (
-    <button id="timeRangeControlMenu" className={`${styles.timeRangeControlButton} ${activeDropdown === 'captionTime' ? styles.isActive : ''}`} onClick={onClick} type="button" arial-label="edit time range">
+    <button id="timeRangeControl" className={`${styles.timeRangeControlButton} ${activeDropdown === 'captionTime' ? styles.isActive : ''}`} onClick={onClick} type="button" arial-label="edit time range">
       <ClockIcon size={16} />
     </button>
   )
