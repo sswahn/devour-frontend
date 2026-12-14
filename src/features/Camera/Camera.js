@@ -140,6 +140,16 @@ function Camera({ openEditor }) {
     openEditor()
   }
 
+  const onVisibilityChange = () => {
+    if (document.visibilityState === 'hidden') {
+      stopCamera()
+    }
+  }
+  
+  const onPageHide = () => {
+    stopCamera()
+  }
+  
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false
@@ -166,23 +176,13 @@ function Camera({ openEditor }) {
   }, [])
 
   useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        stopCamera()
-      }
-    }
-    const handlePageHide = () => {
-      stopCamera()
-    }
-    // 1. Fires when switching tabs, minimizing the browser, or locking the phone
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    // 2. Fires reliably on iOS Safari when navigating away or entering bfcache
-    window.addEventListener('pagehide', handlePageHide)
+    document.addEventListener('visibilitychange', onVisibilityChange) // 1. Fires when switching tabs, minimizing the browser, or locking the phone
+    window.addEventListener('pagehide', onPageHide) // 2. Fires reliably on iOS Safari when navigating away or entering bfcache
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      window.removeEventListener('pagehide', handlePageHide)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('pagehide', onPageHide)
     }
-  }, [])
+  }, [onVisibilityChange, onPageHide])
 
   useEffect(() => {
     storage.local.set(config.storage.preferences, preferences)
