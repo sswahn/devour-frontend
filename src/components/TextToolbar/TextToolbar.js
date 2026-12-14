@@ -1,5 +1,5 @@
 import { useState, useEffect } from  'react'
-import CaptionTimeButton from './CaptionTimeButton/CaptionTimeButton'
+import TimeRangeControlButton from './TimeRangeControlButton/TimeRangeControlButton'
 import BoldButton from './BoldButton/BoldButton'
 import ItalicButton from './ItalicButton/ItalicButton'
 import UnderlineButton from './UnderlineButton/UnderlineButton'
@@ -54,7 +54,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'captionTime' && <CaptionTime start={start} end={end} onChange={onChange} duration={duration} />}
+          {activeDropdown === 'timeRangeControlMenu' && <CaptionTime start={start} end={end} onChange={onChange} duration={duration} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
