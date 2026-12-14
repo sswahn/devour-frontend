@@ -33,6 +33,10 @@ function Wizard() {
     return window.requestIdleCallback?.(loader) ?? setTimeout(loader, 1500)
   }
 
+  const cleanup = id => {
+    window.cancelIdleCallback?.(id) ?? clearTimeout(id)
+  }
+
   useEffect(() => {
     let id
     if (overlay === 'camera') {
@@ -42,7 +46,7 @@ function Wizard() {
       id = prefetch(loadPublisher)
     }
     return () => {
-      clearTimeout(id)
+      cleanup(id)
     }
   }, [overlay])
   
