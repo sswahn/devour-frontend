@@ -130,7 +130,7 @@ function Editor({ openCamera, openPublisher }) {
     
   const openMenu = id => {
     pauseVideo()
-    if (id !== 'spliceToolMenu') { // more menus means this condition should change.
+    if (id !== 'spliceToolMenu') {
       createDraft(id)
     }
     setActiveMenu(id)
@@ -168,6 +168,13 @@ function Editor({ openCamera, openPublisher }) {
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
+
+      {/*
+        TimeRangeControl is required for all overlays except spliceTool.
+        To make a consistent UI, consider keeping it visiable in all menus 
+        (as opposed to hiding it in a dropdown, like in Text Editor / Text Toolbar).
+      */}
+    
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
