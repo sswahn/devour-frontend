@@ -1,6 +1,6 @@
-/* Caption Time Inputs */
+/* Editor Time Range Control */
 
-.captionTime {
+.timeRangeControl {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -9,12 +9,12 @@
 }
 
 /* First two items share the top row */
-.captionTime > div:nth-child(-n+2) {
+.timeRangeControl > div:nth-child(-n+2) {
   flex: 1;
 }
 
 /* Third (last) item takes its own full line below */
-.captionTime > div:last-child {
+.timeRangeControl > div:last-child {
   display: flex;
   flex-direction: column;
   flex-basis: 100%;
