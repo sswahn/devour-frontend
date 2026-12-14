@@ -30,6 +30,15 @@ function Wizard() {
     setOverlay('publisher')
   }
 
+  const getLoader = () => {
+    switch (overlay) {
+      case 'camera':
+        return loadEditor
+      case 'editor':
+        return loadPublisher
+    }
+  }
+
   const prefetch = loader => {
     return window.requestIdleCallback?.(loader) ?? setTimeout(loader, 1500)
   }
@@ -39,13 +48,8 @@ function Wizard() {
   }
 
   useEffect(() => {
-    let id
-    if (overlay === 'camera') {
-      id = prefetch(loadEditor)
-    }
-    if (overlay === 'editor') {
-      id = prefetch(loadPublisher)
-    }
+    const loader = getLoader()
+    const id = prefetch(loader)
     return () => {
       cleanup(id)
     }
