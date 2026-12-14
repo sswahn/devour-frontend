@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toInteger, add, subtract } from '../../../utilities/math'
 import Input from '../../Input/Input'
-import styles from './CaptionTime.module.css'
+import styles from './TimeRangeControl.module.css'
 
 const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
 
-function CaptionTime({ start, end, onChange, duration }) {
+function TimeRangeControl({ start, end, onChange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
 
@@ -124,7 +124,7 @@ function CaptionTime({ start, end, onChange, duration }) {
       : subtract(draft.end, draft.start)
   
   return (
-    <div className={styles.captionTime}>
+    <div className={styles.timeRangeControl}>
       <Input
         id="start"
         inputMode="decimal"
@@ -165,4 +165,4 @@ function CaptionTime({ start, end, onChange, duration }) {
   )
 } 
 
-export default CaptionTime
+export default TimeRangeControl
