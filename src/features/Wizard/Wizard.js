@@ -4,6 +4,7 @@ import { PhotosProvider } from '../../components/Providers/PhotosProvider'
 import { CompositionProvider } from '../../components/Providers/CompositionProvider'
 import { SidecarProvider } from '../../components/Providers/SidecarProvider'
 import Camera from '../Camera/Camera'
+import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
 const loadEditor = () => import('../Editor/Editor')
 const loadPublisher = () => import('../Publisher/Publisher')
 const Editor = lazy(loadEditor)
