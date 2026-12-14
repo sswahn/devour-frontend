@@ -179,7 +179,7 @@ function Editor({ openCamera, openPublisher }) {
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
-          {activeMenu === 'crankingMenu' && <CrankingMenu />}
+          {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
           {activeMenu === 'filtersMenu' && <FiltersMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
           {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
