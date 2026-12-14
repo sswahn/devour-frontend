@@ -37,3 +37,12 @@ const errorMessages = {
   afterStart: () => 'Must be after caption start time.',
   minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
 }
+
+export const validator = (value, field, schema) => {
+  for (const [ruleKey, ruleValue] of Object.entries(schema[field])) {
+    if (!rules[ruleKey](value, ruleValue)) {
+      return { isValid: false, message: errorMessages[ruleKey](ruleValue) }
+    }
+  }
+  return { isValid: true }
+}
