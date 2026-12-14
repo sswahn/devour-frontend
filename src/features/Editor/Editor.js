@@ -14,6 +14,7 @@ import Video from './Video/Video'
 import VideoOverlay from './VideoOverlay/VideoOverlay'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
 import MusicMenu from './MusicMenu/MusicMenu'
+import SpotBlurMenu from './SpotBlurMenu/SpotBlurMenu'
 import CrankingMenu from './CrankingMenu/CrankingMenu'
 import FiltersMenu from './FiltersMenu/FiltersMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
@@ -170,6 +171,7 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
+          {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu />}
           {activeMenu === 'filtersMenu' && <FiltersMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
