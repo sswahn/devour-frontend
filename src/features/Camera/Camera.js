@@ -140,6 +140,7 @@ function Camera({ openEditor }) {
   }
 
   useEffect(() => {
+    // check isExpired, perhaps in startCamera
     stopCamera()
     startCamera()
   }, [facingMode])
