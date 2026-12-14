@@ -123,9 +123,6 @@ function Camera({ openEditor }) {
   }
 
   const openMenu = id => {
-    if (id === 'settingsMenu'){
-      getCapabilities()
-    }
     setActiveMenu(id)
   }
 
