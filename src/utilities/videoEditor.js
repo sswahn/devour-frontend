@@ -67,10 +67,6 @@ export const concatenateVideos = async footage => {
       '-safe', '0',
       '-i', manifest,
       '-c', 'copy',
-     
-      // '-c:v', 'libvpx-vp9',
-      // '-c:a', 'libopus',
-      
       '-y', output
     ])
     const data = await ffmpeg.readFile(output)
