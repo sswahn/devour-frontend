@@ -101,9 +101,6 @@ function Camera({ openEditor }) {
   }
 
   const toggleFacingMode = () => {
-    if (mode === 'on') {
-      stopCamera()
-    }
     setFacingMode(prev => prev === 'environment' ? 'user' : 'environment')
   }
 
