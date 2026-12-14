@@ -42,20 +42,6 @@ const cleanup = async (ffmpeg, files) => {
   }
 }
 
-const inspectVideo = async (label, blob) => {
-  try {
-    const duration = await getDuration(blob)
-
-    console.log(label, {
-      size: blob.size,
-      type: blob.type,
-      duration
-    })
-  } catch (error) {
-    console.error(`${label} failed`, error)
-  }
-}
-
 export const concatenateVideos = async footage => {
   if (!Array.isArray(footage) || footage.length === 0 || footage.some(item => !(item?.clip instanceof Blob))) {
     throw new Error('Provide an array of video clips.')
@@ -70,19 +56,11 @@ export const concatenateVideos = async footage => {
   try {
     ffmpeg = await createFFmpeg()
     await Promise.all(footage.map(async ({ clip }, index) => {
- 
-      console.log(`Actual clip: ${clip}`)
-      await inspectVideo(`Input clip ${index}`, clip)
-      
       await ffmpeg.writeFile(inputs[index], await fetchFile(clip))
     }))
 
-    console.log('FFmpeg: writing manifest')
-    
     const list = inputs.map(file => `file '${file}'`).join('\n')
     await ffmpeg.writeFile(manifest, list)
-
-    console.log('FFmpeg: executing')
     
     await ffmpeg.exec([
       '-f', 'concat',
@@ -97,13 +75,8 @@ export const concatenateVideos = async footage => {
     ])
     const data = await ffmpeg.readFile(output)
 
-    console.log('FFmpeg: output read')
+    return new Blob([data], { type: 'video/webm' })
     
-    const result = new Blob([data], { type: 'video/webm' })
-    
-    await inspectVideo('Concatenated output', result)
-    
-    return result
   } finally {
     if (ffmpeg !== null) {
       await cleanup(ffmpeg, files)
