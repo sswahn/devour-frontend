@@ -9,7 +9,7 @@ import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextAlignButton from './TextAlignButton/TextAlignButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
-import CaptionTime from './CaptionTime/CaptionTime'
+import TimeRangeControl from '../../features/Editor/TimeRangeControl/TimeRangeControl'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import AlignText from './AlignText/AlignText'
@@ -54,7 +54,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'timeRangeControlMenu' && <CaptionTime start={start} end={end} onChange={onChange} duration={duration} />}
+          {activeDropdown === 'timeRangeControl' && <TimeRangeControl start={start} end={end} onChange={onChange} duration={duration} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
