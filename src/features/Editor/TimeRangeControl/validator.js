@@ -1,4 +1,6 @@
 
+const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
+
 const compare = (a, b) => {
   const left = toInteger(a)
   const right = toInteger(b)
