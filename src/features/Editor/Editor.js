@@ -14,6 +14,8 @@ import Video from './Video/Video'
 import VideoOverlay from './VideoOverlay/VideoOverlay'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
 import MusicMenu from './MusicMenu/MusicMenu'
+import CrankingMenu from './CrankingMenu/CrankingMenu'
+import FiltersMenu from './FiltersMenu/FiltersMenu'
 import SpliceToolMenu from './SpliceToolMenu/SpliceToolMenu'
 import TextEditor from './TextEditor/TextEditor'
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner'
@@ -168,6 +170,8 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           {activeMenu === 'musicMenu' && <MusicMenu />}
+          {activeMenu === 'crankingMenu' && <CrankingMenu />}
+          {activeMenu === 'filtersMenu' && <FiltersMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
           {activeMenu === 'captionMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
           {activeMenu === 'cardMenu' && <TextEditor videoRef={videoRef} draft={draft} setDraft={setDraft} />}
