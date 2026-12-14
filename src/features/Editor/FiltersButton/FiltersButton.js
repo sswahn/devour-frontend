@@ -1,4 +1,4 @@
-import SlidersIcon from '../../../components/icons/SlidersIcon/SlidersIcon'
+import SlidersIcon from '../../../components/Icons/SlidersIcon/SlidersIcon'
 import styles from './FiltersButton.module.css'
 
 function FiltersButton({ openMenu }) {
