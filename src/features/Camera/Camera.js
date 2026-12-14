@@ -66,7 +66,7 @@ function Camera({ openEditor }) {
     closeOverlay() 
   }
 
-  const getCapabilities = () => {
+  const getPreferences = () => {
     // display dynamiccally. ex. torch, faceMode, etc.
     /*
       - capabilities: Determines which settings and values can be offered.
@@ -98,12 +98,12 @@ function Camera({ openEditor }) {
 
       One important detail: ideal and max are requests, not guarantees. Always read getSettings() afterward to see what was actually applied.
     */
-    
-    let capabilities = storage.local.get(config.storage.capabilities)
-    console.log('storage capabilities', capabilities)
-    capabilities = camera.getCapabilities(streamRef.current)
+
+ 
+    const capabilities = camera.getCapabilities(streamRef.current)
+    const settings = camera.getSettings(streamRef.current)
     console.log('camera capabilities', capabilities)
-    setCapabilities(capabilities)
+    console.log('camera settings', settings)
   }
 
   const toggleFacingMode = () => {
