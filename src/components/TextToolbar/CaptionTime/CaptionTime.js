@@ -146,7 +146,6 @@ function CaptionTime({ start, end, onChange, duration }) {
         onChange={handleOnChange}
         required={true} />
 
-        {/* consider a slider component */}
       <div>
         <label htmlFor="draftDuration">
           {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)} seconds`}
