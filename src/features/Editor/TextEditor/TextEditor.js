@@ -67,8 +67,9 @@ function TextEditor({ videoRef, draft, setDraft }) {
         ref={inputRef}
         id="text"
         type="text"
-        label={`Add a ${draft.type}`}
+        label={`Text`}
         value={draft.text}
+        placeholder="Welcome back to the studio"
         error={errors.text}
         onChange={updateDraft} />
       <TextToolbar 
