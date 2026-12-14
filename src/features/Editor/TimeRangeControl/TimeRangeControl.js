@@ -1,38 +1,13 @@
 import { useState } from 'react'
-import { toInteger, add, subtract } from '../../../utilities/math'
+import { add, subtract } from '../../../utilities/math'
+import { createIndividualSchema, createComparisonSchema } from './schema'
+import { validator } './validator'
 import Input from '../../../components/Input/Input'
 import styles from './TimeRangeControl.module.css'
 
 function TimeRangeControl({ start, end, onChange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
-
-  const individualSchema = {
-    start: {
-      required: true,
-      nonNegative: true,
-      pattern: TIME_PATTERN,
-      beforeDuration: duration,
-    },
-    end: {
-      required: true,
-      nonNegative: true,
-      pattern: TIME_PATTERN,
-      withinDuration: duration,
-    }
-  }
-
-  const createComparisonSchema = (start, end) => ({
-    start: {
-      beforeEnd: end,
-      minDuration: { otherValue: end, field: 'start', min: 1 }
-    },
-    end: {
-      afterStart: start,
-      minDuration: { otherValue: start, field: 'end', min: 1 }
-    }
-  })
-  
   
   const normalizeEvent = event => {
     const { id, value } = event.target
@@ -52,6 +27,7 @@ function TimeRangeControl({ start, end, onChange, duration }) {
     })
     const nextDraft = { ...draft, [field]: value }
     setDraft(nextDraft)
+    const individualSchema = createIndividualSchema(duration)
     const first = validator(value, field, individualSchema) 
     if (!first.isValid) {
       return setErrors(prev => ({ ...prev, [field]: first.message }))
