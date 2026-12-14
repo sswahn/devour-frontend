@@ -1,7 +1,7 @@
 import ClockIcon from '../../Icons/ClockIcon/ClockIcon'
-import styles from './CaptionTimeButton.module.css'
+import styles from './TimeRangeControlButton.module.css'
 
-function CaptionTimeButton({ activeDropdown, openDropdown }) {
+function TimeRangeControlButton({ activeDropdown, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -9,10 +9,10 @@ function CaptionTimeButton({ activeDropdown, openDropdown }) {
   }
   
   return (
-    <button id="captionTime" className={`${styles.captionTimeButton} ${activeDropdown === 'captionTime' ? styles.isActive : ''}`} onClick={onClick} type="button" arial-label="edit caption time">
+    <button id="timeRangeControlMenu" className={`${styles.timeRangeControlButton} ${activeDropdown === 'captionTime' ? styles.isActive : ''}`} onClick={onClick} type="button" arial-label="edit time range">
       <ClockIcon size={16} />
     </button>
   )
 }
 
-export default CaptionTimeButton
+export default TimeRangeControlButton
