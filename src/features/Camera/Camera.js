@@ -40,7 +40,7 @@ function Camera({ openEditor }) {
     } catch (error) {
       alert('Error accessing camera. Please try again.') // display error then close overlay or recover
       throw error
-      // closeCamera()
+      // stopCamera()
     }
   }
 
