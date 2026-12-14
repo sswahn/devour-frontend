@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toInteger, add, subtract } from '../../../utilities/math'
-import Input from '../../Input/Input'
+import Input from '../../../components/Input/Input'
 import styles from './TimeRangeControl.module.css'
 
 const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
