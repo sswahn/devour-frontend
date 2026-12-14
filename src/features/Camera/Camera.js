@@ -47,6 +47,7 @@ function Camera({ openEditor }) {
   const stopCamera = event => {
     if (streamRef.current) {
       camera.off(streamRef.current) 
+      videoRef.current.srcObject = null
       streamRef.current = null
     }
   }
