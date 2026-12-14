@@ -52,12 +52,12 @@ function Camera({ openEditor }) {
     }
   }
 
-  const closeCamera = () => {
+  const closeCamera = async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen()
+    }
     stopCamera()
     closeOverlay() 
-    if (document.fullscreenElement) {
-      document.exitFullscreen()
-    }
   }
 
   const getCapabilities = () => {
