@@ -4057,11 +4057,11 @@ const api = {
   session: '/api/v1/session'
 };
 const storage = {
-  capabilities: 'capabilities',
   composition: 'composition',
   draft: 'draft',
   footage: 'footage',
   photos: 'photos',
+  preferences: 'preferences',
   publisher: 'publisher',
   queue: 'queue',
   sidecars: 'sidecars'
@@ -7903,4 +7903,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.dbde8e29c72c5b5d7ef3.js.map
+//# sourceMappingURL=main.a6047208b35cd8ddf9aa.js.map
