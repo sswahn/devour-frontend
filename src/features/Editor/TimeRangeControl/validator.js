@@ -1,1 +1,25 @@
 
+const compare = (a, b) => {
+  const left = toInteger(a)
+  const right = toInteger(b)
+  return left === right ? 0 : left > right ? 1 : -1
+}
+
+const rules = {
+  required: value => value !== '',
+  nonNegative: value => Number(value) >= 0,
+  beforeDuration: (value, duration) => Number(value) < duration,
+  withinDuration: (value, duration) => Number(value) <= duration,
+  pattern: (value, pattern) => pattern.test(String(value)),
+  beforeEnd: (value, end) => Number(value) < end,
+  afterStart: (value, start) => Number(value) > start,
+  minDuration: (value, { otherValue, field, min }) =>
+    compare(field === 'start'
+      ? subtract(otherValue, value)
+      : subtract(value, otherValue),
+      min) >= 0
+  /*minDuration: (value, {otherValue, field, min}) => 
+    field === 'start' 
+      ? otherValue - Number(value) >= min 
+      : Number(value) - otherValue >= min */
+}
