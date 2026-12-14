@@ -25,3 +25,15 @@ const rules = {
       ? otherValue - Number(value) >= min 
       : Number(value) - otherValue >= min */
 }
+
+
+const errorMessages = {
+  required: () => 'This field is required.',
+  nonNegative: () => 'Must be a non-negative number.',
+  beforeDuration: () => 'Must begin before the video ends.',
+  withinDuration: () => 'Must not exceed the video duration.',
+  pattern: () => `Must be between 0 and 60 with up to two decimal places.`,
+  beforeEnd: () => 'Must be before caption end time.',
+  afterStart: () => 'Must be after caption start time.',
+  minDuration: ({ min }) => `Caption duration must be at least ${min} second.`
+}
