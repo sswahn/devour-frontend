@@ -1,17 +1,32 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import styles from './CrankingMenu.module.css'
 
 function CrankingMenu({ videoRef, draft }) {
+  const [speed, setSpeed] = useState(1)
   
   const onChange = event => {
     // playbackRate: 0.5 is 50% speed (slow motion)
     // range should be 0 to 2, where 1 is normal speed,
     // 0 to 1 is slow motion or underCranking,
     // and 1 to 2 is fast motion or overCranking
-    // this should be set this way during playback:
-    videoRef.current.playbackRate = event.target.value
-
+    setSpeed(event.target.value)
   }
+
+  const onTimeUpdate = event => {
+    // find the currentSegment based on start/end values and crank:
+    // Only update if the rate actually needs to change
+    if (videoRef.current.playbackRate !== speed) {
+      videoRef.current.playbackRate = speed
+    }
+  }
+
+  // Generally, when menus close video playback should restart. solves card issue. make that happen on all menu close buttons
+  // here we could make a new video (overlay similar to cardMenu) where we 
+  // take a segment of video based on the start/end time.
+  
+  useEffect(() => {
+    // need a timeupdate listener, to find the start/end point and begin cranking
+  }, [])
 
   return (
     <section className={styles.crankingMenu}>
