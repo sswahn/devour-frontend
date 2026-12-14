@@ -99,6 +99,13 @@ function Camera({ openEditor }) {
     setCapabilities(capabilities)
   }
 
+  const toggleFacingMode = () => {
+    if (mode === 'on') {
+      stopCamera()
+    }
+    setFacingMode(prev => prev === 'environment' ? 'user' : 'environment')
+  }
+
   const toggleLight = () => {
     setLight(prev => {
       const light = !prev
@@ -161,7 +168,7 @@ function Camera({ openEditor }) {
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
       <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
-      <FacingModeButton facingMode={facingMode} setFacingMode={setFacingMode} />
+      <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
       <LightButton light={light} toggleLight={toggleLight} />
       <MuteButton mute={mute} toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
