@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { add, subtract } from '../../../utilities/math'
 import { createIndividualSchema, createComparisonSchema } from './schema'
-import { validator } './validator'
+import { validator } from './validator'
 import Input from '../../../components/Input/Input'
 import styles from './TimeRangeControl.module.css'
 
