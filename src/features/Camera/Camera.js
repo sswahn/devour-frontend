@@ -162,8 +162,27 @@ function Camera({ openEditor }) {
   }, [])
 
   useEffect(() => {
-    storage.local.set(config.storage.capabilities, capabilities)
-  }, [capabilities])
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        stopCamera()
+      }
+    }
+    const handlePageHide = () => {
+      stopCamera()
+    }
+    // 1. Fires when switching tabs, minimizing the browser, or locking the phone
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    // 2. Fires reliably on iOS Safari when navigating away or entering bfcache
+    window.addEventListener('pagehide', handlePageHide)
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('pagehide', handlePageHide)
+    }
+  }, [])
+
+  useEffect(() => {
+    storage.local.set(config.storage.preferences, preferences)
+  }, [preferences])
   
   return (
     <section className={styles.camera}>
