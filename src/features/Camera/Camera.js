@@ -140,6 +140,7 @@ function Camera({ openEditor }) {
   }
 
   useEffect(() => {
+    // prevent initial
     stopCamera()
     startCamera()
   }, [facingMode])
