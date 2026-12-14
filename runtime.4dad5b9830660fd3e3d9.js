@@ -90,7 +90,7 @@
 /******/ 	
 /******/ 	/* webpack/runtime/get javascript chunk filename */
 /******/ 	// This function allow to reference async chunks
-/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + {"vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js":"910327b6cea80d4879bc","node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":"c4a99298ea17289bbfbf","node_modules_ffmpeg_ffmpeg_dist_esm_worker_js":"2ec3a2f9095ca610617f"}[chunkId] + ".js");
+/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + {"vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js":"910327b6cea80d4879bc","node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":"eda796bd09ac2f66779d","src_features_Publisher_Publisher_js":"7ce8f4a4f9942dd09d53","node_modules_ffmpeg_ffmpeg_dist_esm_worker_js":"2ec3a2f9095ca610617f"}[chunkId] + ".js");
 /******/ 	
 /******/ 	/* webpack/runtime/get mini-css chunk filename */
 /******/ 	// This function allow to reference async chunks
@@ -227,7 +227,7 @@
 /******/ 		};
 /******/ 		
 /******/ 		__webpack_require__.f.miniCss = (chunkId, promises) => {
-/******/ 			var cssChunks = {"node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":1};
+/******/ 			var cssChunks = {"node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":1,"src_features_Publisher_Publisher_js":1};
 /******/ 			if(installedCssChunks[chunkId]) promises.push(installedCssChunks[chunkId]);
 /******/ 			else if(installedCssChunks[chunkId] !== 0 && cssChunks[chunkId]) {
 /******/ 				promises.push(installedCssChunks[chunkId] = loadStylesheet(chunkId).then(() => {
@@ -340,4 +340,4 @@
 /******/ 	
 /******/ })()
 ;
-//# sourceMappingURL=runtime.ae312a183316b7fc6595.js.map
+//# sourceMappingURL=runtime.4dad5b9830660fd3e3d9.js.map

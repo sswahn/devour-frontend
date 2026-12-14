@@ -1,0 +1,60 @@
+/*!***********************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./src/features/Publisher/Publisher.module.css ***!
+  \***********************************************************************************************/
+/* Publisher Overlay */
+
+.qlaG5Gv1ORFLSpP42REH {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1px);
+  contain: content;
+  height: 100dvh;
+  inset: 0;
+  opacity: 1;
+  position: fixed;
+  transition: opacity 0.5s ease-out;
+  z-index: 150;
+}
+
+.qlaG5Gv1ORFLSpP42REH > div {
+  background-color: var(--surface-raised);
+  height: 100dvh;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overscroll-behavior-y: contain;
+  padding: 8px;
+  position: fixed;
+  touch-action: none;
+  z-index: 200;
+}
+
+.qlaG5Gv1ORFLSpP42REH textarea {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  color: var(--input-text);
+  font-size: var(--font-size);
+  height: 88px;
+  margin-bottom: 8px;
+  padding: 8px;
+  resize: none;
+  width: 100%;
+}
+
+.qlaG5Gv1ORFLSpP42REH form button {
+  align-items: center;
+  background: var(--button-bar-bg);
+  border: none;
+  border-radius: 10px;
+  color: var(--button-text);
+  display: flex;
+  font-weight: bold;
+  height: 44px;
+  justify-content: center;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+
+/*# sourceMappingURL=src_features_Publisher_Publisher_js.css.map*/
