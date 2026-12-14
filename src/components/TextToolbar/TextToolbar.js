@@ -43,7 +43,7 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
   
   return (
     <div className={styles.textToolbar}>
-      <CaptionTimeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
+      <TimeRangeControlButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
