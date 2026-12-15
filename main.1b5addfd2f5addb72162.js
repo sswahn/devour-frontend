@@ -4061,6 +4061,7 @@ const api = {
 const storage = {
   composition: 'composition',
   draft: 'draft',
+  facingMode: 'facingMode',
   footage: 'footage',
   photos: 'photos',
   preferences: 'preferences',
@@ -7905,4 +7906,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.f2c5ea0e25ec2b8e3b36.js.map
+//# sourceMappingURL=main.1b5addfd2f5addb72162.js.map
