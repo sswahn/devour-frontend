@@ -5458,11 +5458,7 @@ function LocationButton() {
   }
   return t0;
 }
-function _temp(event) {
-  if (!event.isTrusted) {
-    return;
-  }
-}
+function _temp(event) {}
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LocationButton);
 
 /***/ },
@@ -7927,4 +7923,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.709d50fd611d1436b86a.js.map
+//# sourceMappingURL=main.a96a4f8ee2c2c5905e3b.js.map
