@@ -18,7 +18,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
     return { field, value: newValue }
   }
 
-  const handleOnChange = event => {
+  const onChange = event => {
     const { field, value } = normalizeEvent(event)
     setErrors(prev => {
       const next = { ...prev }
@@ -63,7 +63,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         label="Start"
         value={draft.start}
         error={errors.start}
-        onChange={handleOnChange}
+        onChange={onChange}
         required={true} />
       <Input
         id="end"
@@ -73,7 +73,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         label="End"
         value={draft.end}
         error={errors.end}
-        onChange={handleOnChange}
+        onChange={onChange}
         required={true} />
 
       <div>
