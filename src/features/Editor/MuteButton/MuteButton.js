@@ -3,7 +3,7 @@ import VolumeHighIcon from '../../../components/Icons/VolumeHighIcon/VolumeHighI
 import VolumeXIcon from '../../../components/Icons/VolumeXIcon/VolumeXIcon'
 import styles from './MuteButton.module.css'
 
-function MuteButton({ videoRef }) {
+function MuteButton({ videoRef, isMute, toggleMute }) {
   const [mute, setMute] = useState(false)
 
   const toggleMute = event => {
