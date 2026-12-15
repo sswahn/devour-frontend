@@ -5449,7 +5449,7 @@ function LocationButton() {
       type: "button",
       "aria-label": "open location on map",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-        children: "Location"
+        children: "Map"
       })]
     });
     $[0] = t0;
@@ -7923,4 +7923,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.a96a4f8ee2c2c5905e3b.js.map
+//# sourceMappingURL=main.15b0cad3b663b0008978.js.map
