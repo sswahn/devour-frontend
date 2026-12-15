@@ -10,7 +10,7 @@ function TopNav({ videoRef, openCamera, isPaused, togglePause, isMuted, toggleMu
       <BackButton overlay={overlay.editor} close={openCamera} />
       <div>
         <PauseButton isPaused={isPaused} togglePause={togglePause} />
-        <MuteButton isMuted={isMuted} toggleIsMute={toggleIsMute} />
+        <MuteButton isMuted={isMuted} toggleMute={toggleMute} />
       </div>
     </nav>
   )
