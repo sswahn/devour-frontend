@@ -2791,7 +2791,6 @@ function Main() {
   if ($[5] !== data) {
     t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("main", {
       className: _Main_module_css__WEBPACK_IMPORTED_MODULE_6__["default"].main,
-      "aria-description": "When text is highlighted, it will automatically be read aloud.",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
         fallback: t3,
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(Feed, {
@@ -7924,4 +7923,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.968d5e3d6c8523dfd0ee.js.map
+//# sourceMappingURL=main.8819b6fa8addcdd63a25.js.map
