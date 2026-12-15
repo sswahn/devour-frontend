@@ -3218,8 +3218,8 @@ function SearchButton() {
       ref: buttonRef,
       onClick: onClick,
       type: "button",
-      "aria-label": "search",
       "aria-haspopup": "dialog",
+      "aria-label": "search",
       children: [t1, t2]
     });
     $[4] = onClick;
@@ -7912,4 +7912,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.0445efd303f1846e1f89.js.map
+//# sourceMappingURL=main.6cad085e921887381412.js.map
