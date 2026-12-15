@@ -1,25 +1,22 @@
-import { useState } from 'react'
 import VolumeHighIcon from '../../../components/Icons/VolumeHighIcon/VolumeHighIcon'
 import VolumeXIcon from '../../../components/Icons/VolumeXIcon/VolumeXIcon'
 import styles from './MuteButton.module.css'
 
-function MuteButton({ videoRef, isMute, toggleMute }) {
-  const [mute, setMute] = useState(false)
+function MuteButton({ isMute, toggleMute }) {
 
-  const toggleMute = event => {
+  const onClick = event => {
     navigator.vibrate?.(50)
-    videoRef.current.muted = !mute
-    setMute(prev => !prev) 
+    toggleMute()
   }
 
   return (
     <button 
       className={styles.muteButton} 
-      onClick={toggleMute} 
+      onClick={onClick} 
       type="button" 
-      aria-label={`${mute ? 'unmute' : 'mute'} video`} 
+      aria-label={`${isMute ? 'unmute' : 'mute'} video`} 
       aria-controls="video-editor">
-      {mute ? <VolumeXIcon /> : <VolumeHighIcon />}
+      {isMute ? <VolumeXIcon /> : <VolumeHighIcon />}
     </button>
   )
 }
