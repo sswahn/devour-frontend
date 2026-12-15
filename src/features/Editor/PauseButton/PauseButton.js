@@ -2,7 +2,7 @@ import PlayIcon from '../../../components/Icons/PlayIcon/PlayIcon'
 import PauseIcon from '../../../components/Icons/PauseIcon/PauseIcon'
 import styles from './PauseButton.module.css'
 
-function PauseButton({ videoRef, isPaused, togglePause }) {
+function PauseButton({ isPaused, togglePause }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
