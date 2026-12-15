@@ -1,5 +1,4 @@
 import { useState, useEffect } from  'react'
-import TimeRangeControlButton from './TimeRangeControlButton/TimeRangeControlButton'
 import BoldButton from './BoldButton/BoldButton'
 import ItalicButton from './ItalicButton/ItalicButton'
 import UnderlineButton from './UnderlineButton/UnderlineButton'
@@ -9,7 +8,6 @@ import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextAlignButton from './TextAlignButton/TextAlignButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
-import TimeRangeControl from '../../features/Editor/TimeRangeControl/TimeRangeControl'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import AlignText from './AlignText/AlignText'
@@ -17,7 +15,7 @@ import ColorPicker from '../ColorPicker/ColorPicker'
 import CartesianPlane from '../CartesianPlane/CartesianPlane'
 import styles from './TextToolbar.module.css'
 
-function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
+function TextToolbar({ style, setStyle }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const { color, backgroundColor, WebkitTextStrokeColor, WebkitTextStrokeWidth } = style ?? {}
 
@@ -43,7 +41,6 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
   
   return (
     <div className={styles.textToolbar}>
-      <TimeRangeControlButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
@@ -54,7 +51,6 @@ function TextToolbar({ style, setStyle, start, end, onChange, duration }) {
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'timeRangeControl' && <TimeRangeControl start={start} end={end} onChange={onChange} duration={duration} />}
           {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
