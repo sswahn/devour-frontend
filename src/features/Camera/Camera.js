@@ -20,7 +20,9 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
-  const [facingMode, setFacingMode] = useState('environment')
+  const [facingMode, setFacingMode] = useState(() => 
+    storage.local.get(config.storage.facingMode) ?? 'environment'
+  )
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null)
@@ -183,6 +185,10 @@ function Camera({ openEditor }) {
       window.removeEventListener('pagehide', onPageHide)
     }
   }, [onVisibilityChange, onPageHide])
+
+  useEffect(() => {
+    storage.local.set(config.storage.facingMode, facingMode)
+  }, [facingMode])
 
   useEffect(() => {
     storage.local.set(config.storage.preferences, preferences)
