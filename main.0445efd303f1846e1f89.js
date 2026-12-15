@@ -3181,7 +3181,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function SearchButton() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(5);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(6);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const {
     openOverlay
@@ -3199,29 +3199,35 @@ function SearchButton() {
   }
   const onClick = t0;
   let t1;
+  let t2;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_SearchIcon_SearchIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+      children: "Search"
+    });
     $[2] = t1;
+    $[3] = t2;
   } else {
     t1 = $[2];
+    t2 = $[3];
   }
-  let t2;
-  if ($[3] !== onClick) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+  let t3;
+  if ($[4] !== onClick) {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
       className: _SearchButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].searchButton,
       ref: buttonRef,
       onClick: onClick,
       type: "button",
       "aria-label": "search",
       "aria-haspopup": "dialog",
-      children: t1
+      children: [t1, t2]
     });
-    $[3] = onClick;
-    $[4] = t2;
+    $[4] = onClick;
+    $[5] = t3;
   } else {
-    t2 = $[4];
+    t3 = $[5];
   }
-  return t2;
+  return t3;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SearchButton);
 
@@ -7906,4 +7912,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.9590e5032d8f01f48e26.js.map
+//# sourceMappingURL=main.0445efd303f1846e1f89.js.map
