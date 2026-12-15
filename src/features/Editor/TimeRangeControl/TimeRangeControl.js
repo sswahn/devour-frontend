@@ -83,7 +83,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         <input 
           id="draftDuration"
           value={draftDuration}
-          onChange={handleOnChange} 
+          onChange={onChange} 
           type="range" 
           name="draftDuration" 
           min="1" 
