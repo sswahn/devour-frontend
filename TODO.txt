@@ -1,3 +1,6 @@
+
+icon buttons need text labels.
+
 Draggable expandable/contractible spot blur instances for privacy shielding. requires start/end like all overlays.
 
 
