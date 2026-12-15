@@ -26,6 +26,7 @@ function ShareButton({ isLongPress }) {
   return (
     <button className={styles.shareButton} onClick={onClick} type="button" aria-label="share this video">
       <ShareIcon />
+      <span>Share</span>
     </button>
   )
 }
