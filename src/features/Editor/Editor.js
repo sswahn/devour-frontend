@@ -183,7 +183,7 @@ function Editor({ openCamera, openPublisher }) {
     
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
-          <TimeRangeControl />
+          <TimeRangeControl start={start} end={end} onChange={onChange} duration={duration} />
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
