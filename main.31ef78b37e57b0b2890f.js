@@ -3101,7 +3101,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function ProfileButton() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(7);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(8);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const {
     session
@@ -3128,29 +3128,35 @@ function ProfileButton() {
   }
   const onClick = t0;
   let t1;
+  let t2;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_Icons_UserIcon_UserIcon__WEBPACK_IMPORTED_MODULE_6__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("span", {
+      children: "Profile"
+    });
     $[4] = t1;
+    $[5] = t2;
   } else {
     t1 = $[4];
+    t2 = $[5];
   }
-  let t2;
-  if ($[5] !== onClick) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
+  let t3;
+  if ($[6] !== onClick) {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("button", {
       className: _ProfileButton_module_css__WEBPACK_IMPORTED_MODULE_7__["default"].profileButton,
       ref: buttonRef,
       onClick: onClick,
       type: "button",
       "aria-label": "open profile",
       "aria-haspopup": "dialog",
-      children: t1
+      children: [t1, t2]
     });
-    $[5] = onClick;
-    $[6] = t2;
+    $[6] = onClick;
+    $[7] = t3;
   } else {
-    t2 = $[6];
+    t3 = $[7];
   }
-  return t2;
+  return t3;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProfileButton);
 
@@ -7912,4 +7918,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.6cad085e921887381412.js.map
+//# sourceMappingURL=main.31ef78b37e57b0b2890f.js.map
