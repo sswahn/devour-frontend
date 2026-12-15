@@ -2890,12 +2890,14 @@ function HomeButton() {
   const onClick = _temp;
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
       className: _HomeButton_module_css__WEBPACK_IMPORTED_MODULE_2__["default"].homeButton,
       onClick: onClick,
       type: "button",
       "aria-label": "scroll to top",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {})
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        children: "Home"
+      })]
     });
     $[0] = t0;
   } else {
@@ -7903,4 +7905,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.a6047208b35cd8ddf9aa.js.map
+//# sourceMappingURL=main.f2c5ea0e25ec2b8e3b36.js.map
