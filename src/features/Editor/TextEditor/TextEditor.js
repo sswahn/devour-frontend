@@ -1,12 +1,11 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
-import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
+import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import styles from './TextEditor.module.css'
 
 function TextEditor({ videoRef, draft, setDraft }) {
   const [errors, setErrors] = useState({})
-  const inputRef = useRef(null)
   
   const updateText = ({ target: { id, value } }) => {
     setDraft(prev => ({ 
@@ -50,14 +49,9 @@ function TextEditor({ videoRef, draft, setDraft }) {
     })
   }
 
-  useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
-
   return (
     <section className={styles.textEditor}>
       <Input 
-        ref={inputRef}
         id="text"
         type="text"
         label={`Text`}
