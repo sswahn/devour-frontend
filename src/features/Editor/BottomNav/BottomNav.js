@@ -8,11 +8,18 @@ import CaptionButton from '../CaptionButton/CaptionButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './BottomNav.module.css'
 
-function BottomNav() {
+function BottomNav({ openMenu, openPublisher }) {
 
   return (
     <nav className={styles.bottomNav} aria-label="video editor navigation">
-  
+      <MusicButton openMenu={openMenu} />
+      <SpotBlurButton openMenu={openMenu} />
+      <CrankingButton openMenu={openMenu} />
+      <FiltersButton openMenu={openMenu} />
+      <SpliceToolButton openMenu={openMenu} />
+      <CardButton openMenu={openMenu} />
+      <CaptionButton openMenu={openMenu} />
+      <NextButton openPublisher={openPublisher} />
     </nav>
   )
 }
