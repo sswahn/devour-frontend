@@ -770,16 +770,6 @@ its the element within as well, whose height and position need adjusting.
 /* Navigation Search Button */
 
 .iouS73xSycZpVOshef37 {
-/*  align-items: center; 
-  background: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  padding: 10px;
-  height: 44px;
-  width: 44px; */
   align-items: center; 
   background: none;
   border: none;
@@ -789,9 +779,9 @@ its the element within as well, whose height and position need adjusting.
   flex-direction: column;
   font-size: 12px;
   gap: 2px;
+  height: 44px;
   justify-content: center;
   padding: 10px;
-  height: 44px;
   width: 44px;
 }
 
