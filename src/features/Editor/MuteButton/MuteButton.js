@@ -2,7 +2,7 @@ import VolumeHighIcon from '../../../components/Icons/VolumeHighIcon/VolumeHighI
 import VolumeXIcon from '../../../components/Icons/VolumeXIcon/VolumeXIcon'
 import styles from './MuteButton.module.css'
 
-function MuteButton({ isMute, toggleMute }) {
+function MuteButton({ isMuted, toggleMute }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -14,9 +14,9 @@ function MuteButton({ isMute, toggleMute }) {
       className={styles.muteButton} 
       onClick={onClick} 
       type="button" 
-      aria-label={`${isMute ? 'unmute' : 'mute'} video`} 
+      aria-label={`${isMuted ? 'unmute' : 'mute'} video`} 
       aria-controls="video-editor">
-      {isMute ? <VolumeXIcon /> : <VolumeHighIcon />}
+      {isMuted ? <VolumeXIcon /> : <VolumeHighIcon />}
     </button>
   )
 }
