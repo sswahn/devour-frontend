@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import Input from '../../../components/Input/Input'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
@@ -6,6 +6,7 @@ import styles from './TextEditor.module.css'
 
 function TextEditor({ text, style, setDraft }) {
   const [errors, setErrors] = useState({})
+  const inputRef = useRef(null)
   
   const updateText = ({ target: { id, value } }) => {
     setDraft(prev => ({ 
@@ -52,6 +53,7 @@ function TextEditor({ text, style, setDraft }) {
   return (
     <section className={styles.textEditor}>
       <Input 
+        ref={inputRef}
         id="text"
         type="text"
         label={`Text`}
