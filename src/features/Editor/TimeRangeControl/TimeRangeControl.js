@@ -33,7 +33,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       return setErrors(prev => ({ ...prev, [field]: first.message }))
     }
     const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
-    const second = validate(value, field, comparisonSchema)
+    const second = validator(value, field, comparisonSchema)
     if (!second.isValid) {
       return setErrors(prev => ({ ...prev, [field]: second.message }))
     }
