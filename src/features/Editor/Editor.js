@@ -193,8 +193,8 @@ function Editor({ openCamera, openPublisher }) {
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
           {activeMenu === 'filtersMenu' && <FiltersMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
-          {activeMenu === 'captionMenu' && <TextEditor text={draft.text} setDraft={setDraft} />}
-          {activeMenu === 'cardMenu' && <TextEditor text={draft.text} setDraft={setDraft} />}
+          {activeMenu === 'captionMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
+          {activeMenu === 'cardMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
