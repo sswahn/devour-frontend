@@ -20,7 +20,7 @@ function LikeButton({ isDoubleTap, likedByUser = false }) {
   
   const onClick = event => {
     navigator.vibrate?.(50)
-    if (!event.isTrusted) {
+    if (event.isTrusted) {
       action()
     }
   }
