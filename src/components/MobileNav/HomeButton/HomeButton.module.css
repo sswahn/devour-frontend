@@ -13,4 +13,7 @@
   width: 44px;
 }
 
-
+.homeButton div {
+  font-size: 12px;
+  text-align: center;
+}
