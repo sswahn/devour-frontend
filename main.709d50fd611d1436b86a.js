@@ -5443,12 +5443,14 @@ function LocationButton() {
   const onClick = _temp;
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
       className: _LocationButton_module_css__WEBPACK_IMPORTED_MODULE_2__["default"].locationButton,
       onClick: onClick,
       type: "button",
       "aria-label": "open location on map",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {})
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+        children: "Location"
+      })]
     });
     $[0] = t0;
   } else {
@@ -7925,4 +7927,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.339a0b30a3a03d5524ea.js.map
+//# sourceMappingURL=main.709d50fd611d1436b86a.js.map
