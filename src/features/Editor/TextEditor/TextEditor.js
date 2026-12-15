@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
+import TimeRangeControl from '../TimeRangeControl/TimeRangeControl'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import Input from '../../../components/Input/Input'
 import styles from './TextEditor.module.css'
@@ -63,6 +64,7 @@ function TextEditor({ videoRef, draft, setDraft }) {
 
   return (
     <section className={styles.textEditor}>
+      <TimeRangeControl />
       <Input 
         ref={inputRef}
         id="text"
