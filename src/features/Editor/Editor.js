@@ -39,7 +39,7 @@ function Editor({ openCamera, openPublisher }) {
     segments: []
   })
   const [activeMenu, setActiveMenu] = useState(null)
-  const [isMute, setIsMute] = useState(false)
+  const [isMuted, setIsMuted] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
@@ -47,7 +47,7 @@ function Editor({ openCamera, openPublisher }) {
   const videoRef = useRef(null)
 
   const toggleMute = () => {
-    setIsMute(prev => {
+    setIsMuted(prev => {
       const mute = !prev
       videoRef.current.muted = mute
       return mute
@@ -210,7 +210,7 @@ function Editor({ openCamera, openPublisher }) {
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
-        <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} /> 
+        <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
