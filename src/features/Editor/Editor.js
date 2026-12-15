@@ -13,6 +13,7 @@ import SideNav from './SideNav/SideNav'
 import Video from './Video/Video'
 import VideoOverlay from './VideoOverlay/VideoOverlay'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
+import TimeRangeControl from '../TimeRangeControl/TimeRangeControl'
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpotBlurMenu from './SpotBlurMenu/SpotBlurMenu'
 import CrankingMenu from './CrankingMenu/CrankingMenu'
@@ -182,6 +183,7 @@ function Editor({ openCamera, openPublisher }) {
     
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
+          <TimeRangeControl />
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
