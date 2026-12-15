@@ -8,23 +8,16 @@ function TextEditor({ videoRef, draft, setDraft }) {
   const [errors, setErrors] = useState({})
   const inputRef = useRef(null)
   
-  const updateText = text => {
+  const updateText = ({ target: { id, value } }) => {
     setDraft(prev => ({ 
       ...prev,
-      text,
+      text: value,
       segments: updateSegmentsForTextChange(
         prev.text,
-        text,
+        value,
         prev.segments
       )
     }))
-  }
-
-  const updateDraft = ({ target: { id, value } }) => {
-    if (id === 'text') {
-      return updateText(value)
-    }
-    setDraft(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // this will only ever be start or end
   }
 
   // does selection need to be reset to default somewhere?
@@ -71,14 +64,8 @@ function TextEditor({ videoRef, draft, setDraft }) {
         value={draft.text}
         placeholder="Welcome back to the studio"
         error={errors.text}
-        onChange={updateDraft} />
-      <TextToolbar 
-        style={draft.style} 
-        setStyle={updateStyle} 
-        start={draft.start} 
-        end={draft.end} 
-        onChange={updateDraft} 
-        duration={videoRef.current?.duration} />
+        onChange={updateText} />
+      <TextToolbar style={draft.style} setStyle={updateStyle} />
     </section>
   )
 }
