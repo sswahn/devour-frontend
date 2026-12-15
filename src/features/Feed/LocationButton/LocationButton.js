@@ -13,6 +13,7 @@ function LocationButton() {
   return (
     <button className={styles.locationButton} onClick={onClick} type="button" aria-label="open location on map">
       <LocationIcon />
+      <span>Location</span>
     </button>
   )
 }
