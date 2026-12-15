@@ -4,7 +4,7 @@ import Input from '../../../components/Input/Input'
 import TextToolbar from '../../../components/TextToolbar/TextToolbar'
 import styles from './TextEditor.module.css'
 
-function TextEditor({ videoRef, draft, setDraft }) {
+function TextEditor({ text, style, setDraft }) {
   const [errors, setErrors] = useState({})
   
   const updateText = ({ target: { id, value } }) => {
@@ -55,11 +55,11 @@ function TextEditor({ videoRef, draft, setDraft }) {
         id="text"
         type="text"
         label={`Text`}
-        value={draft.text}
+        value={text}
         placeholder="Welcome back to the studio"
         error={errors.text}
         onChange={updateText} />
-      <TextToolbar style={draft.style} setStyle={updateStyle} />
+      <TextToolbar style={style} setStyle={updateStyle} />
     </section>
   )
 }
