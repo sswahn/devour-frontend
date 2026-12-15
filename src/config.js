@@ -25,6 +25,7 @@ export const api = {
 export const storage = {
   composition: 'composition',
   draft: 'draft',
+  facingMode: 'facingMode',
   footage: 'footage',
   photos: 'photos',
   preferences: 'preferences',
