@@ -18,13 +18,13 @@
 }
 
 .notificationsButton div {
-  background-color: darkorange;
+  background-color: red;
   border: 2px solid var(--black);
   border-radius: 50%;
   height: 10px;
   /* left: 14px; */
   right: 8px;
   position: absolute;
-  top: 4px;
+  top: 2px;
   width: 10px;
 }
