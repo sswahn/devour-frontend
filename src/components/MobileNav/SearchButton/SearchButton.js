@@ -19,8 +19,8 @@ function SearchButton() {
       ref={buttonRef} 
       onClick={onClick} 
       type="button" 
-      aria-label="search" 
-      aria-haspopup="dialog">
+      aria-haspopup="dialog"
+      aria-label="search">
       <SearchIcon />  
       <span>Search</span>
     </button>
