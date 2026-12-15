@@ -44,7 +44,7 @@ function Camera({ openEditor }) {
       streamRef.current = stream
       videoRef.current.srcObject = stream
     } catch (error) {
-      alert('Error accessing camera. Please try again.') // display error then close overlay or recover
+      console.error('Error accessing camera. Please try again.') // display error then close overlay or recover
       throw error
       // stopCamera()
     }
