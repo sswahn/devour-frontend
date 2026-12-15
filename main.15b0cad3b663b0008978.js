@@ -5338,9 +5338,7 @@ function LikeButton(t0) {
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = event => {
       navigator.vibrate?.(50);
-      if (event.isTrusted) {
-        action();
-      }
+      action();
     };
     $[3] = t4;
   } else {
@@ -7925,4 +7923,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.f82452ebade78f16e61c.js.map
+//# sourceMappingURL=main.15b0cad3b663b0008978.js.map
