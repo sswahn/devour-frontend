@@ -12,7 +12,7 @@ function NotificationsButton() {
     navigator.vibrate?.(50)
     openOverlay(overlay.notifications, buttonRef.current)
   }
-  
+  // dot will need a state
   return (
     <button 
       className={styles.notificationsButton} 
