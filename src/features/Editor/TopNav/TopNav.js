@@ -9,7 +9,7 @@ function TopNav({ videoRef, openCamera, isPaused, togglePause }) {
     <nav className={styles.topNav}>
       <BackButton overlay={overlay.editor} close={openCamera} />
       <div>
-        <PauseButton videoRef={videoRef} isPaused={isPaused} togglePause={togglePause} />
+        <PauseButton isPaused={isPaused} togglePause={togglePause} />
         <MuteButton videoRef={videoRef} />
       </div>
     </nav>
