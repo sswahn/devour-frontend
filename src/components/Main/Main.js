@@ -36,7 +36,7 @@ function Main() {
   }, [])
   
   return (
-    <main className={styles.main} aria-description="When text is highlighted, it will automatically be read aloud.">
+    <main className={styles.main}>
     
       {/* <SlideShow data={suggestions} /> */}
 
