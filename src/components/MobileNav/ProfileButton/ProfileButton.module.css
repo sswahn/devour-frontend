@@ -7,8 +7,11 @@
   border-radius: 50%;
   cursor: pointer;
   display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 2px;
+  height: 44px;
   justify-content: center;
   padding: 10px;
-  height: 44px;
   width: 44px;
 }
