@@ -39,11 +39,20 @@ function Editor({ openCamera, openPublisher }) {
     segments: []
   })
   const [activeMenu, setActiveMenu] = useState(null)
+  const [isMute, setIsMute] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
   const menuRef = useRef(null)
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
+
+  const toggleMute = () => {
+    setIsMute(prev => {
+      const mute = !prev
+      videoRef.current.muted = mute
+      return mute
+    }) 
+  }
 
   const pauseVideo = () => {
     videoRef.current.pause()
@@ -61,8 +70,11 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const togglePause = () => {
-    isPaused ? videoRef.current.play() : videoRef.current.pause()
-    setIsPaused(prev => !prev) 
+    setIsPaused(prev => {
+      const paused = !prev
+      paused ? videoRef.current.play() : videoRef.current.pause()
+      return paused
+    }) 
   }
   
   const commitDraft = () => {
@@ -198,7 +210,7 @@ function Editor({ openCamera, openPublisher }) {
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
-        <TopNav videoRef={videoRef} openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} /> 
+        <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} /> 
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
