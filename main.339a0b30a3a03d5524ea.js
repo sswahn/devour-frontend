@@ -5606,12 +5606,14 @@ function ShareButton(t0) {
   ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
       className: _ShareButton_module_css__WEBPACK_IMPORTED_MODULE_3__["default"].shareButton,
       onClick: onClick,
       type: "button",
       "aria-label": "share this video",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_2__["default"], {})
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        children: "Share"
+      })]
     });
     $[3] = t3;
   } else {
@@ -7923,4 +7925,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.8819b6fa8addcdd63a25.js.map
+//# sourceMappingURL=main.339a0b30a3a03d5524ea.js.map
