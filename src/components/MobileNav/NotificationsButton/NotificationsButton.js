@@ -22,6 +22,7 @@ function NotificationsButton() {
       aria-label="open notifications" 
       aria-haspopup="dialog">
       <BellIcon />
+      <span>Inbox</span>
       <div role="status" aria-label="notification indicator" aria-hidden="false"></div>
     </button>
   )
