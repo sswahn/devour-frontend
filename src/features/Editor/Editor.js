@@ -187,6 +187,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [draft])
 
   return (
+    <>
     <figure className={styles.editor}>
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
@@ -215,6 +216,8 @@ function Editor({ openCamera, openPublisher }) {
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
     </figure>
+    <BottomNav openMenu={openMenu} openPublisher={openPublisher} />
+    </>
   )
 }
 
