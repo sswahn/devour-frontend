@@ -5,7 +5,7 @@ import { validator } from './validator'
 import Input from '../../../components/Input/Input'
 import styles from './TimeRangeControl.module.css'
 
-function TimeRangeControl({ start, end, onChange, duration }) {
+function TimeRangeControl({ start, end, setTimeRange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
   
@@ -37,7 +37,7 @@ function TimeRangeControl({ start, end, onChange, duration }) {
     if (!second.isValid) {
       return setErrors(prev => ({ ...prev, [field]: second.message }))
     }
-    onChange({ target: { id: field, value } })
+    setTimeRange({ target: { id: field, value } })
   }
   
   const formatDecimal = value => {
