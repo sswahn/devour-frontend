@@ -3018,7 +3018,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function NotificationsButton() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(6);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(7);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const {
     openOverlay
@@ -3037,36 +3037,42 @@ function NotificationsButton() {
   const onClick = t0;
   let t1;
   let t2;
+  let t3;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_BellIcon_BellIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+      children: "Inbox"
+    });
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
       role: "status",
       "aria-label": "notification indicator",
       "aria-hidden": "false"
     });
     $[2] = t1;
     $[3] = t2;
+    $[4] = t3;
   } else {
     t1 = $[2];
     t2 = $[3];
+    t3 = $[4];
   }
-  let t3;
-  if ($[4] !== onClick) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
+  let t4;
+  if ($[5] !== onClick) {
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
       className: _NotificationsButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].notificationsButton,
       ref: buttonRef,
       onClick: onClick,
       type: "button",
       "aria-label": "open notifications",
       "aria-haspopup": "dialog",
-      children: [t1, t2]
+      children: [t1, t2, t3]
     });
-    $[4] = onClick;
-    $[5] = t3;
+    $[5] = onClick;
+    $[6] = t4;
   } else {
-    t3 = $[5];
+    t4 = $[6];
   }
-  return t3;
+  return t4;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (NotificationsButton);
 
@@ -7918,4 +7924,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.31ef78b37e57b0b2890f.js.map
+//# sourceMappingURL=main.ccab9b9448bdbb6013fc.js.map
