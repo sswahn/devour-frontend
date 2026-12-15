@@ -26,7 +26,8 @@ function ProfileButton() {
       type="button" 
       aria-label="open profile" 
       aria-haspopup="dialog">
-      <UserIcon />  
+      <UserIcon /> 
+      <span>Profile</span>
     </button>
   )
 }
