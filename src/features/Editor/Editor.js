@@ -133,6 +133,10 @@ function Editor({ openCamera, openPublisher }) {
       segments: []
     })
   }
+
+  const setTimeRange = ({ target: { id, value } }) => {
+    setDraft(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // start/end
+  }
     
   const openMenu = id => {
     pauseVideo()
@@ -180,10 +184,10 @@ function Editor({ openCamera, openPublisher }) {
         To make a consistent UI, consider keeping it visiable in all menus 
         (as opposed to hiding it in a dropdown, like in Text Editor / Text Toolbar).
       */}
-    
+
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
-          <TimeRangeControl start={start} end={end} onChange={onChange} duration={duration} />
+          <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current.duration} />
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
