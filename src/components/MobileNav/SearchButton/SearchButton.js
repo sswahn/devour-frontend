@@ -22,6 +22,7 @@ function SearchButton() {
       aria-label="search" 
       aria-haspopup="dialog">
       <SearchIcon />  
+      <span>Search</span>
     </button>
   )
 }
