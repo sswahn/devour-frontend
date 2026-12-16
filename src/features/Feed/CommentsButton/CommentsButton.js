@@ -1,21 +1,23 @@
 import { useRef } from 'react'
 import { overlay } from '../../../config'
 import useOverlay from '../../../hooks/useOverlay'
+import Button from '../../Button/Button'
 import MessageIcon from '../../../components/Icons/MessageIcon/MessageIcon'
-import styles from './CommentsButton.module.css'
+
+const count = 5
 
 function CommentsButton({ openComments }) {
-  const buttonRef = useRef(null)
+  const buttonRef = useRef(null) // using overlay?
   
   const onClick = event => {
-    navigator.vibrate?.(50)
     openComments()
   }
   
   return (
-    <button className={styles.commentsButton} onClick={onClick} ref={buttonRef} type="button" aria-label="leave a comment">
+    <Button ref={buttonRef} onClick={onClick} aria-label="Comment">
       <MessageIcon />
-    </button>
+      <span>{count}</span>
+    </Button>
   )
 }
 
