@@ -17,11 +17,14 @@ function LikeButton({ isDoubleTap, likedByUser = false }) {
 
   const makeRequest = useDebounce(async () => {
     try {
+      setLoading(true)
       // server.post(api, request)
       console.log('posting like.')
     } catch (error) {
       alert('Error liking.')
       throw error
+    } finally {
+      setLoading(false)
     }
   }, 500)
   
