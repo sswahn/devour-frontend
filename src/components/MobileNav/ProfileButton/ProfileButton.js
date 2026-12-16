@@ -18,10 +18,10 @@ function ProfileButton() {
   }
   
   return (
-    <button ref={buttonRef} onClick={onClick} aria-haspopup="dialog">
+    <Button ref={buttonRef} onClick={onClick} aria-haspopup="dialog">
       <UserIcon /> 
       <span>Profile</span>
-    </button>
+    </Button>
   )
 }
 
