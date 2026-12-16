@@ -175,7 +175,7 @@ function Editor({ openCamera, openPublisher }) {
     }
   }
 
-  useEffect(() => {
+  useEffect(() => { // will be using a submit button
     document.addEventListener('click', offClickToClose)
     return () => {
       document.removeEventListener('click', offClickToClose)
@@ -186,6 +186,7 @@ function Editor({ openCamera, openPublisher }) {
     storage.local.set(draft.type, draft)
   }, [draft])
 
+  // move figure, this is a section
   return (
     <>
     <figure className={styles.editor}>
@@ -215,8 +216,8 @@ function Editor({ openCamera, openPublisher }) {
         <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
         <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
+      <BottomNav openMenu={openMenu} openPublisher={openPublisher} />
     </figure>
-    <BottomNav openMenu={openMenu} openPublisher={openPublisher} />
     </>
   )
 }
