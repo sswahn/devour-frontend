@@ -16,6 +16,7 @@ function DashboardButton() {
   return (
     <button className={styles.dashboardButton} onClick={onClick} ref={buttonRef} type="button" aria-label="open dashboard">
       <LineChartIcon />
+      <span>Insights</span>
     </button>
   )
 }
