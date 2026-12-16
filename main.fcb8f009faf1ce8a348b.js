@@ -2974,7 +2974,6 @@ function HomeButton() {
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
       onClick: onClick,
-      "aria-label": "scroll to top",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
         children: "Home"
       })]
@@ -8003,4 +8002,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.37aa6d256c44a09f3974.js.map
+//# sourceMappingURL=main.fcb8f009faf1ce8a348b.js.map
