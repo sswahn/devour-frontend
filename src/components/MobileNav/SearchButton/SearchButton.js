@@ -1,29 +1,22 @@
 import { useRef } from 'react'
 import { overlay } from '../../../config'
 import useOverlay from '../../../hooks/useOverlay'
+import Button from '../../Button/Button'
 import SearchIcon from '../../Icons/SearchIcon/SearchIcon'
-import styles from './SearchButton.module.css'
 
 function SearchButton() {
   const buttonRef = useRef(null)
   const { openOverlay } = useOverlay()
   
   const onClick = event => {
-    navigator.vibrate?.(50)
     openOverlay(overlay.search, buttonRef.current)
   }
   
   return (
-    <button 
-      className={styles.searchButton} 
-      ref={buttonRef} 
-      onClick={onClick} 
-      type="button" 
-      aria-haspopup="dialog"
-      aria-label="search">
+    <Button ref={buttonRef} onClick={onClick} aria-haspopup="dialog">
       <SearchIcon />  
       <span>Search</span>
-    </button>
+    </Button>
   )
 }
 
