@@ -3146,8 +3146,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _hooks_useSession__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useSession */ 288);
 /* harmony import */ var _hooks_useProfile__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../hooks/useProfile */ 901);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _Icons_UserIcon_UserIcon__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../Icons/UserIcon/UserIcon */ 4735);
-/* harmony import */ var _ProfileButton_module_css__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./ProfileButton.module.css */ 6161);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _Icons_UserIcon_UserIcon__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../Icons/UserIcon/UserIcon */ 4735);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -3173,7 +3173,6 @@ function ProfileButton() {
   let t0;
   if ($[0] !== openOverlay || $[1] !== session.username || $[2] !== setUserProfile) {
     t0 = event => {
-      navigator.vibrate?.(50);
       setUserProfile(session.username);
       openOverlay(_config__WEBPACK_IMPORTED_MODULE_2__.overlay.profile, buttonRef.current);
     };
@@ -3188,7 +3187,7 @@ function ProfileButton() {
   let t1;
   let t2;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_Icons_UserIcon_UserIcon__WEBPACK_IMPORTED_MODULE_6__["default"], {});
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_Icons_UserIcon_UserIcon__WEBPACK_IMPORTED_MODULE_7__["default"], {});
     t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("span", {
       children: "Profile"
     });
@@ -3201,11 +3200,8 @@ function ProfileButton() {
   let t3;
   if ($[6] !== onClick) {
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("button", {
-      className: _ProfileButton_module_css__WEBPACK_IMPORTED_MODULE_7__["default"].profileButton,
       ref: buttonRef,
       onClick: onClick,
-      type: "button",
-      "aria-label": "open profile",
       "aria-haspopup": "dialog",
       children: [t1, t2]
     });
@@ -7698,21 +7694,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 6161
-/*!*************************************************************************!*\
-  !*** ./src/components/MobileNav/ProfileButton/ProfileButton.module.css ***!
-  \*************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"profileButton":"vYH84xE9dFALX47vYg5q"});
-
-/***/ },
-
 /***/ 454
 /*!*******************************************************************!*\
   !*** ./src/components/SlideShow/NextButton/NextButton.module.css ***!
@@ -7957,4 +7938,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.2478ace33c8ffda2f3ef.js.map
+//# sourceMappingURL=main.a0fbccbb0077c19fe3c0.js.map
