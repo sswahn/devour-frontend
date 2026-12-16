@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
+import Button from '../../../components/Button/Button'
 import ShareIcon from '../../../components/Icons/ShareIcon/ShareIcon'
-import styles from './ShareButton.module.css'
 
 function ShareButton({ isLongPress }) {
 
   const onClick = event => {
-    navigator.vibrate?.(50)
     // check navigator.canShare(file) to verify file sharing support 
     navigator.share({
       title: 'post.title',
@@ -24,10 +23,10 @@ function ShareButton({ isLongPress }) {
   }, [isLongPress])
   
   return (
-    <button className={styles.shareButton} onClick={onClick} type="button" aria-label="share this video">
+    <Button onClick={onClick}>
       <ShareIcon />
       <span>Share</span>
-    </button>
+    </Button>
   )
 }
 
