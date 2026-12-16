@@ -5749,7 +5749,7 @@ function SideNav(t0) {
   let t5;
   if ($[7] !== t1 || $[8] !== t2 || $[9] !== t3) {
     t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("nav", {
-      className: `sideNav ${_SideNav_module_css__WEBPACK_IMPORTED_MODULE_6__["default"].sideNav}`,
+      className: _SideNav_module_css__WEBPACK_IMPORTED_MODULE_6__["default"].sideNav,
       "aria-label": "video actions",
       children: [t1, t2, t3, t4]
     });
@@ -7937,4 +7937,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.6504089ca87ffc1cf2c7.js.map
+//# sourceMappingURL=main.b2027bed55c469beb995.js.map
