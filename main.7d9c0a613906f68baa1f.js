@@ -280,6 +280,89 @@ function Avatar(t0) {
 
 /***/ },
 
+/***/ 6702
+/*!*****************************************!*\
+  !*** ./src/components/Button/Button.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
+/* harmony import */ var _Button_module_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Button.module.css */ 4627);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+
+
+
+function Button(t0) {
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(14);
+  let children;
+  let onClick;
+  let props;
+  let t1;
+  let t2;
+  if ($[0] !== t0) {
+    ({
+      className: t1,
+      type: t2,
+      onClick,
+      children,
+      ...props
+    } = t0);
+    $[0] = t0;
+    $[1] = children;
+    $[2] = onClick;
+    $[3] = props;
+    $[4] = t1;
+    $[5] = t2;
+  } else {
+    children = $[1];
+    onClick = $[2];
+    props = $[3];
+    t1 = $[4];
+    t2 = $[5];
+  }
+  const className = t1 === undefined ? "" : t1;
+  const type = t2 === undefined ? "button" : t2;
+  let t3;
+  if ($[6] !== onClick) {
+    t3 = event => {
+      navigator.vibrate?.(50);
+      onClick();
+    };
+    $[6] = onClick;
+    $[7] = t3;
+  } else {
+    t3 = $[7];
+  }
+  const handleOnClick = t3;
+  const t4 = `${_Button_module_css__WEBPACK_IMPORTED_MODULE_1__["default"].button} ${className}`;
+  let t5;
+  if ($[8] !== children || $[9] !== handleOnClick || $[10] !== props || $[11] !== t4 || $[12] !== type) {
+    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+      className: t4,
+      onClick: handleOnClick,
+      type: type,
+      ...props,
+      children: children
+    });
+    $[8] = children;
+    $[9] = handleOnClick;
+    $[10] = props;
+    $[11] = t4;
+    $[12] = type;
+    $[13] = t5;
+  } else {
+    t5 = $[13];
+  }
+  return t5;
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Button);
+
+/***/ },
+
 /***/ 1760
 /*!***************************************************!*\
   !*** ./src/components/CloseButton/CloseButton.js ***!
@@ -2878,8 +2961,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
 /* harmony import */ var _Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Icons/HomeIcon/HomeIcon */ 4263);
-/* harmony import */ var _HomeButton_module_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HomeButton.module.css */ 4269);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _HomeButton_module_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HomeButton.module.css */ 4269);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+
 
 
 
@@ -2889,12 +2974,10 @@ function HomeButton() {
   const onClick = _temp;
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
-      className: _HomeButton_module_css__WEBPACK_IMPORTED_MODULE_2__["default"].homeButton,
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
       onClick: onClick,
-      type: "button",
       "aria-label": "scroll to top",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
         children: "Home"
       })]
     });
@@ -2905,7 +2988,6 @@ function HomeButton() {
   return t0;
 }
 function _temp(event) {
-  navigator.vibrate?.(50);
   window.scrollTo({
     behavior: "smooth",
     top: 0
@@ -7424,6 +7506,21 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ 4627
+/*!*************************************************!*\
+  !*** ./src/components/Button/Button.module.css ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+// extracted by mini-css-extract-plugin
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"button":"AisLsJaE_AWnIhDlnTUV"});
+
+/***/ },
+
 /***/ 1445
 /*!***********************************************************!*\
   !*** ./src/components/CloseButton/CloseButton.module.css ***!
@@ -7923,4 +8020,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.15b0cad3b663b0008978.js.map
+//# sourceMappingURL=main.7d9c0a613906f68baa1f.js.map
