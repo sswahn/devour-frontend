@@ -1,25 +1,36 @@
 import { useState, useEffect } from 'react'
+import useDebounce from '../../hooks/useDebounce'
 import server from '../../../utilities/server'
+import Button from '../../components/Button/Button'
 import HeartIconFill from '../../../components/Icons/HeartIcon/HeartIconFill' 
 import HeartIconStroke from '../../../components/Icons/HeartIcon/HeartIconStroke' 
-import styles from './LikeButton.module.css'
+
+const likeCount = 12
 
 function LikeButton({ isDoubleTap, likedByUser = false }) {
   const [liked, setLiked] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false) // eventually this will make a request
 
   const init = () => {
     setLiked(likedByUser)
   }
+
+  const makeRequest = useDebounce(async () => {
+    try {
+      // server.post(api, request)
+      console.log('posting like.')
+    } catch (error) {
+      alert('Error liking.')
+      throw error
+    }
+  }, 500)
   
-  const action = async () => {
+  const action = () => {
     setLiked(prev => !prev)
-    // dounce request to update stored like state
-    
+    makeRequest()
   }
   
   const onClick = event => {
-    navigator.vibrate?.(50)
     action()
   }
 
@@ -34,9 +45,10 @@ function LikeButton({ isDoubleTap, likedByUser = false }) {
   }, [likedByUser])
   
   return (
-    <button className={styles.likeButton} onClick={onClick} disabled={loading} type="button" aria-label="like this" aria-pressed={liked}>
+    <Button onClick={onClick} disabled={loading} aria-label="Like" aria-pressed={liked}>
       {liked ? <HeartIconFill /> : <HeartIconStroke />}
-    </button>
+      <span>{likeCount}</span>
+    </Button>
   )
 }
 
