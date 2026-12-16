@@ -13,7 +13,7 @@ function SideNav({
   openComments
 }) {
   return (
-    <nav className={`sideNav ${styles.sideNav}`} aria-label="video actions">
+    <nav className={styles.sideNav} aria-label="video actions">
       <LikeButton isDoubleTap={isDoubleTap} />
       <CommentsButton openComments={openComments} />
       <ShareButton isLongPress={isLongPress} />
