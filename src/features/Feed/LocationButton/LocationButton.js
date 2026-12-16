@@ -1,5 +1,5 @@
+import Button from '../../../components/Button/Button'
 import LocationIcon from '../../../components/Icons/LocationIcon/LocationIcon'
-import styles from './LocationButton.module.css'
 
 function LocationButton() {
 
@@ -8,10 +8,10 @@ function LocationButton() {
   }
   
   return (
-    <button className={styles.locationButton} onClick={onClick} type="button" aria-label="open location on map">
+    <Button onClick={onClick}>
       <LocationIcon />
       <span>Map</span>
-    </button>
+    </Button>
   )
 }
 
