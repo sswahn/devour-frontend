@@ -2962,9 +2962,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
 /* harmony import */ var _Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Icons/HomeIcon/HomeIcon */ 4263);
 /* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Button/Button */ 6702);
-/* harmony import */ var _HomeButton_module_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HomeButton.module.css */ 4269);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
-
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
 
@@ -2974,10 +2972,10 @@ function HomeButton() {
   const onClick = _temp;
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
       onClick: onClick,
       "aria-label": "scroll to top",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Icons_HomeIcon_HomeIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
         children: "Home"
       })]
     });
@@ -7701,21 +7699,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 4269
-/*!*******************************************************************!*\
-  !*** ./src/components/MobileNav/HomeButton/HomeButton.module.css ***!
-  \*******************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"homeButton":"y95ixwKpz9zik3aNbQQn"});
-
-/***/ },
-
 /***/ 5945
 /*!*******************************************************!*\
   !*** ./src/components/MobileNav/MobileNav.module.css ***!
@@ -8020,4 +8003,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.7d9c0a613906f68baa1f.js.map
+//# sourceMappingURL=main.37aa6d256c44a09f3974.js.map
