@@ -1,6 +1,6 @@
 import FacingModeButton from '../FacingModeButton/FacingModeButton'
 import LightButton from '../LightButton/LightButton'
-import MuteNutton from '../MuteNutton/MuteNutton'
+import MuteButton from '../MuteButton/MuteButton'
 import RecordButton from '../RecordButton/RecordButton'
 import CameraTypeButton from '../CameraTypeButton/CameraTypeButton'
 import styles from './BottomNav.module.css'
