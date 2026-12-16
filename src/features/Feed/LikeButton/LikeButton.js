@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import useDebounce from '../../hooks/useDebounce'
+import useDebounce from '../../../hooks/useDebounce'
 import server from '../../../utilities/server'
 import Button from '../../../components/Button/Button'
 import HeartIconFill from '../../../components/Icons/HeartIcon/HeartIconFill' 
