@@ -21,6 +21,7 @@ function LikeButton({ isDoubleTap, likedByUser = false }) {
       // server.post(api, request)
       console.log('posting like.')
     } catch (error) {
+      // combine this in error handler to handle display to user and throw to global handler
       alert('Error liking.')
       throw error
     } finally {
