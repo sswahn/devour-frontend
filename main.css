@@ -772,27 +772,6 @@ its the element within as well, whose height and position need adjusting.
 }
 
 /*!*****************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/MobileNav/SearchButton/SearchButton.module.css ***!
-  \*****************************************************************************************************************/
-/* Navigation Search Button */
-
-.iouS73xSycZpVOshef37 {
-  align-items: center; 
-  background: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  gap: 2px;
-  height: 44px;
-  justify-content: center;
-  padding: 10px;
-  width: 44px;
-}
-
-/*!*****************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/MobileNav/CreateButton/CreateButton.module.css ***!
   \*****************************************************************************************************************/
 /* Navigation Create Button */

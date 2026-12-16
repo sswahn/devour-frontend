@@ -3234,8 +3234,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
 /* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../config */ 5474);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _Icons_SearchIcon_SearchIcon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Icons/SearchIcon/SearchIcon */ 4801);
-/* harmony import */ var _SearchButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./SearchButton.module.css */ 1919);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _Icons_SearchIcon_SearchIcon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Icons/SearchIcon/SearchIcon */ 4801);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -3253,7 +3253,6 @@ function SearchButton() {
   let t0;
   if ($[0] !== openOverlay) {
     t0 = event => {
-      navigator.vibrate?.(50);
       openOverlay(_config__WEBPACK_IMPORTED_MODULE_2__.overlay.search, buttonRef.current);
     };
     $[0] = openOverlay;
@@ -3265,7 +3264,7 @@ function SearchButton() {
   let t1;
   let t2;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_SearchIcon_SearchIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_SearchIcon_SearchIcon__WEBPACK_IMPORTED_MODULE_5__["default"], {});
     t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
       children: "Search"
     });
@@ -3277,13 +3276,10 @@ function SearchButton() {
   }
   let t3;
   if ($[4] !== onClick) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
-      className: _SearchButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].searchButton,
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
       ref: buttonRef,
       onClick: onClick,
-      type: "button",
       "aria-haspopup": "dialog",
-      "aria-label": "search",
       children: [t1, t2]
     });
     $[4] = onClick;
@@ -7717,21 +7713,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 1919
-/*!***********************************************************************!*\
-  !*** ./src/components/MobileNav/SearchButton/SearchButton.module.css ***!
-  \***********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"searchButton":"iouS73xSycZpVOshef37"});
-
-/***/ },
-
 /***/ 454
 /*!*******************************************************************!*\
   !*** ./src/components/SlideShow/NextButton/NextButton.module.css ***!
@@ -7976,4 +7957,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.027e48f7bf8b28cb9e9e.js.map
+//# sourceMappingURL=main.2478ace33c8ffda2f3ef.js.map
