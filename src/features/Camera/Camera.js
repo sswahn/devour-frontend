@@ -205,6 +205,19 @@ function Camera({ openEditor }) {
       <ViewPort videoRef={videoRef} />
       <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
       {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
+       <BottomNav
+         facingMode={facingMode} 
+         light={light} 
+         mute={mute} 
+         cameraType={cameraType} 
+         mode={mode} 
+         streamRef={streamRef} 
+         isExpired={isExpired}
+         toggleFacingMode={toggleFacingMode}
+         toggleLight={toggleLight}
+         toggleMute={toggleMute}
+         setMode={setMode} 
+       />
     </section>
   )
 }
