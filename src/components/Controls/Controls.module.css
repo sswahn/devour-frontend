@@ -1,1 +1,17 @@
+/* Controls Navigation Dock */
 
+.controls {
+  align-items: center;
+  background-color: var(--surface-raised);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  bottom: 0;
+  display: flex;
+  height: 64px;
+  justify-content: space-evenly;
+  left: 0;
+  opacity: 1;
+  position: fixed;
+  right: 0;
+  z-index: 100;
+}
