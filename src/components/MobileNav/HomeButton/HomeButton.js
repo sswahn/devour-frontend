@@ -1,6 +1,5 @@
 import HomeIcon from '../../Icons/HomeIcon/HomeIcon'
 import Button from '../../Button/Button'
-import styles from './HomeButton.module.css'
 
 function HomeButton() {
 
