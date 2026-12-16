@@ -4776,8 +4776,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
 /* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../config */ 5474);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _components_Icons_MessageIcon_MessageIcon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/Icons/MessageIcon/MessageIcon */ 6721);
-/* harmony import */ var _CommentsButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CommentsButton.module.css */ 9011);
+/* harmony import */ var _components_Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/Button/Button */ 6702);
+/* harmony import */ var _components_Icons_MessageIcon_MessageIcon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/Icons/MessageIcon/MessageIcon */ 6721);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -4786,8 +4786,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+const count = 5;
 function CommentsButton(t0) {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(5);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(6);
   const {
     openComments
   } = t0;
@@ -4795,7 +4796,6 @@ function CommentsButton(t0) {
   let t1;
   if ($[0] !== openComments) {
     t1 = event => {
-      navigator.vibrate?.(50);
       openComments();
     };
     $[0] = openComments;
@@ -4805,28 +4805,32 @@ function CommentsButton(t0) {
   }
   const onClick = t1;
   let t2;
+  let t3;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_MessageIcon_MessageIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_MessageIcon_MessageIcon__WEBPACK_IMPORTED_MODULE_5__["default"], {});
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+      children: count
+    });
     $[2] = t2;
+    $[3] = t3;
   } else {
     t2 = $[2];
+    t3 = $[3];
   }
-  let t3;
-  if ($[3] !== onClick) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-      className: _CommentsButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].commentsButton,
-      onClick: onClick,
+  let t4;
+  if ($[4] !== onClick) {
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_components_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
       ref: buttonRef,
-      type: "button",
-      "aria-label": "leave a comment",
-      children: t2
+      onClick: onClick,
+      "aria-label": "Comment",
+      children: [t2, t3]
     });
-    $[3] = onClick;
-    $[4] = t3;
+    $[4] = onClick;
+    $[5] = t4;
   } else {
-    t3 = $[4];
+    t4 = $[5];
   }
-  return t3;
+  return t4;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CommentsButton);
 
@@ -5334,12 +5338,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ 6540);
+/* harmony import */ var _hooks_useDebounce__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../hooks/useDebounce */ 1217);
 /* harmony import */ var _utilities_server__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utilities/server */ 8754);
-/* harmony import */ var _components_Icons_HeartIcon_HeartIconFill__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/Icons/HeartIcon/HeartIconFill */ 4536);
-/* harmony import */ var _components_Icons_HeartIcon_HeartIconStroke__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/Icons/HeartIcon/HeartIconStroke */ 3621);
-/* harmony import */ var _LikeButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./LikeButton.module.css */ 6765);
+/* harmony import */ var _components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/Button/Button */ 6702);
+/* harmony import */ var _components_Icons_HeartIcon_HeartIconFill__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/Icons/HeartIcon/HeartIconFill */ 4536);
+/* harmony import */ var _components_Icons_HeartIcon_HeartIconStroke__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/Icons/HeartIcon/HeartIconStroke */ 3621);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -5348,117 +5352,54 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-function LikeButton(t0) {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(18);
-  const {
-    isDoubleTap,
-    likedByUser: t1
-  } = t0;
-  const likedByUser = t1 === undefined ? false : t1;
-  const [liked, setLiked] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
-  const [loading] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
-  let t2;
-  if ($[0] !== likedByUser) {
-    t2 = () => {
-      setLiked(likedByUser);
-    };
-    $[0] = likedByUser;
-    $[1] = t2;
-  } else {
-    t2 = $[1];
-  }
-  const init = t2;
-  let t3;
-  if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t3 = async () => {
-      setLiked(_temp);
-    };
-    $[2] = t3;
-  } else {
-    t3 = $[2];
-  }
-  const action = t3;
-  let t4;
-  if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t4 = event => {
-      navigator.vibrate?.(50);
+const likeCount = 12;
+function LikeButton({
+  isDoubleTap,
+  likedByUser = false
+}) {
+  const [liked, setLiked] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [loading, setLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false); // eventually this will make a request
+
+  const init = () => {
+    setLiked(likedByUser);
+  };
+  const makeRequest = (0,_hooks_useDebounce__WEBPACK_IMPORTED_MODULE_1__["default"])(async () => {
+    try {
+      setLoading(true);
+      // server.post(api, request)
+      console.log('posting like.');
+    } catch (error) {
+      // combine this in error handler to handle display to user and throw to global handler
+      alert('Error liking.');
+      throw error;
+    } finally {
+      setLoading(false);
+    }
+  }, 500);
+  const action = () => {
+    setLiked(prev => !prev);
+    makeRequest();
+  };
+  const onClick = event => {
+    action();
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!liked) {
       action();
-    };
-    $[3] = t4;
-  } else {
-    t4 = $[3];
-  }
-  const onClick = t4;
-  let t5;
-  if ($[4] !== liked) {
-    t5 = () => {
-      if (!liked) {
-        action();
-      }
-    };
-    $[4] = liked;
-    $[5] = t5;
-  } else {
-    t5 = $[5];
-  }
-  let t6;
-  if ($[6] !== isDoubleTap) {
-    t6 = [isDoubleTap];
-    $[6] = isDoubleTap;
-    $[7] = t6;
-  } else {
-    t6 = $[7];
-  }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t5, t6);
-  let t7;
-  if ($[8] !== init) {
-    t7 = () => {
-      init();
-    };
-    $[8] = init;
-    $[9] = t7;
-  } else {
-    t7 = $[9];
-  }
-  let t8;
-  if ($[10] !== likedByUser) {
-    t8 = [likedByUser];
-    $[10] = likedByUser;
-    $[11] = t8;
-  } else {
-    t8 = $[11];
-  }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t7, t8);
-  let t9;
-  if ($[12] !== liked) {
-    t9 = liked ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_HeartIcon_HeartIconFill__WEBPACK_IMPORTED_MODULE_3__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_HeartIcon_HeartIconStroke__WEBPACK_IMPORTED_MODULE_4__["default"], {});
-    $[12] = liked;
-    $[13] = t9;
-  } else {
-    t9 = $[13];
-  }
-  let t10;
-  if ($[14] !== liked || $[15] !== loading || $[16] !== t9) {
-    t10 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-      className: _LikeButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].likeButton,
-      onClick: onClick,
-      disabled: loading,
-      type: "button",
-      "aria-label": "like this",
-      "aria-pressed": liked,
-      children: t9
-    });
-    $[14] = liked;
-    $[15] = loading;
-    $[16] = t9;
-    $[17] = t10;
-  } else {
-    t10 = $[17];
-  }
-  return t10;
-}
-function _temp(prev) {
-  return !prev;
+    }
+  }, [isDoubleTap]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    init();
+  }, [likedByUser]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    onClick: onClick,
+    disabled: loading,
+    "aria-label": "Like",
+    "aria-pressed": liked,
+    children: [liked ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_HeartIcon_HeartIconFill__WEBPACK_IMPORTED_MODULE_4__["default"], {}) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_Icons_HeartIcon_HeartIconStroke__WEBPACK_IMPORTED_MODULE_5__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+      children: likeCount
+    })]
+  });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LikeButton);
 
@@ -5475,8 +5416,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
-/* harmony import */ var _components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../components/Icons/LocationIcon/LocationIcon */ 4183);
-/* harmony import */ var _LocationButton_module_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./LocationButton.module.css */ 5449);
+/* harmony import */ var _components_Button_Button__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../components/Button/Button */ 6702);
+/* harmony import */ var _components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../components/Icons/LocationIcon/LocationIcon */ 4183);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -5487,12 +5428,9 @@ function LocationButton() {
   const onClick = _temp;
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
-      className: _LocationButton_module_css__WEBPACK_IMPORTED_MODULE_2__["default"].locationButton,
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_components_Button_Button__WEBPACK_IMPORTED_MODULE_1__["default"], {
       onClick: onClick,
-      type: "button",
-      "aria-label": "open location on map",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components_Icons_LocationIcon_LocationIcon__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
         children: "Map"
       })]
     });
@@ -5615,8 +5553,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
-/* harmony import */ var _components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../components/Icons/ShareIcon/ShareIcon */ 2637);
-/* harmony import */ var _ShareButton_module_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ShareButton.module.css */ 9849);
+/* harmony import */ var _components_Button_Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../components/Button/Button */ 6702);
+/* harmony import */ var _components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/Icons/ShareIcon/ShareIcon */ 2637);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -5648,12 +5586,9 @@ function ShareButton(t0) {
   ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
-      className: _ShareButton_module_css__WEBPACK_IMPORTED_MODULE_3__["default"].shareButton,
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_components_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
       onClick: onClick,
-      type: "button",
-      "aria-label": "share this video",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_Icons_ShareIcon_ShareIcon__WEBPACK_IMPORTED_MODULE_3__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
         children: "Share"
       })]
     });
@@ -5664,7 +5599,6 @@ function ShareButton(t0) {
   return t3;
 }
 function _temp(event) {
-  navigator.vibrate?.(50);
   navigator.share({
     title: "post.title",
     text: "post.location",
@@ -7783,21 +7717,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 9011
-/*!********************************************************************!*\
-  !*** ./src/features/Feed/CommentsButton/CommentsButton.module.css ***!
-  \********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"commentsButton":"u93giZHNw1r8XONVVjuT"});
-
-/***/ },
-
 /***/ 3988
 /*!*******************************************!*\
   !*** ./src/features/Feed/Feed.module.css ***!
@@ -7840,51 +7759,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 // extracted by mini-css-extract-plugin
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"fullscreenButton":"gwFM11KfM2Zh3vK3llzI"});
-
-/***/ },
-
-/***/ 6765
-/*!************************************************************!*\
-  !*** ./src/features/Feed/LikeButton/LikeButton.module.css ***!
-  \************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"likeButton":"tPgn6_d8EcB9qbtXe5Ke"});
-
-/***/ },
-
-/***/ 5449
-/*!********************************************************************!*\
-  !*** ./src/features/Feed/LocationButton/LocationButton.module.css ***!
-  \********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"locationButton":"XX3tiDHS9iPMFdtJCXrv"});
-
-/***/ },
-
-/***/ 9849
-/*!**************************************************************!*\
-  !*** ./src/features/Feed/ShareButton/ShareButton.module.css ***!
-  \**************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"shareButton":"QyOWKukTcDhXHdC6M19r"});
 
 /***/ },
 
@@ -7937,4 +7811,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.b2027bed55c469beb995.js.map
+//# sourceMappingURL=main.a787cbeb41ce62118754.js.map
