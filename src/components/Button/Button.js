@@ -6,7 +6,7 @@ function Button({ id, className = '', label, icon, onClick }) {
     <button id={id} className={`button ${className}`} onClick={onClick}>
       {icon}
       <span>{label}</span>
-    </Button>
+    </button>
   )
 }
 
