@@ -808,28 +808,14 @@ its the element within as well, whose height and position need adjusting.
 /* Navigation Notifications Button */
 
 .jyDxw9Gc_5ANGYSwwcqw {
-  align-items: center; 
-  background: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  gap: 2px;
-  height: 44px;
-  justify-content: center;
-  padding: 10px;
   position: relative;
-  width: 44px;
 }
 
 .jyDxw9Gc_5ANGYSwwcqw div {
   background-color: darkorange;
-  border: 2px solid var(--black);
+  border: 2px solid var(--black); /* is this necessary? */
   border-radius: 50%;
   height: 10px;
-  /* left: 14px; */
   right: 8px;
   position: absolute;
   top: 2px;
