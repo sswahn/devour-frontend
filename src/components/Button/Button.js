@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import styles from './Button.module.css'
 
-function Button({ id = '', className = '', type = 'button', onClick,  children,  {...rest} }) {
+function Button({ className = '', type = 'button', onClick,  children,  ...props }) {
 
   const handleOnClick = event => {
     navigator.vibrate?.(50)
@@ -9,7 +8,7 @@ function Button({ id = '', className = '', type = 'button', onClick,  children, 
   }
 
   return (
-    <button id={id} className={`${styles.button} ${className}`} onClick={handleOnClick} type={type} {...rest}>
+    <button className={`${styles.button} ${className}`} onClick={handleOnClick} type={type} {...props}>
       {children}
     </button>
   )
