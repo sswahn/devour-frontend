@@ -1,10 +1,10 @@
 import HomeIcon from '../../Icons/HomeIcon/HomeIcon'
+import Button from '../../Button/Button'
 import styles from './HomeButton.module.css'
 
 function HomeButton() {
 
   const onClick = event => {
-    navigator.vibrate?.(50)
     window.scrollTo({
       behavior: 'smooth',
       top: 0
@@ -12,10 +12,10 @@ function HomeButton() {
   }
   
   return (
-    <button className={styles.homeButton} onClick={onClick} type="button" aria-label="scroll to top">
+    <Button onClick={onClick} aria-label="scroll to top">
       <HomeIcon />
       <span>Home</span>
-    </button>
+    </Button>
   )
 }
 
