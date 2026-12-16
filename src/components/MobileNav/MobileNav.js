@@ -7,15 +7,15 @@ import styles from './MobileNav.module.css'
 
 function MobileNav() {
   return (
-    <nav className={styles.navigation} aria-label="main navigation">
-      <div>
+    <section className={styles.navigation}>
+      <nav aria-label="Main">
         <HomeButton />  
         <SearchButton />
         <CreateButton />
         <NotificationsButton />
         <ProfileButton />
-      </div>
-    </nav>
+      </nav>
+    </section>
   )
 }
 
