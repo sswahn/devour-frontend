@@ -11,7 +11,7 @@ import styles from './BottomNav.module.css'
 function BottomNav({ openMenu, openPublisher }) {
 
   return (
-    <nav className={styles.bottomNav} aria-label="video editor navigation">
+    <nav className={styles.bottomNav} aria-label="Editor">
       <MusicButton openMenu={openMenu} />
       <SpotBlurButton openMenu={openMenu} />
       <CrankingButton openMenu={openMenu} />
