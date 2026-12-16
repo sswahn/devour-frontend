@@ -46,24 +46,6 @@ dialog::backdrop {
   top: 8px;
 }
 
-/*!********************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/Header/DashboardButton/DashboardButton.module.css ***!
-  \********************************************************************************************************************/
-/* Open User Dashboard Button */
-
-.MI9YuuDMLrrY7RC1z4G1 {
-  align-items: center; 
-  background: none;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  cursor: pointer;
-  padding: 10px;
-  height: 44px;
-  width: 44px;
-}
-
 /*!*******************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/Button/Button.module.css ***!
   \*******************************************************************************************/

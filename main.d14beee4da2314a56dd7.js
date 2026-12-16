@@ -1132,8 +1132,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
 /* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../config */ 5474);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _Icons_LineChartIcon_LineChartIcon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Icons/LineChartIcon/LineChartIcon */ 9201);
-/* harmony import */ var _DashboardButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./DashboardButton.module.css */ 8957);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _Icons_LineChartIcon_LineChartIcon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Icons/LineChartIcon/LineChartIcon */ 9201);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
@@ -1151,7 +1151,6 @@ function DashboardButton() {
   let t0;
   if ($[0] !== openOverlay) {
     t0 = event => {
-      navigator.vibrate?.(50);
       openOverlay(_config__WEBPACK_IMPORTED_MODULE_2__.overlay.dashboard, buttonRef.current);
     };
     $[0] = openOverlay;
@@ -1163,7 +1162,7 @@ function DashboardButton() {
   let t1;
   let t2;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_LineChartIcon_LineChartIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_LineChartIcon_LineChartIcon__WEBPACK_IMPORTED_MODULE_5__["default"], {});
     t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
       children: "Insights"
     });
@@ -1175,12 +1174,9 @@ function DashboardButton() {
   }
   let t3;
   if ($[4] !== onClick) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
-      className: _DashboardButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].dashboardButton,
-      onClick: onClick,
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
       ref: buttonRef,
-      type: "button",
-      "aria-label": "open dashboard",
+      onClick: onClick,
       children: [t1, t2]
     });
     $[4] = onClick;
@@ -7513,21 +7509,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
-/***/ 8957
-/*!**************************************************************************!*\
-  !*** ./src/components/Header/DashboardButton/DashboardButton.module.css ***!
-  \**************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-// extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"dashboardButton":"MI9YuuDMLrrY7RC1z4G1"});
-
-/***/ },
-
 /***/ 4329
 /*!*************************************************!*\
   !*** ./src/components/Header/Header.module.css ***!
@@ -7817,4 +7798,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.3ca301cb702098c5f108.js.map
+//# sourceMappingURL=main.d14beee4da2314a56dd7.js.map
