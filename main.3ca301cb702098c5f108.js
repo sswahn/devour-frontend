@@ -1143,7 +1143,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function DashboardButton() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(5);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(6);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const {
     openOverlay
@@ -1161,28 +1161,34 @@ function DashboardButton() {
   }
   const onClick = t0;
   let t1;
+  let t2;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_LineChartIcon_LineChartIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+      children: "Insights"
+    });
     $[2] = t1;
+    $[3] = t2;
   } else {
     t1 = $[2];
+    t2 = $[3];
   }
-  let t2;
-  if ($[3] !== onClick) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
+  let t3;
+  if ($[4] !== onClick) {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
       className: _DashboardButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].dashboardButton,
       onClick: onClick,
       ref: buttonRef,
       type: "button",
       "aria-label": "open dashboard",
-      children: t1
+      children: [t1, t2]
     });
-    $[3] = onClick;
-    $[4] = t2;
+    $[4] = onClick;
+    $[5] = t3;
   } else {
-    t2 = $[4];
+    t3 = $[5];
   }
-  return t2;
+  return t3;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DashboardButton);
 
@@ -7811,4 +7817,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.a787cbeb41ce62118754.js.map
+//# sourceMappingURL=main.3ca301cb702098c5f108.js.map
