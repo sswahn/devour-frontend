@@ -3059,9 +3059,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
 /* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../config */ 5474);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _Icons_BellIcon_BellIcon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Icons/BellIcon/BellIcon */ 3059);
-/* harmony import */ var _NotificationsButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./NotificationsButton.module.css */ 905);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _Icons_BellIcon_BellIcon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Icons/BellIcon/BellIcon */ 3059);
+/* harmony import */ var _NotificationsButton_module_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./NotificationsButton.module.css */ 905);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+
 
 
 
@@ -3078,7 +3080,6 @@ function NotificationsButton() {
   let t0;
   if ($[0] !== openOverlay) {
     t0 = event => {
-      navigator.vibrate?.(50);
       openOverlay(_config__WEBPACK_IMPORTED_MODULE_2__.overlay.notifications, buttonRef.current);
     };
     $[0] = openOverlay;
@@ -3091,11 +3092,11 @@ function NotificationsButton() {
   let t2;
   let t3;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_BellIcon_BellIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Icons_BellIcon_BellIcon__WEBPACK_IMPORTED_MODULE_5__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
       children: "Inbox"
     });
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
       role: "status",
       "aria-label": "notification indicator",
       "aria-hidden": "false"
@@ -3110,12 +3111,10 @@ function NotificationsButton() {
   }
   let t4;
   if ($[5] !== onClick) {
-    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
-      className: _NotificationsButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].notificationsButton,
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
       ref: buttonRef,
+      className: _NotificationsButton_module_css__WEBPACK_IMPORTED_MODULE_6__["default"].notificationsButton,
       onClick: onClick,
-      type: "button",
-      "aria-label": "open notifications",
       "aria-haspopup": "dialog",
       children: [t1, t2, t3]
     });
@@ -7938,4 +7937,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.c269c022562fda2c31a9.js.map
+//# sourceMappingURL=main.6504089ca87ffc1cf2c7.js.map
