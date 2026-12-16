@@ -3005,19 +3005,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/compiler-runtime */ 6522);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
-/* harmony import */ var _hooks_useFullscreen__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../hooks/useFullscreen */ 227);
-/* harmony import */ var _hooks_useScrollEffect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../hooks/useScrollEffect */ 9522);
-/* harmony import */ var _HomeButton_HomeButton__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./HomeButton/HomeButton */ 4264);
-/* harmony import */ var _SearchButton_SearchButton__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./SearchButton/SearchButton */ 650);
-/* harmony import */ var _CreateButton_CreateButton__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./CreateButton/CreateButton */ 9878);
-/* harmony import */ var _NotificationsButton_NotificationsButton__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./NotificationsButton/NotificationsButton */ 2096);
-/* harmony import */ var _ProfileButton_ProfileButton__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./ProfileButton/ProfileButton */ 192);
-/* harmony import */ var _MobileNav_module_css__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./MobileNav.module.css */ 5945);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
-
-
-
+/* harmony import */ var _HomeButton_HomeButton__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HomeButton/HomeButton */ 4264);
+/* harmony import */ var _SearchButton_SearchButton__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SearchButton/SearchButton */ 650);
+/* harmony import */ var _CreateButton_CreateButton__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CreateButton/CreateButton */ 9878);
+/* harmony import */ var _NotificationsButton_NotificationsButton__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./NotificationsButton/NotificationsButton */ 2096);
+/* harmony import */ var _ProfileButton_ProfileButton__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ProfileButton/ProfileButton */ 192);
+/* harmony import */ var _MobileNav_module_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./MobileNav.module.css */ 5945);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
 
@@ -3027,45 +3021,21 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function MobileNav() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(4);
-  const {
-    isFullscreen
-  } = (0,_hooks_useFullscreen__WEBPACK_IMPORTED_MODULE_2__["default"])();
-  (0,_hooks_useScrollEffect__WEBPACK_IMPORTED_MODULE_3__["default"])();
-  const navRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(1);
   let t0;
-  if ($[0] !== isFullscreen) {
-    t0 = () => {
-      if (!isFullscreen) {}
-    };
-    $[0] = isFullscreen;
-    $[1] = t0;
-  } else {
-    t0 = $[1];
-  }
-  let t1;
-  if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = [];
-    $[2] = t1;
-  } else {
-    t1 = $[2];
-  }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
-  let t2;
-  if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("nav", {
-      ref: navRef,
-      className: _MobileNav_module_css__WEBPACK_IMPORTED_MODULE_9__["default"].navigation,
-      "aria-label": "primary navigation",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_HomeButton_HomeButton__WEBPACK_IMPORTED_MODULE_4__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_SearchButton_SearchButton__WEBPACK_IMPORTED_MODULE_5__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_CreateButton_CreateButton__WEBPACK_IMPORTED_MODULE_6__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_NotificationsButton_NotificationsButton__WEBPACK_IMPORTED_MODULE_7__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_ProfileButton_ProfileButton__WEBPACK_IMPORTED_MODULE_8__["default"], {})]
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t0 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("nav", {
+      className: _MobileNav_module_css__WEBPACK_IMPORTED_MODULE_6__["default"].navigation,
+      "aria-label": "main navigation",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_HomeButton_HomeButton__WEBPACK_IMPORTED_MODULE_1__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_SearchButton_SearchButton__WEBPACK_IMPORTED_MODULE_2__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_CreateButton_CreateButton__WEBPACK_IMPORTED_MODULE_3__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_NotificationsButton_NotificationsButton__WEBPACK_IMPORTED_MODULE_4__["default"], {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_ProfileButton_ProfileButton__WEBPACK_IMPORTED_MODULE_5__["default"], {})]
       })
     });
-    $[3] = t2;
+    $[0] = t0;
   } else {
-    t2 = $[3];
+    t0 = $[0];
   }
-  return t2;
+  return t0;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MobileNav);
 
@@ -8002,4 +7972,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.fcb8f009faf1ce8a348b.js.map
+//# sourceMappingURL=main.a2e529c365c7bf5002a9.js.map
