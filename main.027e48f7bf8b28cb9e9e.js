@@ -1310,9 +1310,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ 6540);
 /* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../config */ 5474);
 /* harmony import */ var _hooks_useOverlay__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../hooks/useOverlay */ 1124);
-/* harmony import */ var _Icons_RightToBracketIcon_RightToBracketIcon__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Icons/RightToBracketIcon/RightToBracketIcon */ 7355);
-/* harmony import */ var _LoginButton_module_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./LoginButton.module.css */ 2977);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+/* harmony import */ var _Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Button/Button */ 6702);
+/* harmony import */ var _Icons_RightToBracketIcon_RightToBracketIcon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Icons/RightToBracketIcon/RightToBracketIcon */ 7355);
+/* harmony import */ var _LoginButton_module_css__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./LoginButton.module.css */ 2977);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
+
 
 
 
@@ -1321,7 +1323,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function LoginButton() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(5);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(6);
   const buttonRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   const {
     openOverlay
@@ -1329,7 +1331,6 @@ function LoginButton() {
   let t0;
   if ($[0] !== openOverlay) {
     t0 = event => {
-      navigator.vibrate?.(50);
       openOverlay(_config__WEBPACK_IMPORTED_MODULE_2__.overlay.login, buttonRef.current);
     };
     $[0] = openOverlay;
@@ -1339,28 +1340,31 @@ function LoginButton() {
   }
   const onClick = t0;
   let t1;
+  let t2;
   if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Icons_RightToBracketIcon_RightToBracketIcon__WEBPACK_IMPORTED_MODULE_4__["default"], {});
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Icons_RightToBracketIcon_RightToBracketIcon__WEBPACK_IMPORTED_MODULE_5__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
+      children: "Login"
+    });
     $[2] = t1;
+    $[3] = t2;
   } else {
     t1 = $[2];
+    t2 = $[3];
   }
-  let t2;
-  if ($[3] !== onClick) {
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
-      className: _LoginButton_module_css__WEBPACK_IMPORTED_MODULE_5__["default"].loginButton,
+  let t3;
+  if ($[4] !== onClick) {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
       ref: buttonRef,
       onClick: onClick,
-      type: "button",
-      "aria-label": "sign in",
-      children: t1
+      children: [t1, t2]
     });
-    $[3] = onClick;
-    $[4] = t2;
+    $[4] = onClick;
+    $[5] = t3;
   } else {
-    t2 = $[4];
+    t3 = $[5];
   }
-  return t2;
+  return t3;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LoginButton);
 
@@ -7972,4 +7976,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.88160b81093b07e335a3.js.map
+//# sourceMappingURL=main.027e48f7bf8b28cb9e9e.js.map
