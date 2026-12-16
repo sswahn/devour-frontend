@@ -11,7 +11,7 @@ function HomeButton() {
   }
   
   return (
-    <Button onClick={onClick} aria-label="scroll to top">
+    <Button onClick={onClick}>
       <HomeIcon />
       <span>Home</span>
     </Button>
