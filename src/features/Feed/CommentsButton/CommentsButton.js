@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { overlay } from '../../../config'
 import useOverlay from '../../../hooks/useOverlay'
-import Button from '../../Button/Button'
+import Button from '../../../components/Button/Button'
 import MessageIcon from '../../../components/Icons/MessageIcon/MessageIcon'
 
 const count = 5
