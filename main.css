@@ -476,7 +476,7 @@ dialog::backdrop {
 /* Feed Node Side Nav */
 
 .e2IegedGqgKHDJ9K5GKq {
-  bottom: 8px;
+  bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
