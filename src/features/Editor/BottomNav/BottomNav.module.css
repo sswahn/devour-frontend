@@ -16,7 +16,7 @@
   z-index: 100;
 }
 
-.bottomNav > div {
+.bottomNav nav {
   align-items: center;
   display: flex;
   justify-content: space-between;
