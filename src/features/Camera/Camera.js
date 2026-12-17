@@ -17,12 +17,12 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
-  const [facingMode, setFacingMode] = useState(() => 
-    storage.local.get(config.storage.facingMode) ?? 'environment'
-  )
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [activeOverlay, setActiveOverlay] = useState(null)
+  const [facingMode, setFacingMode] = useState(() => 
+    storage.local.get(config.storage.facingMode) ?? 'environment'
+  )
   const [preferences, setPreferences] = useState(() => 
     storage.local.get(config.storage.preferences) ?? {}
   )
