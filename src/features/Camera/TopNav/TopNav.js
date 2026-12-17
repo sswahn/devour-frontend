@@ -12,7 +12,7 @@ function TopNav({ closeCamera, mode, facingMode, setIsExpired, toggleFacingMode,
   
   const dropdown = [
     { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
-    { icon: facingMode ? <MobileIcon /> : <MobileScreenButtonIcon />, text: 'Settings', method: () => toggleFacingMode() },
+    { icon: facingMode === 'environment' ? <MobileScreenButtonIcon /> : <MobileIcon />, text: 'Settings', method: () => toggleFacingMode() },
   ]
   
   return (
