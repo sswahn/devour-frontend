@@ -9,7 +9,7 @@ function FacingModeButton({ facingMode, toggleFacingMode }) {
   }
   
   return (
-    <Button onClick={onClick} aria-label={facingMode === 'environment' ? 'front' : 'back'}>
+    <Button onClick={onClick}>
       {facingMode === 'environment' ? <MobileScreenButtonIcon /> : <MobileIcon />}
       <span>Mode</span>
     </Button>
