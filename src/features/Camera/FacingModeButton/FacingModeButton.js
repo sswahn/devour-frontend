@@ -1,18 +1,19 @@
+import Button from '../../../components/Button/Button'
 import MobileScreenButtonIcon from '../../../components/icons/MobileScreenButtonIcon/MobileScreenButtonIcon'
 import MobileIcon from '../../../components/icons/MobileIcon/MobileIcon'
 import styles from './FacingModeButton.module.css'
 
 function FacingModeButton({ facingMode, toggleFacingMode }) {
 
-  const onClick = event => {    
-    navigator.vibrate?.(50)
+  const onClick = event => { 
     toggleFacingMode()
   }
   
   return (
-    <button className={styles.facingModeButton} onClick={onClick} type="button" aria-label={`use the ${facingMode === 'environment' ? 'front' : 'back'} camera`}>
+    <Button onClick={onClick} aria-label={`${facingMode === 'environment' ? 'front' : 'back'} camera`}>
       {facingMode === 'environment' ? <MobileScreenButtonIcon /> : <MobileIcon />}
-    </button>
+      <span>Camera</span>
+    </Button>
   )
 }
 
