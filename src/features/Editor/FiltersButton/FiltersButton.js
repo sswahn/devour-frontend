@@ -1,17 +1,17 @@
+import Button from '../../../components/Button/Button'
 import SlidersIcon from '../../../components/Icons/SlidersIcon/SlidersIcon'
-import styles from './FiltersButton.module.css'
 
 function FiltersButton({ openMenu }) {
 
   const onClick = event => {
-    navigator.vibrate?.(50)
-    openMenu(event.target.id)
+    openMenu('filtersMenu')
   }
   
   return (
-    <button id="filtersMenu" className={styles.filtersButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open filters menu">
+    <Button onClick={onClick} aria-haspopup="dialog">
       <SlidersIcon />
-    </button>
+      <span>Filters</span>
+    </Button>
   )
 }
 
