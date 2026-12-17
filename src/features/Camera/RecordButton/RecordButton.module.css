@@ -9,7 +9,7 @@
 }
 */
 
-.recordButton {
+.shutterButton {
   background-color: #e5e4e2;
   border: 3px solid white;
   border-radius: 50px;
@@ -19,7 +19,7 @@
   padding: 0 26px; 
 }
 
-.recordButton:hover {
+.shutterButton:hover {
   background-color: #f2f3f4;
 }
 
