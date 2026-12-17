@@ -7,12 +7,12 @@ import MobileScreenButtonIcon from '../../../components/icons/MobileScreenButton
 import MobileIcon from '../../../components/icons/MobileIcon/MobileIcon'
 import styles from './TopNav.module.css'
 
-function TopNav({ closeCamera, mode, setIsExpired, toggleLight, openMenu }) {
+function TopNav({ closeCamera, mode, facingMode, setIsExpired, toggleFacingMode, openMenu }) {
 
   
   const dropdown = [
     { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
-    { icon: <GearIcon />, text: 'Settings', method: () => openMenu() },
+    { icon: facingMode ? <MobileIcon /> : <MobileScreenButtonIcon />, text: 'Settings', method: () => toggleFacingMode() },
   ]
   
   return (
