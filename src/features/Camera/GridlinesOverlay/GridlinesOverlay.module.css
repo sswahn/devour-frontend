@@ -9,7 +9,7 @@
   height: calc(100dvh - 56px);
   pointer-events: none; /* Allows clicks/taps to reach elements underneath */
   top: 0;
-  z-index: 400;
+  z-index: 300;
 }
 
 .gridCell {
