@@ -65,7 +65,9 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         value={draft.start}
         error={errors.start}
         onChange={onChange}
-        required={true} />
+        required={true} 
+      />
+      <LinkIcon />
       <Input
         id="end"
         inputMode="decimal"
@@ -75,8 +77,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         value={draft.end}
         error={errors.end}
         onChange={onChange}
-        required={true} />
-
+        required={true} 
+      />
       <div>
         <label htmlFor="draftDuration">
           {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)} seconds`}
