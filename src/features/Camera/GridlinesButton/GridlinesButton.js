@@ -1,5 +1,5 @@
 import Button from '../../../components/Button/Button'
-import MobileScreenButtonIcon from '../../../components/icons/MobileScreenButtonIcon/MobileScreenButtonIcon'
+import GridIcon from '../../../components/icons/GridIcon/GridIcon'
 
 function GridlinesButton({ setActiveMenu }) {
 
@@ -9,7 +9,7 @@ function GridlinesButton({ setActiveMenu }) {
   
   return (
     <Button onClick={onClick} aria-label={facingMode === 'environment' ? 'front' : 'back'}>
-      <MobileScreenButtonIcon />
+      <GridIcon />
       <span>Gridlines</span>
     </Button>
   )
