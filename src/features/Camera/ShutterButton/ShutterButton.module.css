@@ -11,6 +11,12 @@
   width: 44px;
 }
 
+.isRecording {
+  background-color: #cb4154;
+  border: 3px solid #eb4c42;
+}
+
+/* Flagged for deletion (both): */
 .shutterButton:hover {
   background-color: #f2f3f4;
 }
