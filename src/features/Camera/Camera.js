@@ -22,7 +22,7 @@ function Camera({ openEditor }) {
   )
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
-  const [activeMenu, setActiveMenu] = useState(null)
+  const [activeOverlay, setActiveOverlay] = useState(null)
   const [preferences, setPreferences] = useState(() => 
     storage.local.get(config.storage.preferences) ?? {}
   )
@@ -122,8 +122,8 @@ function Camera({ openEditor }) {
     })
   }
 
-  const openMenu = id => {
-    setActiveMenu(id)
+  const toggleActiveOverlay = id => {
+    setActiveOverlay(prev => prev === id ? null : id)
   }
 
   const next = () => {
@@ -205,7 +205,7 @@ function Camera({ openEditor }) {
          toggleMute={toggleMute}
          setMode={setMode} 
          setCameraType={setCameraType} 
-         setActiveMenu={setActiveMenu}
+         toggleActiveOverlay={toggleActiveOverlay}
          openEditor={next}
        />
       {activeMenu === 'gridlinesOverlay' && <GridlinesOverlay />}
