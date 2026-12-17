@@ -11,6 +11,7 @@
   inset-inline: 0;
   justify-content: center;
   position: fixed;
+  width: 100%
   z-index: 500;
 }
 
@@ -18,7 +19,5 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
-  max-width: 500px;
   padding: 0 16px;
-  width: 100%;
 }
