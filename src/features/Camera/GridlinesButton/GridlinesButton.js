@@ -1,10 +1,10 @@
 import Button from '../../../components/Button/Button'
 import GridIcon from '../../../components/icons/GridIcon/GridIcon'
 
-function GridlinesButton({ setActiveMenu }) {
+function GridlinesButton({ toggleActiveOverlay }) {
 
   const onClick = event => { 
-    setActiveMenu('gridlinesOverlay')
+    toggleActiveOverlay('gridlinesOverlay')
   }
   
   return (
