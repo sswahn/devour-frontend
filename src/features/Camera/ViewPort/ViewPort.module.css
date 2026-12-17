@@ -3,7 +3,7 @@
 .viewPort { 
   object-fit: cover;
   height: calc(100dvh - 56px);
-  left: 0;
+  inset-inline: 0;
   position: absolute;
   top: 0;
   z-index: 250;
