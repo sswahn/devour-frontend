@@ -16,6 +16,7 @@ function BottomNav({ openMenu, openPublisher }) {
         <SpotBlurButton openMenu={openMenu} />
         <CrankingButton openMenu={openMenu} />
         <CardButton openMenu={openMenu} />
+        combine Captions and Cards into TextButton
         */}
         <FiltersButton openMenu={openMenu} />
         <SpliceButton openMenu={openMenu} />
