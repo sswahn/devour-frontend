@@ -9,10 +9,10 @@ function MuteButton({ mute, toggleMute }) {
   }
   
   return (
-    <button onClick={onClick}>
+    <Button onClick={onClick}>
       {mute ? <MicrophoneSlashIcon /> : <MicrophoneIcon />}
       <span>Mute</span>
-    </button>
+    </Button>
   )
 }
 
