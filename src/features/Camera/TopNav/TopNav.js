@@ -9,7 +9,6 @@ import styles from './TopNav.module.css'
 
 function TopNav({ closeCamera, mode, facingMode, setIsExpired, toggleFacingMode, openMenu }) {
 
-  
   const dropdown = [
     { icon: <GearIcon />, text: 'Settings', method: () => openMenu('settingsMenu') },
     { icon: facingMode === 'environment' ? <MobileScreenButtonIcon /> : <MobileIcon />, text: 'Settings', method: () => toggleFacingMode() },
