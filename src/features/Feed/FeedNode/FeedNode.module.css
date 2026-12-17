@@ -6,6 +6,7 @@
   max-width: 500px;
   margin: 0 auto 4px auto;
   min-height: calc(100dvh - 56px);
+  padding-top: env(safe-area-inset-top);
   position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
