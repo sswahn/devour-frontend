@@ -19,7 +19,7 @@ function Camera({ openEditor }) {
   const [isExpired, setIsExpired] = useState(false)
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
-  const [activeOverlay, setActiveOverlay] = useState(null)
+  const [overlay, setOverlay] = useState(null)
   const [facingMode, setFacingMode] = useState(() => 
     storage.local.get(config.storage.facingMode) ?? 'environment'
   )
@@ -122,8 +122,8 @@ function Camera({ openEditor }) {
     })
   }
 
-  const toggleActiveOverlay = id => {
-    setActiveOverlay(prev => prev === id ? null : id)
+  const toggleOverlay = id => {
+    setOverlay(prev => prev === id ? null : id)
   }
 
   const next = () => {
@@ -195,7 +195,7 @@ function Camera({ openEditor }) {
         mode={mode} 
         setIsExpired={setIsExpired} 
         toggleLight={toggleLight} 
-        toggleActiveOverlay={toggleActiveOverlay} 
+        toggleOverlay={toggleOverlay} 
       />
       <ViewPort videoRef={videoRef} />
       <BottomNav
@@ -211,11 +211,11 @@ function Camera({ openEditor }) {
         toggleMute={toggleMute}
         setMode={setMode} 
         setCameraType={setCameraType} 
-        toggleActiveOverlay={toggleActiveOverlay}
+        toggleOverlay={toggleOverlay}
         openEditor={next}
       />
-      {activeOverlay === 'gridlinesOverlay' && <GridlinesOverlay />}
-      {activeOverlay === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
+      {overlay === 'gridlines' && <GridlinesOverlay />}
+      {overlay === 'settings' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
   )
 }
