@@ -5,9 +5,9 @@ import { preloadShutterAudio, playShutterSound } from '../../../utilities/shutte
 import shutterSound from '../camera-shutter.wav';
 import camera from '../../../utilities/camera'
 import { getDuration } from '../../../utilities/videoEditor'
-import styles from './RecordButton.module.css'
+import styles from './ShutterButton.module.css'
 
-function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
+function ShutterButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   const { footage, createFootage } = useFootage()
   const { photos, createPhoto } = usePhotos()
   const framesRef = useRef([])
@@ -84,16 +84,14 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   }, [])
   
   return (
-    <div className={styles.recordButtonContainer}>
-      <button className={styles.recordButton} onClick={onClick} type="button" aria-label={
-        cameraType === 'camera' ? 'Take photo' :
-        mode === 'on' ? 'Stop recording' : 'Start recording'
-      } style={{
-        backgroundColor: mode === 'on' ? '#cb4154' : '#e5e4e2', 
-        borderColor: mode === 'on' ? '#eb4c42' : 'white'
-      }}></button>
-    </div>
+    <button className={styles.shutterButton} onClick={onClick} type="button" aria-label={
+      cameraType === 'camera' ? 'Take photo' :
+      mode === 'on' ? 'Stop recording' : 'Start recording'
+    } style={{
+      backgroundColor: mode === 'on' ? '#cb4154' : '#e5e4e2', 
+      borderColor: mode === 'on' ? '#eb4c42' : 'white'
+    }}></button>
   )
 }
 
-export default RecordButton
+export default ShutterButton
