@@ -25,7 +25,7 @@ function BottomNav({
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
         <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
-        <LightButton light={light} toggleLight={toggleLight} />
+        {/* move to dropdown: <LightButton light={light} toggleLight={toggleLight} /> */}
         <MuteButton mute={mute} toggleMute={toggleMute} />
         <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
