@@ -1,0 +1,24 @@
+/* Camera Grid Lines Overlay */
+
+.gridlines {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none; /* Allows clicks/taps to reach elements underneath */
+}
+
+.grid-cell {
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Remove outer right and bottom borders so lines only appear inside */
+.grid-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.grid-cell:nth-child(n + 7) {
+  border-bottom: none;
+}
