@@ -214,8 +214,8 @@ function Camera({ openEditor }) {
         toggleActiveOverlay={toggleActiveOverlay}
         openEditor={next}
       />
-      {activeMenu === 'gridlinesOverlay' && <GridlinesOverlay />}
-      {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
+      {activeOverlay === 'gridlinesOverlay' && <GridlinesOverlay />}
+      {activeOverlay === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
   )
 }
