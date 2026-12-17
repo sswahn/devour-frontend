@@ -206,6 +206,7 @@ function Camera({ openEditor }) {
         mode={mode} 
         streamRef={streamRef} 
         isExpired={isExpired}
+        overlay={overlay}
         toggleFacingMode={toggleFacingMode}
         toggleLight={toggleLight}
         toggleMute={toggleMute}
