@@ -27,6 +27,8 @@ function BottomNav({
   return (
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
+        <SettingsButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
+        <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <LightButton light={light} toggleLight={toggleLight} />
         {cameraType === 'video' 
           ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
