@@ -8,10 +8,10 @@ function TextButton({ openMenu }) {
   }
   
   return (
-    <button onClick={onClick} aria-haspopup="dialog">
+    <Button onClick={onClick} aria-haspopup="dialog">
       <TextIcon />
       <span>Text</span>
-    </button>
+    </Button>
   )
 }
 
