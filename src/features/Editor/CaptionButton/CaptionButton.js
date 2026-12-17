@@ -1,18 +1,19 @@
+import Button from '../../../components/Button/Button'
 import SubtitleIcon from '../../../components/icons/SubtitleIcon/SubtitleIcon'
 import styles from './CaptionButton.module.css'
 
-function CaptionButton({ openMenu }) {
+function TextButton({ openMenu }) {
 
   const onClick = event => {
-    navigator.vibrate?.(50)
-    openMenu(event.target.id)
+    openMenu('textMenu')
   }
   
   return (
-    <button id="captionMenu" className={styles.captionButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open caption menu">
+    <button onClick={onClick} aria-haspopup="dialog">
       <SubtitleIcon />
+      <span>Text</span>
     </button>
   )
 }
 
-export default CaptionButton
+export default TextButton
