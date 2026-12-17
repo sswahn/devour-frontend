@@ -16,6 +16,7 @@ function BottomNav({
   mode,
   streamRef, 
   isExpired,
+  overlay,
   toggleFacingMode,
   toggleLight,
   toggleMute,
@@ -28,13 +29,13 @@ function BottomNav({
   return (
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
-        <SettingsButton toggleOverlay={toggleOverlay} />
+        <SettingsButton overlay={overlay} toggleOverlay={toggleOverlay} />
         <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <LightButton light={light} toggleLight={toggleLight} />
         <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         {cameraType === 'video' 
           ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
-          : <GridlinesButton toggleOverlay={toggleOverlay} />
+          : <GridlinesButton overlay={overlay} toggleOverlay={toggleOverlay} />
         }
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
         <NextButton openEditor={openEditor} />
