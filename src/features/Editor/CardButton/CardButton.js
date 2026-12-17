@@ -1,6 +1,5 @@
 import Button from '../../../components/Button/Button'
 import PhotoFilmIcon from '../../../components/icons/PhotoFilmIcon/PhotoFilmIcon'
-import styles from './CardButton.module.css'
 
 function CardButton({ openMenu }) {
 
