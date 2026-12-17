@@ -8,6 +8,7 @@ import TopNav from './TopNav/TopNav'
 import BottomNav from './BottomNav/BottomNav'
 import ViewPort from './ViewPort/ViewPort'
 import SettingsMenu from './SettingsMenu/SettingsMenu'
+import GridlinesOverlay from './GridlinesOverlay/GridlinesOverlay'
 import styles from './Camera.module.css'
 
 function Camera({ openEditor }) {
@@ -206,6 +207,7 @@ function Camera({ openEditor }) {
          setCameraType={setCameraType} 
          openEditor={next}
        />
+      {activeMenu === 'gridlinesOverlay' && <GridlinesOverlay />}
       {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
   )
