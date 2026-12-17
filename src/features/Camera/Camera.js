@@ -5,12 +5,7 @@ import * as config from '../../config'
 import camera from '../../utilities/camera'
 import storage from '../../utilities/storage'
 import TopNav from './TopNav/TopNav'
-import SideNav from './SideNav/SideNav'
 import BottomNav from './BottomNav/BottomNav'
-import RecordButton from './RecordButton/RecordButton'
-import FacingModeButton from './FacingModeButton/FacingModeButton'
-import LightButton from './LightButton/LightButton'
-import MuteButton from './MuteButton/MuteButton'
 import ViewPort from './ViewPort/ViewPort'
 import SettingsMenu from './SettingsMenu/SettingsMenu'
 import styles from './Camera.module.css'
@@ -198,13 +193,7 @@ function Camera({ openEditor }) {
   return (
     <section className={styles.camera}>
       <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
-      <SideNav cameraType={cameraType} setCameraType={setCameraType} openEditor={next} />
-      <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
-      <LightButton light={light} toggleLight={toggleLight} />
-      <MuteButton mute={mute} toggleMute={toggleMute} />
       <ViewPort videoRef={videoRef} />
-      <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
-      {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
        <BottomNav
          facingMode={facingMode} 
          light={light} 
@@ -220,6 +209,7 @@ function Camera({ openEditor }) {
          setCameraType={setCameraType} 
          openEditor={next}
        />
+      {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
   )
 }
