@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { DEFAULT_TEXT_STYLE } from '../../constants/defaultTextStyle'
+import { DEFAULT_TEXT_STYLE } from './defaultTextStyle'
 import { normalizeSegments } from '../../utilities/captionSegments'
 import { textSchema, startSchema, endSchema } from './schema'
 import { validator } from '../../utilities/validator'
