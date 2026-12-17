@@ -193,7 +193,9 @@ function Camera({ openEditor }) {
       <TopNav 
         closeCamera={closeCamera} 
         mode={mode} 
+        facingMode={facingMode}
         setIsExpired={setIsExpired} 
+        toggleFacingMode={toggleFacingMode}
         toggleLight={toggleLight} 
         toggleOverlay={toggleOverlay} 
       />
