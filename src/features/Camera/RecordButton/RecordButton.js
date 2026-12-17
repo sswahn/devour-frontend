@@ -85,7 +85,10 @@ function RecordButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   
   return (
     <div className={styles.recordButtonContainer}>
-      <button className={styles.recordButton} onClick={onClick} type="button" aria-label="Camera" style={{
+      <button className={styles.recordButton} onClick={onClick} type="button" aria-label={
+        cameraType === 'camera' ? 'Take photo' :
+        mode === 'on' ? 'Stop recording' : 'Start recording'
+      } style={{
         backgroundColor: mode === 'on' ? '#cb4154' : '#e5e4e2', 
         borderColor: mode === 'on' ? '#eb4c42' : 'white'
       }}></button>
