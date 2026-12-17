@@ -205,6 +205,7 @@ function Camera({ openEditor }) {
          toggleMute={toggleMute}
          setMode={setMode} 
          setCameraType={setCameraType} 
+         setActiveMenu={setActiveMenu}
          openEditor={next}
        />
       {activeMenu === 'gridlinesOverlay' && <GridlinesOverlay />}
