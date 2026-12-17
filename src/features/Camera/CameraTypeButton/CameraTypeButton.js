@@ -11,7 +11,7 @@ function CameraTypeButton({ cameraType, setCameraType }) {
   return (
     <Button onClick={onClick}>
       {cameraType === 'video' ? <CameraIcon /> : <VideoIcon />}
-      <span>Type</span>
+      <span>{cameraType === 'video' ? 'Photo' : 'Video'}</span>
     </Button>
   )
 }
