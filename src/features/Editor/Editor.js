@@ -9,7 +9,6 @@ import * as config from '../../config'
 import storage from '../../utilities/storage'
 import useSidecar from '../../hooks/useSidecar'
 import TopNav from './TopNav/TopNav'
-import SideNav from './SideNav/SideNav'
 import BottomNav from './BottomNav/BottomNav'
 import Video from './Video/Video'
 import VideoOverlay from './VideoOverlay/VideoOverlay'
@@ -214,9 +213,11 @@ function Editor({ openCamera, openPublisher }) {
       }
       {loading ? <LoadingSpinner /> : <>
         <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
-        <SideNav sideNavRef={sideNavRef} openMenu={openMenu} openPublisher={openPublisher} />
       </>}
-      <BottomNav openMenu={openMenu} openPublisher={openPublisher} />
+      <BottomNav
+        openMenu={openMenu} 
+        openPublisher={openPublisher} 
+      />
     </figure>
     </>
   )
