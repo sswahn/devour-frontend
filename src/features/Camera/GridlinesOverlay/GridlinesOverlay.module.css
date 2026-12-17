@@ -2,11 +2,13 @@
 
 .gridlinesOverlay {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
+  height: calc(100dvh - 56px);
   pointer-events: none; /* Allows clicks/taps to reach elements underneath */
+  top: 0;
 }
 
 .gridCell {
