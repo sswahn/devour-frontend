@@ -67,16 +67,6 @@
 /******/ 		};
 /******/ 	})();
 /******/ 	
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = (module) => {
-/******/ 		const getter = module && module.__esModule ?
-/******/ 			() => (module['default']) :
-/******/ 			() => (module);
-/******/ 		__webpack_require__.d(getter, { a: getter });
-/******/ 		return getter;
-/******/ 	};
-/******/ 	
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	// define getter/value functions for harmony exports
 /******/ 	__webpack_require__.d = (exports, definition) => {
@@ -100,7 +90,7 @@
 /******/ 	
 /******/ 	/* webpack/runtime/get javascript chunk filename */
 /******/ 	// This function allow to reference async chunks
-/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + {"vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js":"910327b6cea80d4879bc","node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":"99fcfd4fd148ee96a93b","src_features_Publisher_Publisher_js":"7ce8f4a4f9942dd09d53","node_modules_ffmpeg_ffmpeg_dist_esm_worker_js":"2ec3a2f9095ca610617f"}[chunkId] + ".js");
+/******/ 	__webpack_require__.u = (chunkId) => (chunkId + "." + {"vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js":"910327b6cea80d4879bc","node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js":"29d9280fd35e7a8ba3cc","src_features_Publisher_Publisher_js":"7ce8f4a4f9942dd09d53","node_modules_ffmpeg_ffmpeg_dist_esm_worker_js":"2ec3a2f9095ca610617f"}[chunkId] + ".js");
 /******/ 	
 /******/ 	/* webpack/runtime/get mini-css chunk filename */
 /******/ 	// This function allow to reference async chunks
@@ -350,4 +340,4 @@
 /******/ 	
 /******/ })()
 ;
-//# sourceMappingURL=runtime.b6b2a706fa788bb52fb6.js.map
+//# sourceMappingURL=runtime.521304c0e0466d78a7fb.js.map
