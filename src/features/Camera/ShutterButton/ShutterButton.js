@@ -15,7 +15,7 @@ function ShutterButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   
   const startRecording = () => {
     if (isExpired) {
-      return alert('No recording time remaining.')
+      return alert('Maximum video duration exceeded.')
     }
     try {
       recordingRef.current = camera.startRecording(
