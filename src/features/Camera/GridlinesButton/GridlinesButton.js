@@ -1,14 +1,14 @@
 import Button from '../../../components/Button/Button'
 import GridIcon from '../../../components/icons/GridIcon/GridIcon'
 
-function GridlinesButton({ toggleOverlay }) {
+function GridlinesButton({ overlay, toggleOverlay }) {
 
   const onClick = event => { 
     toggleOverlay('gridlines')
   }
   
   return (
-    <Button onClick={onClick}>
+    <Button onClick={onClick} aria-pressed={overlay === 'gridlines'}>
       <GridIcon />
       <span>Gridlines</span>
     </Button>
