@@ -743,6 +743,7 @@ its the element within as well, whose height and position need adjusting.
   height: 56px;
   inset-inline: 0;
   justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
   position: fixed;
   z-index: 100;
 }
