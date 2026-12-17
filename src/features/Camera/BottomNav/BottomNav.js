@@ -1,3 +1,4 @@
+import SettingsButton from '../SettingsButton/SettingsButton'
 import FacingModeButton from '../FacingModeButton/FacingModeButton'
 import LightButton from '../LightButton/LightButton'
 import MuteButton from '../MuteButton/MuteButton'
