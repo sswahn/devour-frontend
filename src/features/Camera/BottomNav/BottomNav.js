@@ -18,6 +18,7 @@ function BottomNav({
   toggleLight,
   toggleMute,
   setMode,
+  setCameraType,
   openEditor
 }) {
   return (
