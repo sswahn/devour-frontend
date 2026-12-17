@@ -1,4 +1,4 @@
-function GridIcon({ size }) {
+function GridIcon({ size = 24 }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
       <g stroke={currentColor} stroke-width="6" strokeLinecap="round">
