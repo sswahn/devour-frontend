@@ -1,7 +1,7 @@
 import FacingModeButton from '../FacingModeButton/FacingModeButton'
 import LightButton from '../LightButton/LightButton'
 import MuteButton from '../MuteButton/MuteButton'
-import RecordButton from '../RecordButton/RecordButton'
+import ShutterButton from '../ShutterButton/ShutterButton'
 import CameraTypeButton from '../CameraTypeButton/CameraTypeButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './BottomNav.module.css'
@@ -24,7 +24,7 @@ function BottomNav({
       <nav aria-label="Camera">
         <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <MuteButton mute={mute} toggleMute={toggleMute} />
-        <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
+        <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
         <NextButton openEditor={openEditor} />
       </nav>
