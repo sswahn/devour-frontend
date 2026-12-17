@@ -1,7 +1,6 @@
 import Button from '../../../components/Button/Button'
 import MobileScreenButtonIcon from '../../../components/icons/MobileScreenButtonIcon/MobileScreenButtonIcon'
 import MobileIcon from '../../../components/icons/MobileIcon/MobileIcon'
-import styles from './FacingModeButton.module.css'
 
 function FacingModeButton({ facingMode, toggleFacingMode }) {
 
