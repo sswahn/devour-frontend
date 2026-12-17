@@ -3,8 +3,7 @@ import SpotBlurButton from '../SpotBlurButton/SpotBlurButton'
 import CrankingButton from '../CrankingButton/CrankingButton'
 import FiltersButton from '../FiltersButton/FiltersButton'
 import SpliceButton from '../SpliceButton/SpliceButton'
-import CardButton from '../CardButton/CardButton'
-import CaptionButton from '../CaptionButton/CaptionButton'
+import TextButton from '../TextButton/TextButton'
 import NextButton from '../NextButton/NextButton'
 import styles from './BottomNav.module.css'
 
@@ -19,8 +18,8 @@ function BottomNav({ openMenu, openPublisher }) {
         combine Captions and Cards into TextButton
         */}
         <FiltersButton openMenu={openMenu} />
+        <TextButton openMenu={openMenu} />
         <SpliceButton openMenu={openMenu} />
-        <CaptionButton openMenu={openMenu} />
         <NextButton openPublisher={openPublisher} />
       </nav>
     </section>
