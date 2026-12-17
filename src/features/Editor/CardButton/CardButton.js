@@ -1,17 +1,18 @@
+import Button from '../../../components/Button/Button'
 import PhotoFilmIcon from '../../../components/icons/PhotoFilmIcon/PhotoFilmIcon'
 import styles from './CardButton.module.css'
 
 function CardButton({ openMenu }) {
 
   const onClick = event => {
-    navigator.vibrate?.(50)
-    openMenu(event.target.id)
+    openMenu('cardMenu')
   }
   
   return (
-    <button id="cardMenu" className={styles.cardButton} onClick={onClick} type="button" aria-haspopup="dialog" aria-label="open card menu">
+    <Button onClick={onClick} aria-haspopup="dialog" aria-label="open card menu">
       <PhotoFilmIcon />
-    </button>
+      <span>Card</span>
+    </Button>
   )
 }
 
