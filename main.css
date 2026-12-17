@@ -908,7 +908,7 @@ html {
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;  
   overscroll-behavior-y: contain;
-  scroll-padding-bottom: 64px;
+  scroll-padding-bottom: 56px;
   -webkit-overflow-scrolling: touch;
 
   width: 100%;
