@@ -31,11 +31,11 @@ function BottomNav({
         <SettingsButton toggleOverlay={toggleOverlay} />
         <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <LightButton light={light} toggleLight={toggleLight} />
+        <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         {cameraType === 'video' 
           ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
           : <GridlinesButton toggleOverlay={toggleOverlay} />
         }
-        <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
         <NextButton openEditor={openEditor} />
       </nav>
