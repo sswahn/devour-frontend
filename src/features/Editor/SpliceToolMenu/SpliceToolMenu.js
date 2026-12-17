@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { errorHandler } from '../../../utilities/errorHandler'
 import Input from '../../../components/Input/Input'
-import styles from './SpliceToolMenu.module.css'
+import styles from './SpliceMenu.module.css'
 
-function SpliceToolMenu({ videoRef }) {
+function SpliceMenu({ videoRef }) {
   const [splice, setSplice] = useState({
     start: '', 
     end: '',
@@ -68,4 +68,4 @@ function SpliceToolMenu({ videoRef }) {
   )
 }
 
-export default SpliceToolMenu
+export default SpliceMenu
