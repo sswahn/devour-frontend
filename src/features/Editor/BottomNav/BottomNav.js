@@ -11,13 +11,14 @@ function BottomNav({ openMenu, openPublisher }) {
   return (
     <section className={styles.bottomNav}>
       <nav aria-label="Editor">
-        {/* <MusicButton openMenu={openMenu} /> 
-        <SpotBlurButton openMenu={openMenu} />
-        <CrankingButton openMenu={openMenu} />
+        {/* 
+          <MusicButton openMenu={openMenu} /> 
+          <SpotBlurButton openMenu={openMenu} />
         */}
+        <CrankingButton openMenu={openMenu} />
+        <SpliceButton openMenu={openMenu} />
         <FiltersButton openMenu={openMenu} />
         <TextButton openMenu={openMenu} />
-        <SpliceButton openMenu={openMenu} />
         <NextButton openPublisher={openPublisher} />
       </nav>
     </section>
