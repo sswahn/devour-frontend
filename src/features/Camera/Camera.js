@@ -217,6 +217,8 @@ function Camera({ openEditor }) {
          toggleLight={toggleLight}
          toggleMute={toggleMute}
          setMode={setMode} 
+         setCameraType={setCameraType} 
+         openEditor={next}
        />
     </section>
   )
