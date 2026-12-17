@@ -10,7 +10,7 @@ function GridlinesButton({ overlay, toggleOverlay }) {
   return (
     <Button onClick={onClick} aria-pressed={overlay === 'gridlines'}>
       <GridIcon />
-      <span>Gridlines</span>
+      <span>Grid</span>
     </Button>
   )
 }
