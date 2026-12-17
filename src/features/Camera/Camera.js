@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
+import * as config from '../../config'
 import useOverlay from '../../hooks/useOverlay'
 import useFootage from '../../hooks/useFootage'
-import * as config from '../../config'
 import camera from '../../utilities/camera'
 import storage from '../../utilities/storage'
 import TopNav from './TopNav/TopNav'
