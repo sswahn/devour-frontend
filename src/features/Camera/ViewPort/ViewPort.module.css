@@ -2,7 +2,7 @@
 
 .viewPort { 
   object-fit: cover;
-  height: 100dvh;
+  height: calc(100dvh - 56px);
   inset: 0;
   position: absolute;
   z-index: 250;
