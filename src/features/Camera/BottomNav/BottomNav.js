@@ -25,18 +25,18 @@ function BottomNav({
   toggleOverlay,
   openEditor
 }) {
+  // move settings and facing mode to dropdown
+  // <SettingsButton overlay={overlay} toggleOverlay={toggleOverlay} />
   // <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
   return (
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
-        <SettingsButton overlay={overlay} toggleOverlay={toggleOverlay} />
-        <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <LightButton light={light} toggleLight={toggleLight} />
-        <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         {cameraType === 'video' 
           ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
           : <GridlinesButton overlay={overlay} toggleOverlay={toggleOverlay} />
         }
+        <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
         <NextButton openEditor={openEditor} />
       </nav>
