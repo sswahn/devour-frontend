@@ -8,21 +8,24 @@ import styles from './BottomNav.module.css'
 
 function BottomNav({
   facingMode,
+  light,
   mute, 
   cameraType,
   mode,
   streamRef, 
   isExpired,
   toggleFacingMode,
+  toggleLight,
   toggleMute,
   setMode,
   setCameraType,
   openEditor
 }) {
+  // <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
   return (
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
-        <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
+        <LightButton light={light} toggleLight={toggleLight} />
         <MuteButton mute={mute} toggleMute={toggleMute} />
         <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
