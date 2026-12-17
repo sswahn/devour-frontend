@@ -20,7 +20,7 @@ function BottomNav({
   toggleMute,
   setMode,
   setCameraType,
-  setActiveMenu,
+  toggleActiveOverlay,
   openEditor
 }) {
   // <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
@@ -30,7 +30,7 @@ function BottomNav({
         <LightButton light={light} toggleLight={toggleLight} />
         {cameraType === 'video' 
           ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
-          : <GridlinesButton setActiveMenu={setActiveMenu} />
+          : <GridlinesButton toggleActiveOverlay={toggleActiveOverlay} />
         }
         <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
