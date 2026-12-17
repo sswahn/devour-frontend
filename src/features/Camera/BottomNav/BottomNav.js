@@ -1,6 +1,7 @@
 import FacingModeButton from '../FacingModeButton/FacingModeButton'
 import LightButton from '../LightButton/LightButton'
 import MuteButton from '../MuteButton/MuteButton'
+import GridlinesButton from '../GridlinesButton/GridlinesButton'
 import ShutterButton from '../ShutterButton/ShutterButton'
 import CameraTypeButton from '../CameraTypeButton/CameraTypeButton'
 import NextButton from '../NextButton/NextButton'
@@ -19,6 +20,7 @@ function BottomNav({
   toggleMute,
   setMode,
   setCameraType,
+  setActiveMenu,
   openEditor
 }) {
   // <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
@@ -26,7 +28,10 @@ function BottomNav({
     <section className={styles.bottomNav}>
       <nav aria-label="Camera">
         <LightButton light={light} toggleLight={toggleLight} />
-        <MuteButton mute={mute} toggleMute={toggleMute} />
+        {cameraType === 'video' 
+          ? <MuteButton mute={mute} toggleMute={toggleMute} /> 
+          : <GridlinesButton setActiveMenu={setActiveMenu} />
+        }
         <ShutterButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
         <CameraTypeButton cameraType={cameraType} setCameraType={setCameraType} /> 
         <NextButton openEditor={openEditor} />
