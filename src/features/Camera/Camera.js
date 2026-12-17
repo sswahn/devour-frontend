@@ -190,7 +190,13 @@ function Camera({ openEditor }) {
   
   return (
     <section className={styles.camera}>
-      <TopNav closeCamera={closeCamera} mode={mode} setIsExpired={setIsExpired} toggleLight={toggleLight} openMenu={openMenu} />
+      <TopNav 
+        closeCamera={closeCamera} 
+        mode={mode} 
+        setIsExpired={setIsExpired} 
+        toggleLight={toggleLight} 
+        toggleActiveOverlay={toggleActiveOverlay} 
+      />
       <ViewPort videoRef={videoRef} />
        <BottomNav
          facingMode={facingMode} 
