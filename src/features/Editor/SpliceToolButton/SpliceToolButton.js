@@ -1,7 +1,7 @@
 import Button from '../../../components/Button/Button'
 import SpliceVideoIcon from '../../../components/icons/SpliceVideoIcon/SpliceVideoIcon'
 
-function SpliceToolButton({ openMenu }) {
+function SpliceButton({ openMenu }) {
 
   const onClick = event => {
     openMenu('spliceToolMenu')
@@ -15,4 +15,4 @@ function SpliceToolButton({ openMenu }) {
   )
 }
 
-export default SpliceToolButton
+export default SpliceButton
