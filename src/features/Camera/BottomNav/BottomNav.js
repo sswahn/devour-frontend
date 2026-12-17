@@ -24,7 +24,6 @@ function BottomNav({
         <FacingModeButton facingMode={facingMode} toggleFacingMode={toggleFacingMode} />
         <LightButton light={light} toggleLight={toggleLight} />
         <MuteButton mute={mute} toggleMute={toggleMute} />
-        <ViewPort videoRef={videoRef} />
         <RecordButton cameraType={cameraType} mode={mode} setMode={setMode} streamRef={streamRef} isExpired={isExpired} />
       </nav>
     </section>
