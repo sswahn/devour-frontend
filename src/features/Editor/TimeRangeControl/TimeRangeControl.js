@@ -3,6 +3,7 @@ import { add, subtract } from '../../../utilities/math'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
 import Input from '../../../components/Input/Input'
+import LinkIcon from '../../../components/icons/LinkIcon/LinkIcon'
 import styles from './TimeRangeControl.module.css'
 
 function TimeRangeControl({ start, end, setTimeRange, duration }) {
