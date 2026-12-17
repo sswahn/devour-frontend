@@ -84,13 +84,10 @@ function ShutterButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   }, [])
   
   return (
-    <button className={styles.shutterButton} onClick={onClick} type="button" aria-label={
+    <button className={`${styles.shutterButton} ${mode === 'on' ? styles.isRecording} : ''`} onClick={onClick} type="button" aria-label={
       cameraType === 'camera' ? 'Take photo' :
       mode === 'on' ? 'Stop recording' : 'Start recording'
-    } style={{
-      backgroundColor: mode === 'on' ? '#cb4154' : '#e5e4e2', 
-      borderColor: mode === 'on' ? '#eb4c42' : 'white'
-    }}></button>
+    }></button>
   )
 }
 
