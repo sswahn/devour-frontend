@@ -1,6 +1,6 @@
 function GridIcon({ size }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width={size} height={size}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
       <g stroke={currentColor} stroke-width="6" strokeLinecap="round">
         <line x1="35" y1="10" x2="35" y2="90" />
         <line x1="65" y1="10" x2="65" y2="90" />
