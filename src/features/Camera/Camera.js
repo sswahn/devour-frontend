@@ -198,22 +198,22 @@ function Camera({ openEditor }) {
         toggleActiveOverlay={toggleActiveOverlay} 
       />
       <ViewPort videoRef={videoRef} />
-       <BottomNav
-         facingMode={facingMode} 
-         light={light} 
-         mute={mute} 
-         cameraType={cameraType} 
-         mode={mode} 
-         streamRef={streamRef} 
-         isExpired={isExpired}
-         toggleFacingMode={toggleFacingMode}
-         toggleLight={toggleLight}
-         toggleMute={toggleMute}
-         setMode={setMode} 
-         setCameraType={setCameraType} 
-         toggleActiveOverlay={toggleActiveOverlay}
-         openEditor={next}
-       />
+      <BottomNav
+        facingMode={facingMode} 
+        light={light} 
+        mute={mute} 
+        cameraType={cameraType} 
+        mode={mode} 
+        streamRef={streamRef} 
+        isExpired={isExpired}
+        toggleFacingMode={toggleFacingMode}
+        toggleLight={toggleLight}
+        toggleMute={toggleMute}
+        setMode={setMode} 
+        setCameraType={setCameraType} 
+        toggleActiveOverlay={toggleActiveOverlay}
+        openEditor={next}
+      />
       {activeMenu === 'gridlinesOverlay' && <GridlinesOverlay />}
       {activeMenu === 'settingsMenu' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
     </section>
