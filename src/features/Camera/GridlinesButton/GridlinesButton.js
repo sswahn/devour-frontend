@@ -8,7 +8,7 @@ function GridlinesButton({ setActiveMenu }) {
   }
   
   return (
-    <Button onClick={onClick} aria-label={facingMode === 'environment' ? 'front' : 'back'}>
+    <Button onClick={onClick}>
       <GridIcon />
       <span>Gridlines</span>
     </Button>
