@@ -51,9 +51,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
   }
   
   // Protexts subtract from empty strings
-  const draftDuration = draft.start === '' || draft.end === ''
-      ? ''
-      : subtract(draft.end, draft.start)
+  const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
+  const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
   
   return (
     <div className={styles.timeRangeControl}>
@@ -70,6 +69,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       />
       <button className={styles.link} type="button" aria-label="Link inputs">
         <LinkIcon size={16} />
+        <span>{`${formatedDuration}s`}</span>
       </button>
       <Input
         id="end"
@@ -84,7 +84,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       />
       <div>
         <label htmlFor="draftDuration">
-          {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)}s`}
+          {`Duration: ${formatedDuration}s`}
         </label>
         <input 
           id="draftDuration"
