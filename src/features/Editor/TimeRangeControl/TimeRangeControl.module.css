@@ -22,6 +22,15 @@
   width: 44px;
 }
 
+/* Draws the left and right extending lines */
+.timeRangeControl::before,
+.timeRangeControl::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #d1d5db; /* Line color */
+}
+
 /* First two items share the top row */
 .timeRangeControl > div:nth-child(-n+3) {
   flex: 1;
