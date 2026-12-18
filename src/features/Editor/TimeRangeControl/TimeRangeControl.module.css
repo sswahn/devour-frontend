@@ -9,11 +9,6 @@
   width: 100%;
 }
 
-.timeRangeControl label:nth-of-type(2) {
-  display: block;
-  text-align: right;
-}
-
 /* First two items share the top row */
 .timeRangeControl > div:nth-child(-n+3) {
   flex: 1;
