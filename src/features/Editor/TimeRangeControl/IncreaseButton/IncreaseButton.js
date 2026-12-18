@@ -9,7 +9,7 @@ function IncreaseButton({ increase }) {
   
   return (
     <button className={styles.increaseButton} onClick={onClick} aria-label="Increase">
-      <ChevronRightIcon />
+      <ChevronRightIcon size={16} />
     </button>
   )
 }
