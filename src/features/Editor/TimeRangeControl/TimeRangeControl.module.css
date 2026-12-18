@@ -5,6 +5,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 8px;
+  text-transform: uppercase;
   width: 100%;
 }
 
