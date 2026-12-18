@@ -68,7 +68,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         required={true} 
       />
       <button className={styles.link} type="button" aria-label="Link inputs">
-        <LinkIcon size={16} />
+        <LinkIcon size={14} />
         <span>{`${formatedDuration}s`}</span>
       </button>
       <Input
