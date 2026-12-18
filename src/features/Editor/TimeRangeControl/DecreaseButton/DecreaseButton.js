@@ -1,11 +1,10 @@
 import ChevronLeftIcon from '../../../../components/Icons/ChevronLeftIcon/ChevronLeftIcon'
 import styles from './DecreaseButton.module.css'
 
-function DecreaseButton() {
+function DecreaseButton({ decrease }) {
 
   const onClick = event => {
-    console.log('clicked decrease button')
-    // decrease value
+    decrease()
   }
   
   return (
