@@ -62,7 +62,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         type="number" 
         step="any"
         label="Start"
-        value={draft.start}
+        value={`00:${draft.start}`}
         error={errors.start}
         onChange={onChange}
         required={true} 
@@ -74,14 +74,14 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         type="number" 
         step="any"
         label="End"
-        value={draft.end}
+        value={`00:${draft.end}`}
         error={errors.end}
         onChange={onChange}
         required={true} 
       />
       <div>
         <label htmlFor="draftDuration">
-          {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)} seconds`}
+          {`Duration: ${formatDecimal(draftDuration === '' ? '' : draftDuration)}s`}
         </label>
         <input 
           id="draftDuration"
