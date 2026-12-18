@@ -1,4 +1,4 @@
-import ChevronLeftIcon from '../../Icons/ChevronLeftIcon/ChevronLeftIcon'
+import ChevronLeftIcon from '../../../../components/Icons/ChevronLeftIcon/ChevronLeftIcon'
 import styles from './DecreaseButton.module.css'
 
 function DecreaseButton() {
