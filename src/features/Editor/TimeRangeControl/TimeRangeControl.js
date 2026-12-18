@@ -69,6 +69,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         label="Start"
         value={`00:${draft.start}`}
         error={errors.start}
+        increase={increase}
+        decrease={decrease}
         onChange={onChange}
         required={true} 
       />
