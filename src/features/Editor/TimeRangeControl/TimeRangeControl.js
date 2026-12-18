@@ -50,6 +50,11 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
     }
     setTimeRange({ target: { id: field, value } })
   }
+
+  const handleSliderChange = data => {
+    // needs validation path
+    setDraft({ start: data.min, end: data.max })
+  }
   
   const formatDecimal = value => {
     if (value === '') {
@@ -85,7 +90,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         decrease={decrease}
         onChange={onChange}
       />
-      <RangeSlider value={draftDuration} max={duration} onChange={onChange} />
+      <RangeSlider value={draftDuration} max={duration} onChange={handleSliderChange} />
       <div>
         <label htmlFor="draftDuration">
           {`Duration: ${formatedDuration}s`}
