@@ -9,7 +9,7 @@ function DecreaseButton({ decrease }) {
   
   return (
     <button className={styles.decreaseButton} onClick={onClick} aria-label="Decrease">
-      <ChevronLeftIcon />
+      <ChevronLeftIcon size={16} />
     </button>
   )
 }
