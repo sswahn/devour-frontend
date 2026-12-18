@@ -3,11 +3,14 @@
 .timeRangeControl {
   display: flex;
   flex-wrap: wrap;
-  font-size: 12px;
   gap: 8px;
   padding: 8px;
   text-transform: uppercase;
   width: 100%;
+}
+
+.timeRangeControl label {
+  font-size: 12px;
 }
 
 .link {
