@@ -133,7 +133,7 @@ function Editor({ openCamera, openPublisher }) {
     const { style: existingStyle } = storage.local.get(type) ?? {}
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
-      backgroundColor: type === 'card' ? 'black': 'transparent', 
+     // backgroundColor: type === 'card' ? 'black': 'transparent', 
     //  ...existingStyle
     }
     setDraft({
