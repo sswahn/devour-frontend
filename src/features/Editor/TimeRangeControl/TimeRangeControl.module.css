@@ -9,14 +9,6 @@
   width: 100%;
 }
 
-.timeRangeControl label {
-  font-size: 12px;
-}
-
-.timeRangeControl input {
-  text-align: center;
-}
-
 .link {
   align-items: center; 
   background: none;
