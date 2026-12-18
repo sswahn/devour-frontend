@@ -12,7 +12,7 @@ const Input = ({ id, type, label, inputMode, autoComplete, error, onChange, requ
   
   return (
     <div className={styles.input}>
-      <label htmlFor={id}>{label}:{/* needs opt-in: required && <span>*</span> */}</label>
+      <label htmlFor={id}>{label}{/* needs opt-in: required && <span>*</span> */}</label>
       <input 
         ref={inputRef}
         id={id} 
