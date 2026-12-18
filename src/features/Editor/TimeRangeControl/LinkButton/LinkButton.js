@@ -11,7 +11,7 @@ function LinkButton({ duration }) {
   }
 
   return (
-    <button className={styles.link} onClick={onClick} type="button" aria-label="Link inputs" aria-pressed={link}>
+    <button className={styles.linkButton} onClick={onClick} type="button" aria-label="Link inputs" aria-pressed={link}>
       {link ? <LinkIcon size={14} /> : <LinkSlashIcon size={14} />} &nbsp; <span>{`${duration}s`}</span>
     </button>
   )
