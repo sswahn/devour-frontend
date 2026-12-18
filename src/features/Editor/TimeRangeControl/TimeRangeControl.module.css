@@ -15,7 +15,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #d1d5db; /* Line color */
+  background-color: var(--border); /* Line color */
 }
 
 .link {
