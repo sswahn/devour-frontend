@@ -76,7 +76,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         type="time" 
         step="any"
         label="End"
-        value={draft.end}
+        value={`00:${draft.end}`}
         error={errors.end}
         onChange={onChange}
         required={true} 
