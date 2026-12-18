@@ -4,7 +4,7 @@ import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
 import TimeInput from './TimeInput/TimeInput'
 import LinkButton from './LinkButton/LinkButton'
-import Slider from './Slider/Slider'
+import RangeSlider from './RangeSlider/RangeSlider'
 import styles from './TimeRangeControl.module.css'
 
 function TimeRangeControl({ start, end, setTimeRange, duration }) {
@@ -85,7 +85,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         decrease={decrease}
         onChange={onChange}
       />
-      <Slider value={draftDuration} max={duration} onChange={onChange} />
+      <RangeSlider value={draftDuration} max={duration} onChange={onChange} />
       <div>
         <label htmlFor="draftDuration">
           {`Duration: ${formatedDuration}s`}
