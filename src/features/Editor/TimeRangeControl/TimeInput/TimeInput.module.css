@@ -3,3 +3,11 @@
 .timeInput {
   position: relative;
 }
+
+.timeInput label {
+  font-size: 12px;
+}
+
+.timeInput input {
+  text-align: center;
+}
