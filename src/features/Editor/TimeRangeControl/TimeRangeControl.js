@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { add, subtract } from '../../../utilities/math'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
-import Input from '../../../components/Input/Input'
+import TimeInput from './TimeInput/TimeInput'
 import LinkIcon from '../../../components/icons/LinkIcon/LinkIcon'
 import styles from './TimeRangeControl.module.css'
 
@@ -56,27 +56,22 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
   
   return (
     <div className={styles.timeRangeControl}>
-      <Input
+      <TimeInput
         id="start"
-        inputMode="decimal"
-        type="text" 
-        step="any"
         label="Start"
         value={`00:${draft.start}`}
         error={errors.start}
         onChange={onChange}
         required={true} 
       />
+        {/* break this button out to a component */}
       <button className={styles.link} type="button" aria-label="Link inputs">
         <LinkIcon size={14} />
         &nbsp;
         <span>{`${formatedDuration}s`}</span>
       </button>
-      <Input
+      <TimeInput
         id="end"
-        inputMode="decimal"
-        type="text" 
-        step="any"
         label="End"
         value={`00:${draft.end}`}
         error={errors.end}
