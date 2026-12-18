@@ -1,5 +1,5 @@
 import ChevronLeftIcon from '../../Icons/ChevronLeftIcon/ChevronLeftIcon'
-import styles from './PreviousButton.module.css'
+import styles from './DecreaseButton.module.css'
 
 function DecreaseButton() {
 
