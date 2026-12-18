@@ -9,6 +9,14 @@ import styles from './TimeRangeControl.module.css'
 function TimeRangeControl({ start, end, setTimeRange, duration }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
+
+  const increase = () => {
+    setDraft(prev => add(prev, 0.01))
+  }
+  
+  const decrease = () => {
+    setDraft(prev => subtract(prev, 0.01))
+  }
   
   const normalizeEvent = event => {
     const { id, value } = event.target
@@ -75,8 +83,9 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         label="End"
         value={`00:${draft.end}`}
         error={errors.end}
+        increase={increase}
+        decrease={decrease}
         onChange={onChange}
-        required={true} 
       />
       <div>
         <label htmlFor="draftDuration">
