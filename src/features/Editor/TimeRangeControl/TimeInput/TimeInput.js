@@ -7,7 +7,7 @@ function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
   
   return (
     <div className={styles.timeInput}>
-      <DecreaseButton decrease={decrease} />
+      <DecreaseButton id={id} decrease={decrease} />
       <Input
         id={id}
         type="text" 
@@ -17,7 +17,7 @@ function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
         onChange={onChange}
         required={true} 
       />
-      <IncreaseButton increase={increase} />
+      <IncreaseButton id={id} increase={increase} />
     </div>
   )
 }
