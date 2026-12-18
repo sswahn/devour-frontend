@@ -14,8 +14,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
     const { id, value } = event.target
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
-      ? add(draft.start, value)
-      : value.trim()
+      ? add(draft.start, value.split(':')[1])
+      : value.trim().split(':')[1]
     return { field, value: newValue }
   }
 
@@ -59,7 +59,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       <Input
         id="start"
         inputMode="decimal"
-        type="time" 
+        type="text" 
         step="any"
         label="Start"
         value={`00:${draft.start}`}
@@ -73,7 +73,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       <Input
         id="end"
         inputMode="decimal"
-        type="time" 
+        type="text" 
         step="any"
         label="End"
         value={`00:${draft.end}`}
