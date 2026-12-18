@@ -12,10 +12,11 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
   
   const normalizeEvent = event => {
     const { id, value } = event.target
+    const val = value.split(':')[1]
     const field = id === 'draftDuration' ? 'end' : id
     const newValue = id === 'draftDuration'
-      ? add(draft.start, value.split(':')[1])
-      : value.trim().split(':')[1]
+      ? add(draft.start, val)
+      : val.trim()
     return { field, value: newValue }
   }
 
