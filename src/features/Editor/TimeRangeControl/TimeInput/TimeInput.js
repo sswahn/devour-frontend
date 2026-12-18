@@ -1,6 +1,6 @@
 import DecreaseButton from '../DecreaseButton/DecreaseButton'
 import IncreaseButton from '../IncreaseButton/IncreaseButton'
-import Input from '../../../components/Input/Input'
+import Input from '../../../../components/Input/Input'
 
 function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
   
