@@ -3,7 +3,7 @@
 .timeRangeControl {
   display: flex;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 14px;
   gap: 8px;
   padding: 8px;
   text-transform: uppercase;
