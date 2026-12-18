@@ -72,12 +72,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         onChange={onChange}
         required={true} 
       />
-        {/* break this button out to a component */}
-      <button className={styles.link} type="button" aria-label="Link inputs">
-        <LinkIcon size={14} />
-        &nbsp;
-        <span>{`${formatedDuration}s`}</span>
-      </button>
+      <LinkButton duration={formatedDuration} />
       <TimeInput
         id="end"
         label="End"
