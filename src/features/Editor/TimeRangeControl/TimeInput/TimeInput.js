@@ -8,9 +8,9 @@ function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
     <div>
       <DecreaseButton decrease={decrease} />
       <Input
-        id="start"
+        id={id}
         type="text" 
-        label="Start"
+        label={label}
         value={value}
         error={error}
         onChange={onChange}
