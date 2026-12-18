@@ -1,10 +1,10 @@
 import ChevronRightIcon from '../../../../components/Icons/ChevronRightIcon/ChevronRightIcon'
 import styles from './IncreaseButton.module.css'
 
-function IncreaseButton({ increase }) {
+function IncreaseButton({ id, increase }) {
 
   const onClick = event => {
-    increase()
+    increase(id)
   }
   
   return (
