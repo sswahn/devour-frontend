@@ -59,7 +59,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       <Input
         id="start"
         inputMode="decimal"
-        type="number" 
+        type="time" 
         step="any"
         label="Start"
         value={`00:${draft.start}`}
@@ -73,10 +73,10 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
       <Input
         id="end"
         inputMode="decimal"
-        type="number" 
+        type="time" 
         step="any"
         label="End"
-        value={`00:${draft.end}`}
+        value={draft.end}
         error={errors.end}
         onChange={onChange}
         required={true} 
