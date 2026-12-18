@@ -1,11 +1,10 @@
-import ChevronRightIcon from '../../../components/Icons/ChevronRightIcon/ChevronRightIcon'
+import ChevronRightIcon from '../../../../components/Icons/ChevronRightIcon/ChevronRightIcon'
 import styles from './IncreaseButton.module.css'
 
-function IncreaseButton() {
+function IncreaseButton({ increase }) {
 
   const onClick = event => {
-    console.log('clicked increase button')
-    // increase value by .01
+    increase()
   }
   
   return (
