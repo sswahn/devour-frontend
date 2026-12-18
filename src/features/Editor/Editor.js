@@ -200,10 +200,12 @@ function Editor({ openCamera, openPublisher }) {
         (as opposed to hiding it in a dropdown, like in Text Editor / Text Toolbar).
       */}
 
+       <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
+        <TestTimeRangeControl />
+
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
-          <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-          <TestTimeRangeControl />
+          
           {/*activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
