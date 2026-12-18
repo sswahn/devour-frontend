@@ -1,0 +1,18 @@
+import ChevronLeftIcon from '../../Icons/ChevronLeftIcon/ChevronLeftIcon'
+import styles from './PreviousButton.module.css'
+
+function DecreaseButton() {
+
+  const onClick = event => {
+    console.log('clicked decrease button')
+    // decrease value
+  }
+  
+  return (
+    <button className={styles.previousButton} onClick={onClick} aria-label="Decrease">
+      <ChevronLeftIcon />
+    </button>
+  )
+}
+
+export default DecreaseButton
