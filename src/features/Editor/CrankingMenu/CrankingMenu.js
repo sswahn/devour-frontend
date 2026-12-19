@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import './SpeedCrankMenu.css';
+import './CrankingMenu.css';
 
 function CrankingMenu({ videoSrc }) {
   const videoRef = useRef(null);
