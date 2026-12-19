@@ -8,6 +8,8 @@ import RangeSlider from './RangeSlider/RangeSlider'
 import styles from './TimeRangeControl.module.css'
 
 function TimeRangeControl({ start, end, setTimeRange, duration }) {
+  console.log('start: ', start)
+  console.log('end: ', end)
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
 
