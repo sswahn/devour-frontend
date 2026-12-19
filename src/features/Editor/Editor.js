@@ -183,7 +183,7 @@ function Editor({ openCamera, openPublisher }) {
   }, [offClickToClose])
 
   useEffect(() => {
-    storage.local.set(draft.type, draft)
+    // storage.local.set(draft.type, draft)
   }, [draft])
 
   // move figure, this is a section
