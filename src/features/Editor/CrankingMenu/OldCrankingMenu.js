@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import styles from './CrankingMenu.module.css'
+//import styles from './CrankingMenu.module.css'
 
 function CrankingMenu({ videoRef, draft }) {
   const [speed, setSpeed] = useState(1)
@@ -34,7 +34,7 @@ function CrankingMenu({ videoRef, draft }) {
   }, [])
 
   return (
-    <section className={styles.crankingMenu}>
+    <section >
       {/* 
         needs slider to control speed: from 0 to 2, step should be .1. dont forget to create reusable slider 
         needs TimeRangeControl for start/end values
