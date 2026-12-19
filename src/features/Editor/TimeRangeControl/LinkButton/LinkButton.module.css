@@ -7,8 +7,9 @@
   border-radius: 9999px;
   cursor: pointer;
   display: flex;
+  flex-grow: 0; 
+  flex-shrink: 0;
   font-size: 12px;
-  font-variant-numeric: tabular-nums;
   justify-content: center;
   margin-top: 24px;
   padding: 8px;
