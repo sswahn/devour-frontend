@@ -138,7 +138,7 @@ function Editor({ openCamera, openPublisher }) {
     }
     setDraft({
       id: crypto.randomUUID(),
-      type: type,
+      type: '', // type,
       text: '',
       start: newCurrentTime, 
       end: Math.min(adjustedEnd, newDuration),
