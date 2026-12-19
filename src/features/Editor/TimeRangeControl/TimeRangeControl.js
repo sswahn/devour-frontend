@@ -68,7 +68,9 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
   
   // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
+  console.log('draftDuration: ', draftDuration)
   const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
+  console.log('formatedDuration: ', formatedDuration)
   
   return (
     <div className={styles.timeRangeControl}>
