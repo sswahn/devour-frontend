@@ -10,12 +10,16 @@ export const toInteger = value => {
   return BigInt((whole || '0') + fraction.padEnd(2, '0'))
 }
 
-export const add = (a, b) => {
-  const result = toInteger(a) + toInteger(b)
-  return `${result / 100n}.${String(result % 100n).padStart(2, '0')}`
+const formatDecimal = value => {
+  const whole = value / 100n
+  const fraction = value % 100n
+  return `${whole}.${String(fraction).padStart(2, '0')}`
 }
 
-export const subtract = (a, b) => {
-  const result = toInteger(a) - toInteger(b)
-  return `${result / 100n}.${String(result % 100n).padStart(2, '0')}`
-}
+export const add = (a, b) => 
+  formatDecimal(toInteger(a) + toInteger(b))
+
+
+export const subtract = (a, b) => 
+  formatDecimal(toInteger(a) - toInteger(b))
+
