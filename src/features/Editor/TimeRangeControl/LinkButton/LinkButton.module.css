@@ -9,7 +9,8 @@
   display: flex;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
-  height: 16px;
+  height: 18px;
   justify-content: center;
+  max-width: 32px;
   padding: 8px;
 }
