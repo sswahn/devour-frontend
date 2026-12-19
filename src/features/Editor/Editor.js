@@ -198,14 +198,15 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-  
-          {/*activeMenu === 'musicMenu' && <MusicMenu />}
+          {activeMenu === 'textMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
+          {/*
+          {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
           {activeMenu === 'filtersMenu' && <FiltersMenu />}
           {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
-          {activeMenu === 'captionMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
-          {activeMenu === 'cardMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} /> */}
+          
+          */}
         </div>
       }
       {loading ? <LoadingSpinner /> : <>
