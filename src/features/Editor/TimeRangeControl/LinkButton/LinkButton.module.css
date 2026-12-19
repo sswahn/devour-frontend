@@ -8,8 +8,9 @@
   cursor: pointer;
   display: flex;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
+  font-size: 10px;
   height: 24px;
   justify-content: center;
+  margin-top: 16px;
   max-width: 56px;
 }
