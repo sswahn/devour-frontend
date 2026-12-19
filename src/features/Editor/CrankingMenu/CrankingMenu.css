@@ -1,0 +1,101 @@
+/* Editor Cranking Menu */
+
+.crank-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #18181b;
+  color: #f4f4f5;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.video-preview {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: #000;
+}
+
+.crank-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.control-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  flex: 1;
+}
+
+input[type="number"] {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Speed Slider & Presets */
+.control-group:last-child {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.speed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.speed-badge {
+  background: #3b82f6;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.speed-slider {
+  width: 100%;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.preset-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.preset-buttons button {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #e4e4e7;
+  padding: 6px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.preset-buttons button:hover {
+  background: #3f3f46;
+}
+
+.preset-buttons button.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
