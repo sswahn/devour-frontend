@@ -194,11 +194,11 @@ function Editor({ openCamera, openPublisher }) {
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
 
-       <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-  
+
       {activeMenu !== null && 
-        <div className={styles.menu} ref={menuRef}>
-          
+        <div ref={menuRef} className={styles.menu}>
+          <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
+  
           {/*activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
           {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
