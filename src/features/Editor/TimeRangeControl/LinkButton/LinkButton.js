@@ -12,7 +12,7 @@ function LinkButton() {
 
   return (
     <button className={styles.linkButton} onClick={onClick} type="button" aria-label="Link inputs" aria-pressed={link}>
-      {link ? <LinkIcon size={16} /> : <LinkSlashIcon size={16} />}</span>
+      {link ? <LinkIcon size={16} /> : <LinkSlashIcon size={16} />}
     </button>
   )
 }
