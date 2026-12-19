@@ -171,7 +171,7 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     if (menuRef.current && !menuRef.current.contains(event.target)) {
-      closeMenu()
+      // closeMenu()
     }
   }
 
