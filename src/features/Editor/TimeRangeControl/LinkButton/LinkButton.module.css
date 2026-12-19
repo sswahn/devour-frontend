@@ -7,6 +7,7 @@
   border-radius: 9999px;
   cursor: pointer;
   display: flex;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   flex-grow: 0; 
   flex-shrink: 0;
   font-size: 12px;
