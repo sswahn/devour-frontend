@@ -55,7 +55,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
     // needs validation path
     setDraft({ start: data.min, end: data.max })
   }
-  
+
+  // Flagged for deletion:
   const formatDecimal = value => {
     if (value === '') {
       return
@@ -67,8 +68,8 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
   // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
   console.log('draftDuration: ', draftDuration)
-  const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
-  console.log('formatedDuration: ', formatedDuration)
+ // const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
+ // console.log('formatedDuration: ', formatedDuration)
   
   return (
     <div className={styles.timeRangeControl}>
@@ -82,7 +83,7 @@ function TimeRangeControl({ start, end, setTimeRange, duration }) {
         onChange={onChange}
         required={true} 
       />
-      <LinkButton duration={formatedDuration} />
+      <LinkButton duration={draftDuration} />
       <TimeInput
         id="end"
         label="End"
