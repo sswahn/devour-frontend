@@ -194,15 +194,9 @@ function Editor({ openCamera, openPublisher }) {
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
 
-      {/*
-        TimeRangeControl is required for all overlays except spliceTool.
-        To make a consistent UI, consider keeping it visiable in all menus 
-        (as opposed to hiding it in a dropdown, like in Text Editor / Text Toolbar).
-      */}
-
        <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-        <TestTimeRangeControl />
-
+       <CrankingMenu videoRef={videoRef} />
+  
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
           
