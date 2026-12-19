@@ -6,6 +6,7 @@
 
 .timeInput label {
   font-size: 12px;
+  text-transform: uppercase;
 }
 
 .timeInput input {
