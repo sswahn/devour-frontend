@@ -8,9 +8,9 @@
   cursor: pointer;
   display: flex;
   font-size: 12px;
-  height: 32;
+  height: 24;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 24px;
   padding: 8px;
   width: 56px;
 }
