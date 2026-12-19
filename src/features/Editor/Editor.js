@@ -129,8 +129,8 @@ function Editor({ openCamera, openPublisher }) {
     // need a 'reset to defaults' button for styles in textEditor
     // consider consolidating textAlign and positioning sliders
     // then replace cartesian plane with reset button
-    const type = id.split('Menu')[0]
-    const { style: existingStyle } = storage.local.get(type) ?? {}
+   // const type = id.split('Menu')[0]
+   // const { style: existingStyle } = storage.local.get(type) ?? {}
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
      // backgroundColor: type === 'card' ? 'black': 'transparent', 
