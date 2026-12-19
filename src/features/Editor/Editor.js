@@ -195,7 +195,6 @@ function Editor({ openCamera, openPublisher }) {
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
 
        <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-       <CrankingMenu videoRef={videoRef} />
   
       {activeMenu !== null && 
         <div className={styles.menu} ref={menuRef}>
