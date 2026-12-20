@@ -46,14 +46,6 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  const toggleMute = () => {
-    setIsMuted(prev => {
-      const mute = !prev
-      videoRef.current.muted = mute
-      return mute
-    }) 
-  }
-
   const pauseVideo = () => {
     videoRef.current.pause()
     setIsPaused(true)
@@ -69,13 +61,21 @@ function Editor({ openCamera, openPublisher }) {
     playVideo()
   }
 
-  const togglePause = () => {
-    setIsPaused(prev => {
-      const paused = !prev
-      paused ? videoRef.current.play() : videoRef.current.pause() // side effects go to useEffects
-      return paused
-    }) 
+  const toggleMute = () => {
+    setIsMuted(prev => !prev) 
   }
+
+  useEffect(() => {
+    videoRef.current.muted = isMuted
+  }, [isMuted])
+
+  const togglePause = () => {
+    setIsPaused(prev => !prev) 
+  }
+
+  useEffect(() => {
+    isPaused ? videoRef.current.play() : videoRef.current.pause()
+  }, [isPaused])
 
   const seek = seconds => {
     const video = videoRef.current
