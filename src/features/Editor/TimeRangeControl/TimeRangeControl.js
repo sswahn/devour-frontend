@@ -55,21 +55,9 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     // needs validation path
     setDraft({ start: data.min, end: data.max })
   }
-
-  // Flagged for deletion:
-  const formatDecimal = value => {
-    if (value === '') {
-      return
-    }
-    // removes trailing 0's from value: 2.00 => 2
-    return String(value).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')
-  }
   
   // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
-  console.log('draftDuration: ', draftDuration)
- // const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
- // console.log('formatedDuration: ', formatedDuration)
 
   useEffect(() => {
     seek(draft.start)
