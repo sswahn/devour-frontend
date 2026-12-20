@@ -52,7 +52,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   }
 
   const handleSliderChange = data => {
-    // needs validation path
+    // slider only needs to change draft/ input values, 
+    // which will trigger onChange validation
     setDraft({ start: data.min, end: data.max })
   }
 
