@@ -29,7 +29,7 @@ function DecreaseButton({ id, decrease }) {
     }, 400)
   }
 
-  const onPointerUp = () => {
+  const onPointerUp = event => {
     cleanup()
   }
 
@@ -37,7 +37,7 @@ function DecreaseButton({ id, decrease }) {
     cleanup()
   }
 
-  const onPointerLeave = () => {
+  const onPointerLeave = event => {
     cleanup()
   }
 
