@@ -1,8 +1,8 @@
 import { useRef, useEffect } from 'react'
 import ChevronLeftIcon from '../../../../components/Icons/ChevronLeftIcon/ChevronLeftIcon'
-import styles from './DecreaseButton.module.css'
+import styles from './DecrementButton.module.css'
 
-function DecreaseButton({ id, decrease }) {
+function DecrementButton({ id, decrement }) {
   const timer = useRef(null)
   const interval = useRef(null)
 
@@ -16,7 +16,7 @@ function DecreaseButton({ id, decrease }) {
   const onKeyDown = event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      decrease(id)
+      decrement(id)
     }
   }
 
@@ -24,7 +24,7 @@ function DecreaseButton({ id, decrease }) {
     decrease(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
-        decrease(id)
+        decrement(id)
       }, 100)
     }, 400)
   }
@@ -49,16 +49,16 @@ function DecreaseButton({ id, decrease }) {
   
   return (
     <button 
-      className={styles.decreaseButton} 
+      className={styles.decrementButton} 
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown} 
       onPointerUp={onPointerUp} 
       onPointerLeave={onPointerLeave}
       onPointerCancel={onPointerCancel} 
-      aria-label="Decrease">
+      aria-label="Decrement">
       <ChevronLeftIcon size={16} />
     </button>
   )
 }
 
-export default DecreaseButton
+export default DecrementButton
