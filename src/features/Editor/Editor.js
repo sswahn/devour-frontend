@@ -48,10 +48,11 @@ function Editor({ openCamera, openPublisher }) {
 
   const seek = seconds => {
     const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(seconds)) {
+    const number = Number(seconds)
+    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(number)) {
       return
     }
-    const value = Math.min(Math.max(0, seconds), video.duration)
+    const value = Math.min(Math.max(0, number), video.duration)
     video.currentTime = value
   } 
 
