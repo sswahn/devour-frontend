@@ -17,7 +17,8 @@ const Header = ({ openAuthentication, openDashboard }) => {
     headerRef.current && scrollEffect(headerRef.current, styles.hidden)
   }, [])
 
-  // no background only icons/logo, and fixed.
+  // no header, profile button, will toggle with login.
+  // (dashboard access via profile page)
   
   return (
     <header ref={headerRef} className={styles.header}>
