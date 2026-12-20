@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
+import { subtract } from '../../../utilities/math'
 import styles from './RecordTimer.module.css'
 
 const MAX_DURATION = 60
@@ -38,7 +39,8 @@ function RecordTimer({ mode, setIsExpired }) {
       return
     }
     const interval = setInterval(() => {
-      setTimer(previous => Math.max(0, previous - 1))
+     // setTimer(prev => Math.max(0, prev - 1))
+      setTimer(prev => Math.max(0, subtract(prev, 1)))
     }, 1000)
 
     return () => {
