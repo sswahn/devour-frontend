@@ -40,7 +40,7 @@ function RecordTimer({ mode, setIsExpired }) {
     }
     const interval = setInterval(() => {
      // setTimer(prev => Math.max(0, prev - 1))
-      setTimer(prev => Math.max(0, subtract(prev, 1)))
+      setTimer(prev => subtract(prev, 1))
     }, 1000)
 
     return () => {
