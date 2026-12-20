@@ -21,7 +21,7 @@ function DecrementButton({ id, decrement }) {
   }
 
   const onPointerDown = event => {
-    decrease(id)
+    decrement(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
         decrement(id)
