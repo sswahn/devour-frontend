@@ -3,11 +3,11 @@ import IncreaseButton from '../IncreaseButton/IncreaseButton'
 import Input from '../../../../components/Input/Input'
 import styles from './TimeInput.module.css'
 
-function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
+function TimeInput({ id, label, value, error, increment, decrement, onChange }) {
   
   return (
     <div className={styles.timeInput}>
-      <DecreaseButton id={id} decrease={decrease} />
+      <DecrementButton id={id} decrement={decrement} />
       <Input
         id={id}
         type="text" 
@@ -17,7 +17,7 @@ function TimeInput({ id, label, value, error, increase, decrease, onChange }) {
         onChange={onChange}
         required={true} 
       />
-      <IncreaseButton id={id} increase={increase} />
+      <IncrementButton id={id} increment={increment} />
     </div>
   )
 }
