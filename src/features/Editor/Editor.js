@@ -47,12 +47,10 @@ function Editor({ openCamera, openPublisher }) {
   const videoRef = useRef(null)
 
   const pauseVideo = () => {
-    videoRef.current.pause()
     setIsPaused(true)
   }
 
   const playVideo = () => {
-    videoRef.current.play()
     setIsPaused(false)
   }
 
@@ -65,13 +63,13 @@ function Editor({ openCamera, openPublisher }) {
     setIsMuted(prev => !prev) 
   }
 
-  useEffect(() => {
-    videoRef.current.muted = isMuted
-  }, [isMuted])
-
   const togglePause = () => {
     setIsPaused(prev => !prev) 
   }
+
+  useEffect(() => {
+    videoRef.current.muted = isMuted
+  }, [isMuted])
 
   useEffect(() => {
     isPaused ? videoRef.current.play() : videoRef.current.pause()
