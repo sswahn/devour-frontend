@@ -1,5 +1,5 @@
-import DecreaseButton from '../DecreaseButton/DecreaseButton'
-import IncreaseButton from '../IncreaseButton/IncreaseButton'
+import DecrementButton from '../DecrementButton/DecrementButton'
+import IncrementButton from '../IncrementButton/IncrementButton'
 import Input from '../../../../components/Input/Input'
 import styles from './TimeInput.module.css'
 
