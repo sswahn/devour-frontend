@@ -1,24 +1,22 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import ChevronLeftIcon from '../../../../components/Icons/ChevronLeftIcon/ChevronLeftIcon'
 import styles from './DecreaseButton.module.css'
 
 function DecreaseButton({ id, decrease }) {
   const timer = useRef(null)
+  const interval = useRef(null)
 
   const cleanup = () => {
-    if (timer.current) { 
-      clearTimeout(timer.current)
-      timer.current = null
-    }
-  }
-
-  const onClick = event => {
-    decrease(id)
+    clearTimeout(timer.current)
+    clearInterval(interval.current)
+    timer.current = null
+    interval.current = null
   }
 
   const onPointerDown = event => {
+    decrease(id)
     timer.current = setTimeout(() => {
-      intervalRef.current = setInterval(() => {
+      interval.current = setInterval(() => {
         decrease(id)
       }, 100)
     }, 400)
@@ -31,9 +29,15 @@ function DecreaseButton({ id, decrease }) {
   const onPointerCancel = event => {
     cleanup()
   }
+
+  useEffect(() => {
+    return () => {
+      cleanup()
+    }
+  }, [])
   
   return (
-    <button className={styles.decreaseButton} onClick={onClick} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} aria-label="Decrease">
+    <button className={styles.decreaseButton} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} aria-label="Decrease">
       <ChevronLeftIcon size={16} />
     </button>
   )
