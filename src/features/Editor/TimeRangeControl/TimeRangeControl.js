@@ -7,16 +7,24 @@ import LinkButton from './LinkButton/LinkButton'
 import RangeSlider from './RangeSlider/RangeSlider'
 import styles from './TimeRangeControl.module.css'
 
-function TimeRangeControl({ start, end, setTimeRange, duration }) {
+function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
 
   const increase = id => {
-    setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
+    setDraft(prev => {
+      const value = add(prev[id], 0.01)
+      seek(value)
+      return { ...prev, [id]: value }
+    })
   }
   
   const decrease = id => {
-    setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
+    setDraft(prev => {
+      const value = subtract(prev[id], 0.01)
+      seek(value)
+      return { ...prev, [id]: value }   
+    })
   }
   
   const normalizeEvent = event => {
