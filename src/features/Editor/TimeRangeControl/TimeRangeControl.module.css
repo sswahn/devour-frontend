@@ -2,7 +2,7 @@
 
 .timeRangeControl {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   padding: 8px;
   width: 100%;
 }
