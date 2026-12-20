@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { add, subtract } from '../../../utilities/math'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
@@ -10,7 +10,6 @@ import styles from './TimeRangeControl.module.css'
 function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
-  const timer = useRef(null)
 
   const increase = id => {
     setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
@@ -57,29 +56,6 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     setDraft({ start: data.min, end: data.max })
   }
 
-  const longPressCancel = () => {
-    if (timer.current) { 
-      clearTimeout(timer.current)
-      timer.current = null
-    }
-  }
-
-  const onLongPressDown = (event, callback) => {
-    timer.current = setTimeout(() => {
-      intervalRef.current = setInterval(() => {
-        callback(event)
-      }, 100)
-    }, 400)
-  }
-
-  const onPressDown = event => {
-    onLongPressDown(event, onChange)
-  }
-
-  const onPressUp = () => {
-    longPressCancel()
-  }
-  
   // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
 
