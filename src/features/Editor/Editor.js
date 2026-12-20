@@ -77,8 +77,8 @@ function Editor({ openCamera, openPublisher }) {
     }) 
   }
 
-  const seek = frame => {
-    videoRef.current.currentTime = frame
+  const seek = seconds => {
+    videoRef.current.currentTime = seconds
   } 
   
   const commitDraft = () => {
@@ -199,7 +199,7 @@ function Editor({ openCamera, openPublisher }) {
 
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
-          <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
+          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration} seek={seek} setTimeRange={setTimeRange} />
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
