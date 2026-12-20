@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { add, subtract } from '../../../utilities/math'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
@@ -12,19 +12,11 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [errors, setErrors] = useState({})
 
   const increase = id => {
-    setDraft(prev => {
-      const value = add(prev[id], 0.01)
-      seek(value)
-      return { ...prev, [id]: value }
-    })
+    setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) })
   }
   
   const decrease = id => {
-    setDraft(prev => {
-      const value = subtract(prev[id], 0.01)
-      seek(value)
-      return { ...prev, [id]: value }   
-    })
+    setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }) 
   }
   
   const normalizeEvent = event => {
@@ -78,6 +70,10 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   console.log('draftDuration: ', draftDuration)
  // const formatedDuration = formatDecimal(draftDuration === '' ? '' : draftDuration)
  // console.log('formatedDuration: ', formatedDuration)
+
+  useEffect(() => {
+    seek(draft.start)
+  }, [draft.start])
   
   return (
     <div className={styles.timeRangeControl}>
