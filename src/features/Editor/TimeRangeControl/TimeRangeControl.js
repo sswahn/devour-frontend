@@ -60,8 +60,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
 
   useEffect(() => {
-    seek(draft.start)
-  }, [draft.start])
+    seek(start)
+  }, [start])
   
   return (
     <div className={styles.timeRangeControl}>
