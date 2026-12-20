@@ -129,8 +129,8 @@ function Editor({ openCamera, openPublisher }) {
     // check that end doesnt OVERLAP the start time of a possible following item:
     // search for next item after currentTime 
     // make sure its greater than currentTime + 3
-    const hasOverlap = data.find(
-      item => item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
+    const hasOverlap = data.find(item => 
+      item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
     )
     const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
     // need a 'reset to defaults' button for styles in textEditor
