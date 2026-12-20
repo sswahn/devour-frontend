@@ -21,12 +21,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   
   const normalizeEvent = event => {
     const { id, value } = event.target
-    const val = value.split(':')[1]
-    const field = id === 'draftDuration' ? 'end' : id // no longer need slider as direct input here
-    const newValue = id === 'draftDuration'
-      ? add(draft.start, val)
-      : val.trim()
-    return { field, value: newValue }
+    const newValue = value.split(':').at(1).trim()
+    return { field: id, value: newValue }
   }
 
   const onChange = event => {
