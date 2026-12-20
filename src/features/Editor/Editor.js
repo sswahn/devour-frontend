@@ -72,13 +72,17 @@ function Editor({ openCamera, openPublisher }) {
   const togglePause = () => {
     setIsPaused(prev => {
       const paused = !prev
-      paused ? videoRef.current.play() : videoRef.current.pause()
+      paused ? videoRef.current.play() : videoRef.current.pause() // side effects go to useEffects
       return paused
     }) 
   }
 
   const seek = seconds => {
-    videoRef.current.currentTime = seconds
+    if (!videoRef.current) {
+      return
+    }
+    const value = Math.min(Math.max(0, seconds), videoRef.current.duration)
+    videoRef.current.currentTime = value
   } 
   
   const commitDraft = () => {
