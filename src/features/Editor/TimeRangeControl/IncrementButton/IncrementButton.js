@@ -21,7 +21,7 @@ function IncrementButton({ id, increment }) {
   }
 
   const onPointerDown = event => {
-    increase(id)
+    increment(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
         increment(id)
