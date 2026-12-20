@@ -76,6 +76,10 @@ function Editor({ openCamera, openPublisher }) {
       return paused
     }) 
   }
+
+  const seek = val => {
+    videoRef.current.currentTime = val
+  } 
   
   const commitDraft = () => {
     try {
