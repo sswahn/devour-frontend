@@ -13,6 +13,13 @@ function DecreaseButton({ id, decrease }) {
     interval.current = null
   }
 
+  const onKeyDown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      decrease(id)
+    }
+  }
+
   const onPointerDown = event => {
     decrease(id)
     timer.current = setTimeout(() => {
@@ -43,6 +50,7 @@ function DecreaseButton({ id, decrease }) {
   return (
     <button 
       className={styles.decreaseButton} 
+      onKeyDown={onKeyDown}
       onPointerDown={onPointerDown} 
       onPointerUp={onPointerUp} 
       onPointerLeave={onPointerLeave}
