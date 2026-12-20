@@ -55,7 +55,7 @@ function IncrementButton({ id, increment }) {
       onPointerUp={onPointerUp} 
       onPointerLeave={onPointerLeave}
       onPointerCancel={onPointerCancel} 
-      aria-label="Increase">
+      aria-label="Increment">
       <ChevronRightIcon size={16} />
     </button>
   )
