@@ -46,6 +46,15 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
+  const seek = seconds => {
+    const video = videoRef.current
+    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(seconds)) {
+      return
+    }
+    const value = Math.min(Math.max(0, seconds), video.duration)
+    video.currentTime = value
+  } 
+
   const pauseVideo = () => {
     setIsPaused(true)
   }
@@ -55,7 +64,7 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const restartVideo = () => {
-    videoRef.current.currentTime = 0
+    seek(0)
     playVideo()
   }
 
@@ -74,15 +83,6 @@ function Editor({ openCamera, openPublisher }) {
   useEffect(() => {
     isPaused ? videoRef.current.play() : videoRef.current.pause()
   }, [isPaused])
-
-  const seek = seconds => {
-    const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(seconds)) {
-      return
-    }
-    const value = Math.min(Math.max(0, seconds), video.duration)
-    video.currentTime = value
-  } 
   
   const commitDraft = () => {
     try {
