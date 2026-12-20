@@ -196,7 +196,7 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} setTimeRange={setTimeRange} duration={videoRef.current?.duration} />
-   
+          {activeMenu === 'textMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
