@@ -17,7 +17,7 @@ const Header = ({ openAuthentication, openDashboard }) => {
     headerRef.current && scrollEffect(headerRef.current, styles.hidden)
   }, [])
 
-  // no background only icons/logo
+  // no background only icons/logo, and fixed.
   
   return (
     <header ref={headerRef} className={styles.header}>
