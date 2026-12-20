@@ -1,8 +1,8 @@
 import { useRef, useEffect } from 'react'
 import ChevronRightIcon from '../../../../components/Icons/ChevronRightIcon/ChevronRightIcon'
-import styles from './IncreaseButton.module.css'
+import styles from './IncrementButton.module.css'
 
-function IncreaseButton({ id, increase }) {
+function IncrementButton({ id, increment }) {
   const timer = useRef(null)
   const interval = useRef(null)
 
@@ -16,7 +16,7 @@ function IncreaseButton({ id, increase }) {
   const onKeyDown = event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      increase(id)
+      increment(id)
     }
   }
 
@@ -24,7 +24,7 @@ function IncreaseButton({ id, increase }) {
     increase(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
-        increase(id)
+        increment(id)
       }, 100)
     }, 400)
   }
@@ -49,7 +49,7 @@ function IncreaseButton({ id, increase }) {
 
   return (
     <button 
-      className={styles.increaseButton} 
+      className={styles.incrementButton} 
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown} 
       onPointerUp={onPointerUp} 
@@ -61,4 +61,4 @@ function IncreaseButton({ id, increase }) {
   )
 }
 
-export default IncreaseButton
+export default IncrementButton
