@@ -1,6 +1,6 @@
-/* Editor Time Range Control Input Decrease Button */
+/* Editor Time Range Control Input Decrement Button */
 
-.decreaseButton {
+.decrementButton {
   align-items: center; 
   background: rgba(0, 0, 0, 0.3);
   border: none;
