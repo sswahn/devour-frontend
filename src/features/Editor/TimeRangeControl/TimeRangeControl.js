@@ -12,11 +12,11 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [errors, setErrors] = useState({})
 
   const increase = id => {
-    setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) })
+    setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
   }
   
   const decrease = id => {
-    setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }) 
+    setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
   }
   
   const normalizeEvent = event => {
