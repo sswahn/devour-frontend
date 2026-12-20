@@ -59,7 +59,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   // Protexts subtract from empty strings
   const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
 
-  useEffect(() => {
+  useEffect(() => { // should probably be where state is defined (parent)
     seek(start)
   }, [start])
   
