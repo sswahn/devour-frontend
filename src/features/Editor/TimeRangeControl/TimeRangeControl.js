@@ -11,11 +11,11 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
 
-  const increase = id => {
+  const increment = id => {
     setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
   }
   
-  const decrease = id => {
+  const decrement = id => {
     setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
   }
   
@@ -67,8 +67,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         label="Start"
         value={`00:${draft.start}`}
         error={errors.start}
-        increase={increase}
-        decrease={decrease}
+        increment={increment}
+        decrement={decrement}
         onChange={onChange}
         required={true} 
       />
@@ -78,8 +78,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         label="End"
         value={`00:${draft.end}`}
         error={errors.end}
-        increase={increase}
-        decrease={decrease}
+        increment={increment}
+        decrement={decrement}
         onChange={onChange}
       />
      
