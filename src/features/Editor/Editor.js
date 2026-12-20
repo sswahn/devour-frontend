@@ -78,11 +78,12 @@ function Editor({ openCamera, openPublisher }) {
   }
 
   const seek = seconds => {
-    if (!videoRef.current) {
+    const video = videoRef.current
+    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(seconds)) {
       return
     }
-    const value = Math.min(Math.max(0, seconds), videoRef.current.duration)
-    videoRef.current.currentTime = value
+    const value = Math.min(Math.max(0, seconds), video.duration)
+    video.currentTime = value
   } 
   
   const commitDraft = () => {
