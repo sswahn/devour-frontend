@@ -22,7 +22,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const normalizeEvent = event => {
     const { id, value } = event.target
     const val = value.split(':')[1]
-    const field = id === 'draftDuration' ? 'end' : id
+    const field = id === 'draftDuration' ? 'end' : id // no longer need slider as direct input here
     const newValue = id === 'draftDuration'
       ? add(draft.start, val)
       : val.trim()
@@ -38,7 +38,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     })
     const nextDraft = { ...draft, [field]: value }
     setDraft(nextDraft)
-    const individualSchema = createIndividualSchema(duration)
+    const individualSchema = createIndividualSchema(duration) // needs to validate isNumber 
     const first = validator(value, field, individualSchema) 
     if (!first.isValid) {
       return setErrors(prev => ({ ...prev, [field]: first.message }))
