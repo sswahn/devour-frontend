@@ -29,7 +29,7 @@ function IncreaseButton({ id, increase }) {
     }, 400)
   }
 
-  const onPointerUp = () => {
+  const onPointerUp = event => {
     cleanup()
   }
 
@@ -37,7 +37,7 @@ function IncreaseButton({ id, increase }) {
     cleanup()
   }
 
-  const onPointerLeave = () => {
+  const onPointerLeave = event => {
     cleanup()
   }
 
@@ -50,7 +50,11 @@ function IncreaseButton({ id, increase }) {
   return (
     <button 
       className={styles.increaseButton} 
-
+      onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown} 
+      onPointerUp={onPointerUp} 
+      onPointerLeave={onPointerLeave}
+      onPointerCancel={onPointerCancel} 
       aria-label="Increase">
       <ChevronRightIcon size={16} />
     </button>
