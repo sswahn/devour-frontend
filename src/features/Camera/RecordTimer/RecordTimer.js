@@ -3,11 +3,20 @@ import useFootage from '../../../hooks/useFootage'
 import styles from './RecordTimer.module.css'
 
 const MAX_DURATION = 60
-
+/*
 const formatTime = seconds => {
   const minutes = Math.floor(seconds / 60)
   const remainingSeconds = seconds % 60
   return `0${minutes}:${String(remainingSeconds).padStart(2, '0')}`
+} */
+
+const formatTime = seconds => {
+  const totalCentiseconds = Math.max(0, Math.ceil(seconds * 100))
+  const mins = Math.floor(totalCentiseconds / 6000)
+  const secs = Math.floor((totalCentiseconds % 6000) / 100)
+  const centisecs = totalCentiseconds % 100
+  const pad = n => String(n).padStart(2, '0')
+  return `${pad(mins)}:${pad(secs)}.${pad(centisecs)}`
 }
 
 function RecordTimer({ mode, setIsExpired }) {
