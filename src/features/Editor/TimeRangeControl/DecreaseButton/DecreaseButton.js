@@ -30,6 +30,10 @@ function DecreaseButton({ id, decrease }) {
     cleanup()
   }
 
+  const onPointerLeave = () => {
+    cleanup()
+  }
+
   useEffect(() => {
     return () => {
       cleanup()
@@ -37,7 +41,13 @@ function DecreaseButton({ id, decrease }) {
   }, [])
   
   return (
-    <button className={styles.decreaseButton} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} aria-label="Decrease">
+    <button 
+      className={styles.decreaseButton} 
+      onPointerDown={onPointerDown} 
+      onPointerUp={onPointerUp} 
+      onPointerLeave={onPointerLeave}
+      onPointerCancel={onPointerCancel} 
+      aria-label="Decrease">
       <ChevronLeftIcon size={16} />
     </button>
   )
