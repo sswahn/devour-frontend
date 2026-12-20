@@ -2,10 +2,10 @@
 
 .recordTimer {
   background: rgba(0, 0, 0, 0.5);
-  border-radius: 10px;
+  border-radius: 5px;
   color: white; 
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-  padding: 4px 8px;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 8px;
   z-index: 300;
 }
