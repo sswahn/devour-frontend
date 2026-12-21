@@ -90,6 +90,13 @@ function Editor({ openCamera, openPublisher }) {
   const commitDraft = () => {
     try {
       validateData(draft, data)
+
+          // this should be validated with the onChange functions where they are set.
+    // possibly with a third schema check, comparing existing data with incoming 
+    const hasOverlap = data.some(item => 
+      item.start > startTime && item.start < defaultEnd
+    )
+
       const id = draft.id
       const type = draft.type
       const text = validator(draft.text.trim(), { ...textSchema, required: type === 'caption' })   // text should not be required for cards
@@ -118,23 +125,17 @@ function Editor({ openCamera, openPublisher }) {
     }
     const { currentTime, duration } = videoRef.current
     const existingData = data.find(item => 
-      currentTime >= Number(item.start) && currentTime <= Number(item.end)
+      currentTime >= item.start && currentTime <= item.end
     )
     if (existingData) {
       console.log('Edit existingData: ', existingData)
       return existingData
     }
-    const newCurrentTime = Math.min(Math.round(currentTime * 100) / 100, duration)
-    const newDuration = Math.floor(duration * 100) / 100
-    const defaultEnd = add(newCurrentTime, 3)
+    const startTime = currentTime * 1000
+    const endTime = startTime + 3000
 
-    // check that end doesnt OVERLAP the start time of a possible following item:
-    // search for next item after currentTime 
-    // make sure its greater than currentTime + 3
-    const hasOverlap = data.find(item => 
-      item.start > Number(newCurrentTime) && item.start < Number(defaultEnd)
-    )
-    const adjustedEnd = hasOverlap ? hasOverlap.start - 1 : Number(defaultEnd)
+
+    
     // need a 'reset to defaults' button for styles in textEditor
     // consider consolidating textAlign and positioning sliders
     // then replace cartesian plane with reset button
@@ -149,8 +150,8 @@ function Editor({ openCamera, openPublisher }) {
       id: crypto.randomUUID(),
       type: '', // type,
       text: '',
-      start: newCurrentTime, 
-      end: Math.min(adjustedEnd, newDuration),
+      start: startTime, 
+      end: endTime,
       style: styleOverides,
       segments: []
     })
