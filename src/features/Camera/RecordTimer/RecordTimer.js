@@ -66,7 +66,7 @@ function RecordTimer({ mode, setIsExpired }) {
   }, [mode])
 
   useEffect(() => {
-    if (timer < 0) {
+    if (timer === 0) {
       setIsExpired(true) 
     }
   }, [timer])
