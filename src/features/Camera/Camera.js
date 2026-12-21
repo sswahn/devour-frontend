@@ -28,7 +28,7 @@ function Camera({ openEditor }) {
   )
   const streamRef = useRef(null)
   const videoRef = useRef(null)
-  const active = useRef(null)
+  const active = useRef(true)
   const promiseControl = useRef(null)
  
   const startCamera = async () => {
