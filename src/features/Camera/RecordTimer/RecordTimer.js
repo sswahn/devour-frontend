@@ -39,15 +39,17 @@ function RecordTimer({ mode, setIsExpired }) {
     if (mode !== 'on') {
       return
     }
-    // Capture the exact end time based on whatever `timer` is when started/resumed
+    
+    // Capture the exact end time based on timer is when started/resumed
     const endTime = performance.now() + timer * 1000
   
     interval.current = setInterval(() => {
       const remainingMs = endTime - performance.now()
-      
+
+      // Trigger expiration right when it hits 0
       if (remainingMs <= 0) {
         setTimer(0)
-        setIsExpired(true) // Trigger expiration right when it hits 0
+        setIsExpired(true) 
         return clearInterval(interval.current)
       }
       
@@ -57,7 +59,7 @@ function RecordTimer({ mode, setIsExpired }) {
     return () => {
       clearInterval(interval.current)
     }
-  }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
+  }, [mode])
 
   return (
     <div className={styles.recordTimer}>
