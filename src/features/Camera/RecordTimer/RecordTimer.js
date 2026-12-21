@@ -1,23 +1,12 @@
 import { useState, useEffect } from 'react'
 import * as config from '../../../config'
 import storage from '../../../utilities/storage'
+import { formatTime } from '../../../utilities/formatTime'
 import styles from './RecordTimer.module.css'
-
-const MAX_DURATION = 60 * 1000
-
-// make a utility:
-const formatTime = milliseconds => {
-  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds / 10))
-  const mins = Math.floor(totalCentiseconds / 6000)
-  const secs = Math.floor((totalCentiseconds % 6000) / 100)
-  const centisecs = totalCentiseconds % 100
-  const pad = n => String(n).padStart(2, '0')
-  return `${pad(mins)}:${pad(secs)}.${pad(centisecs)}`
-}
 
 function RecordTimer({ mode, setIsExpired }) {
   const [timer, setTimer] = useState(() => 
-    storage.local.get(config.storage.timer) ?? MAX_DURATION
+    storage.local.get(config.storage.timer) ?? 60 * 1000
   )
   
   useEffect(() => {
