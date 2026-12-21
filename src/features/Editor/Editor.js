@@ -48,14 +48,14 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  const seek = seconds => {
+  const seek = milliseconds => {
     const video = videoRef.current
-    const number = Number(seconds)
-    if (!video || !Number.isFinite(video.duration) || !Number.isFinite(number)) {
+    if (!video || !Number.isFinite(video.duration)) {
       return
     }
-    const value = Math.min(Math.max(0, number), video.duration)
-    video.currentTime = value
+    const clampMin = Math.max(0, milliseconds)
+    const clampMax = Math.min(clampMin, video.duration)
+    video.currentTime = clampMax
   } 
 
   const pauseVideo = () => {
@@ -180,6 +180,10 @@ function Editor({ openCamera, openPublisher }) {
       document.removeEventListener('click', offClickToClose)
     }
   }, [offClickToClose])
+
+  useEffect(() => {
+    seek(draft.start)
+  }, [draft.start])
 
   // move figure, this is a section
   return (
