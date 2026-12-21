@@ -40,7 +40,6 @@ function Editor({ openCamera, openPublisher }) {
     style: {},
     segments: []
   })
-  const [activeMenu, setActiveMenu] = useState(null)
   const [isMuted, setIsMuted] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -195,7 +194,7 @@ function Editor({ openCamera, openPublisher }) {
 
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
-          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration} seek={seek} setTimeRange={setTimeRange} />
+          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1000} setTimeRange={setTimeRange} />
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
