@@ -117,11 +117,15 @@ function Camera({ openEditor }) {
   }
 
   useEffect(() => {
-    light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
+    if (streamRef.current) {
+      light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
+    }
   }, [light])
 
   useEffect(() => {
-    mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
+    if (streamRef.current) {
+      mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
+    }
   }, [mute])
 
   const toggleOverlay = id => {
