@@ -158,32 +158,39 @@ function Camera({ openEditor }) {
   }
 
   const onVisibilityChange = () => {
-    if (document.visibilityState === 'hidden') {
-      stopCamera()
-    }
+    setIsVisible(document.visibilityState === 'hidden')
   }
   
   const onPageHide = () => {
-    stopCamera()
+    setIsVisible(false)
+  }
+
+  const onPageShow = () => {
+    setIsVisible(true)
   }
   
   useEffect(() => {
+    if (!isVisible) {
+      return stopCamera()
+    }
     if (streamRef.current) {
-      stopCamera() // stops on facingMode change
+      stopCamera()
     }
     startCamera()
     return () => {
       activeRef.current = false
       stopCamera()
     }
-  }, [facingMode])
+  }, [facingMode, isVisible])
 
   useEffect(() => {
     document.addEventListener('visibilitychange', onVisibilityChange) // 1. Fires when switching tabs, minimizing the browser, or locking the phone
     window.addEventListener('pagehide', onPageHide) // 2. Fires reliably on iOS Safari when navigating away or entering bfcache
+    window.addEventListener('pageshow', onPageShow)
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
     }
   }, [onVisibilityChange, onPageHide])
 
