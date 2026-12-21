@@ -32,7 +32,7 @@ function Interface() {
   return (
     <>
       <div id="app-shell" inert={!!isActive}>
-        {!isFullscreen && <Header />}
+        {/* !isFullscreen && <Header /> */}
         <Main />
         {/* isMobile && <MobileNav /> */}
         <MobileNav /> 
