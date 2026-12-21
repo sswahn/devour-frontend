@@ -157,7 +157,7 @@ function Camera({ openEditor }) {
 
   useEffect(() => {
     if (isExpired) {
-      alert('Time expired.')
+      alert('Maximum video duration exceeded.')
     }
   }, [isExpired])
   
