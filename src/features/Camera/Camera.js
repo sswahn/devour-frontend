@@ -151,7 +151,8 @@ function Camera({ openEditor }) {
   const onPageHide = () => {
     stopCamera()
   }
-  
+
+  // this needs attention
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false
