@@ -44,9 +44,13 @@ function RecordTimer({ mode, setIsExpired }) {
   
     interval.current = setInterval(() => {
       const remainingMs = endTime - performance.now()
+      
       if (remainingMs <= 0) {
-        return setTimer(0)
+        setTimer(0)
+        setIsExpired(true) // Trigger expiration right when it hits 0
+        return clearInterval(interval.current)
       }
+      
       setTimer(Number((remainingMs / 1000).toFixed(2)))
     }, 10)
   
@@ -55,6 +59,7 @@ function RecordTimer({ mode, setIsExpired }) {
     }
   }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
 
+  /*
   useEffect(() => {
     if (mode === 'on' && timer === 0) {
       setIsExpired(true)
@@ -62,7 +67,6 @@ function RecordTimer({ mode, setIsExpired }) {
     }
   }, [mode, timer, setIsExpired])
 
-  /*
   useEffect(() => {
     if (mode !== 'on') {
       return
