@@ -28,18 +28,18 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
       delete next[id]
       return next
     })
+    const individualSchema = createIndividualSchema(duration) // needs to validate isNumber 
+    const individual = validator(parsedValue, id, individualSchema) 
+    if (!individual.isValid) {
+      return setErrors(prev => ({ ...prev, [id]: individual.message }))
+    }
     const parsedValue = parseTime(value)
     const nextDraft = { ...draft, [id]: parsedValue }
     setDraft(nextDraft)
-    const individualSchema = createIndividualSchema(duration) // needs to validate isNumber 
-    const first = validator(parsedValue, id, individualSchema) 
-    if (!first.isValid) {
-      return setErrors(prev => ({ ...prev, [id]: first.message }))
-    }
     const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
-    const second = validator(parsedValue, id, comparisonSchema)
-    if (!second.isValid) {
-      return setErrors(prev => ({ ...prev, [id]: second.message }))
+    const comparison = validator(parsedValue, id, comparisonSchema)
+    if (!comparison.isValid) {
+      return setErrors(prev => ({ ...prev, [id]: comparison.message }))
     }
     setTimeRange({ target: { id, value: parsedValue } })
   }
@@ -50,13 +50,6 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     setDraft({ start: data.min, end: data.max })
   }
 
-  // Protexts subtract from empty strings
-  const draftDuration = draft.start === '' || draft.end === '' ? '' : subtract(draft.end, draft.start)
-
-  useEffect(() => { // should probably be where state is defined (parent)
-    seek(start)
-  }, [start])
-  
   return (
     <div className={styles.timeRangeControl}>
       <TimeInput
@@ -69,7 +62,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         onChange={onChange}
         required={true} 
       />
-      <LinkButton duration={draftDuration} />
+      <LinkButton duration={draft.end - draft.start} />
       <TimeInput
         id="end"
         label="End"
@@ -82,7 +75,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
      
       {/*
 
-       <RangeSlider value={draftDuration} max={duration} onChange={handleSliderChange} />
+       <RangeSlider value={draft.end - draft.start} max={duration} onChange={handleSliderChange} />
       
       <div>
         <label htmlFor="draftDuration">
