@@ -6,7 +6,7 @@ const MAX_DURATION = 60 * 1000
 
 // make a utility:
 const formatTime = milliseconds => {
-  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds * 10))
+  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds / 10))
   const mins = Math.floor(totalCentiseconds / 6000)
   const secs = Math.floor((totalCentiseconds % 6000) / 100)
   const centisecs = totalCentiseconds % 100
