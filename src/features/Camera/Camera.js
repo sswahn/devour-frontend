@@ -157,7 +157,7 @@ function Camera({ openEditor }) {
 
   useEffect(() => {
     if (isExpired) {
-      stopCamera()
+      alert('Time expired.')
     }
   }, [isExpired])
   
