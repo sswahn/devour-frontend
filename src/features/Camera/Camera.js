@@ -107,7 +107,7 @@ function Camera({ openEditor }) {
   }
 
   const toggleLight = () => {
-    setLight(prev => {
+    setLight(prev => { // make pure
       const light = !prev
       light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
       return light
@@ -115,7 +115,7 @@ function Camera({ openEditor }) {
   }
 
   const toggleMute = () => {
-    setMute(prev => {
+    setMute(prev => { // make pure
       const mute = !prev
       mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
       return mute
