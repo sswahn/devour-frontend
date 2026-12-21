@@ -2651,85 +2651,58 @@ __webpack_require__.r(__webpack_exports__);
 
 const Overlays = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_1__.lazy)(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js"), __webpack_require__.e("node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js")]).then(() => (__webpack_require__(/*! ../Overlays/Overlays */ 3280))));
 function Interface() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(10);
-  const [, setIsMobile] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(7);
   const {
     isActive
   } = (0,_hooks_useOverlay__WEBPACK_IMPORTED_MODULE_4__["default"])();
   (0,_hooks_useFullscreen__WEBPACK_IMPORTED_MODULE_2__["default"])();
   (0,_hooks_useScrollLock__WEBPACK_IMPORTED_MODULE_3__["default"])(isActive);
   (0,_hooks_useContextMenu__WEBPACK_IMPORTED_MODULE_6__["default"])();
-  let t0;
-  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t0 = () => {
-      const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-      const mobileRegex = /android|blackberry|iphone|ipad|ipod|opera mini|iemobile|wpdesktop/i;
-      setIsMobile(mobileRegex.test(userAgent));
-    };
-    $[0] = t0;
-  } else {
-    t0 = $[0];
-  }
-  const detectMobile = t0;
+  const t0 = !!isActive;
   let t1;
   let t2;
-  if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = () => {
-      detectMobile();
-    };
-    t2 = [];
-    $[1] = t1;
-    $[2] = t2;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
+    $[0] = t1;
+    $[1] = t2;
   } else {
-    t1 = $[1];
-    t2 = $[2];
+    t1 = $[0];
+    t2 = $[1];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
-  const t3 = !!isActive;
-  let t4;
-  let t5;
-  if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
-    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
-    $[3] = t4;
-    $[4] = t5;
-  } else {
-    t4 = $[3];
-    t5 = $[4];
-  }
-  let t6;
-  if ($[5] !== t3) {
-    t6 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+  let t3;
+  if ($[2] !== t0) {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
       id: "app-shell",
-      inert: t3,
-      children: [t4, t5]
+      inert: t0,
+      children: [t1, t2]
     });
-    $[5] = t3;
-    $[6] = t6;
+    $[2] = t0;
+    $[3] = t3;
   } else {
-    t6 = $[6];
+    t3 = $[3];
   }
-  let t7;
-  if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
-    t7 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
+  let t4;
+  if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
       fallback: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(Overlays, {})
     });
-    $[7] = t7;
+    $[4] = t4;
   } else {
-    t7 = $[7];
+    t4 = $[4];
   }
-  let t8;
-  if ($[8] !== t6) {
-    t8 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-      children: [t6, t7]
+  let t5;
+  if ($[5] !== t3) {
+    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+      children: [t3, t4]
     });
-    $[8] = t6;
-    $[9] = t8;
+    $[5] = t3;
+    $[6] = t5;
   } else {
-    t8 = $[9];
+    t5 = $[6];
   }
-  return t8;
+  return t5;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Interface);
 
@@ -7787,4 +7760,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.272faad45f1ec2a69983.js.map
+//# sourceMappingURL=main.02f56eb3dfa096c5ad17.js.map
