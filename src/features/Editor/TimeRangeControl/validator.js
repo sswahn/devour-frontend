@@ -9,6 +9,7 @@ const compare = (a, b) => {
 const rules = {
   required: value => value !== '',
   nonNegative: value => Number(value) >= 0,
+  hasLetters: value => /[a-zA-Z]/.test(value),
   beforeDuration: (value, duration) => Number(value) < duration,
   withinDuration: (value, duration) => Number(value) <= duration,
   pattern: (value, pattern) => pattern.test(String(value)),
@@ -29,6 +30,7 @@ const rules = {
 const errorMessages = {
   required: () => 'This field is required.',
   nonNegative: () => 'Must be a non-negative number.',
+  hasLetters:  => 'Must not contain letters.',
   beforeDuration: () => 'Must begin before the video ends.',
   withinDuration: () => 'Must not exceed the video duration.',
   pattern: () => `Must be between 0 and 60 with up to two decimal places.`,
