@@ -20,8 +20,11 @@ function DecrementButton({ id, decrement }) {
     }
   }
 
-  const onPointerDown = event => {
+  const onContextMenu = event => {
     event.preventDefault()
+  }
+
+  const onPointerDown = event => {
     decrement(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
@@ -52,6 +55,7 @@ function DecrementButton({ id, decrement }) {
     <button 
       className={styles.decrementButton} 
       onKeyDown={onKeyDown}
+      onContextMenu={onContextMenu}
       onPointerDown={onPointerDown} 
       onPointerUp={onPointerUp} 
       onPointerLeave={onPointerLeave}
