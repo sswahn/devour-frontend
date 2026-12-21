@@ -1,15 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
-import { subtract } from '../../../utilities/math'
 import styles from './RecordTimer.module.css'
 
 const MAX_DURATION = 60
-/*
-const formatTime = seconds => {
-  const minutes = Math.floor(seconds / 60)
-  const remainingSeconds = seconds % 60
-  return `0${minutes}:${String(remainingSeconds).padStart(2, '0')}`
-} */
 
 const formatTime = seconds => {
   const totalCentiseconds = Math.max(0, Math.ceil(seconds * 100))
