@@ -38,6 +38,34 @@ function RecordTimer({ mode, setIsExpired }) {
     if (mode !== 'on') {
       return
     }
+  
+    // Capture the exact end time based on whatever `timer` is when started/resumed
+    const endTime = performance.now() + timer * 1000
+  
+    const interval = setInterval(() => {
+      const remainingMs = endTime - performance.now()
+  
+      if (remainingMs <= 0) {
+        clearInterval(interval)
+        setTimer(0)
+        // Optional: setMode('off') if you want it to switch modes automatically at 0
+        return
+      }
+  
+      setTimer(Number((remainingMs / 1000).toFixed(2)))
+    }, 10)
+  
+    return () => {
+      clearInterval(interval)
+    }
+  }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
+
+
+  /*
+  useEffect(() => {
+    if (mode !== 'on') {
+      return
+    }
     const interval = setInterval(() => {
      // setTimer(prev => Math.max(0, prev - 1))
       setTimer(prev => subtract(prev, 0.01))
@@ -47,6 +75,7 @@ function RecordTimer({ mode, setIsExpired }) {
       clearInterval(interval)
     }
   }, [mode])
+  */
 
   useEffect(() => {
     if (mode === 'on' && timer === 0) {
