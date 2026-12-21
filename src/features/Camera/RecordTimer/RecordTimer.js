@@ -22,7 +22,10 @@ const formatTime = seconds => {
 
 function RecordTimer({ mode, setIsExpired }) {
   const { footage } = useFootage()
-  const [timer, setTimer] = useState(MAX_DURATION)
+  const [timer, setTimer] = useState(() => {
+    const totalDuration = footage.reduce((total, clip) => total + clip.duration, 0)
+    return Math.max(0, Math.ceil(MAX_DURATION - totalDuration))
+  )
   const interval = useRef(null)
 
   useEffect(() => {
@@ -31,12 +34,11 @@ function RecordTimer({ mode, setIsExpired }) {
     }
     const totalDuration = footage.reduce((total, clip) => total + clip.duration, 0)
     const timeRemaining = Math.max(0, Math.ceil(MAX_DURATION - totalDuration))
-    setTimer(timeRemaining)
     setIsExpired(timeRemaining === 0)
   }, [footage])
 
   useEffect(() => {
-    if (mode !== 'on') {
+    if (mode !== 'on' || isExpired) {
       return
     }
     // Capture the exact end time based on whatever `timer` is when started/resumed
@@ -58,31 +60,6 @@ function RecordTimer({ mode, setIsExpired }) {
       clearInterval(interval.current)
     }
   }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
-
-  /*
-  useEffect(() => {
-    if (mode === 'on' && timer === 0) {
-      setIsExpired(true)
-      clearInterval(interval.current)
-    }
-  }, [mode, timer, setIsExpired])
-
-  useEffect(() => {
-    if (mode !== 'on') {
-      return
-    }
-    const interval = setInterval(() => {
-     // setTimer(prev => Math.max(0, prev - 1))
-      setTimer(prev => subtract(prev, 0.01))
-    }, 10)
-
-    return () => {
-      clearInterval(interval)
-    }
-  }, [mode])
-  */
-
-
 
   return (
     <div className={styles.recordTimer}>
