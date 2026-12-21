@@ -20,8 +20,11 @@ function IncrementButton({ id, increment }) {
     }
   }
 
-  const onPointerDown = event => {
+  const onContextMenu = event => {
     event.preventDefault()
+  }
+
+  const onPointerDown = event => {
     increment(id)
     timer.current = setTimeout(() => {
       interval.current = setInterval(() => {
@@ -52,6 +55,7 @@ function IncrementButton({ id, increment }) {
     <button 
       className={styles.incrementButton} 
       onKeyDown={onKeyDown}
+      onContextMenu={onContextMenu}
       onPointerDown={onPointerDown} 
       onPointerUp={onPointerUp} 
       onPointerLeave={onPointerLeave}
