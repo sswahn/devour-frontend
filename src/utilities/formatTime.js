@@ -7,3 +7,13 @@ export const formatTime = milliseconds => {
   const pad = n => String(n).padStart(2, '0')
   return `${pad(mins)}:${pad(secs)}.${pad(centisecs)}`
 }
+
+export const parseTime = value => {
+  const [minutes, seconds] = value.split(':')
+  const [secs, centiseconds] = seconds.split('.')
+  return (
+    Number(minutes) * 60000 +
+    Number(secs) * 1000 +
+    Number(centiseconds) * 10
+  )
+}
