@@ -166,6 +166,7 @@ function Camera({ openEditor }) {
   }
   
   useEffect(() => {
+    mounted = true
     if (streamRef.current) {
       stopCamera() // stops on facingMode change
     }
