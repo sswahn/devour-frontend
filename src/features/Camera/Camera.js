@@ -17,6 +17,7 @@ function Camera({ openEditor }) {
   const [mode, setMode] = useState('off')
   const [cameraType, setCameraType] = useState('video')
   const [isExpired, setIsExpired] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
   const [light, setLight] = useState(false)
   const [mute, setMute] = useState(false)
   const [overlay, setOverlay] = useState(null)
