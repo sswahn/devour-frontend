@@ -51,7 +51,7 @@ function RecordTimer({ mode, setIsExpired }) {
     }, 10)
   
     return () => {
-      clearInterval(interval)
+      clearInterval(interval.current)
     }
   }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
 
