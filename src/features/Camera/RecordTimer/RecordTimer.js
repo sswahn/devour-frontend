@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import * as config from '../../../config'
 import storage from '../../../utilities/storage'
-import { formatTime } from '../../../utilities/formatTime'
+import { formatTime } from '../../../utilities/time'
 import styles from './RecordTimer.module.css'
 
 function RecordTimer({ mode, setIsExpired }) {
