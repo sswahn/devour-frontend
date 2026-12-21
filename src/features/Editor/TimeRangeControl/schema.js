@@ -4,6 +4,7 @@ const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
 export const createIndividualSchema = duration => ({
   start: {
     required: true,
+    hasLetters: false,
     nonNegative: true,
     pattern: TIME_PATTERN,
     beforeDuration: duration,
