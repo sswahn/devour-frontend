@@ -90,13 +90,6 @@ function Editor({ openCamera, openPublisher }) {
   const commitDraft = () => {
     try {
       validateData(draft, data)
-
-          // this should be validated with the onChange functions where they are set.
-    // possibly with a third schema check, comparing existing data with incoming 
-    const hasOverlap = data.some(item => 
-      item.start > startTime && item.start < defaultEnd
-    )
-
       const id = draft.id
       const type = draft.type
       const text = validator(draft.text.trim(), { ...textSchema, required: type === 'caption' })   // text should not be required for cards
@@ -104,6 +97,11 @@ function Editor({ openCamera, openPublisher }) {
       const end = validator(draft.end, endSchema)
       const style = draft.style
       const segments = normalizeSegments(text, draft.segments)
+
+      // if remember checkbox is checked, set draft to storage
+      // storage.local.set('text', draft)
+      
+      
       createSidecarData({ id, type, text, start, end, style, segments })
       setDraft({
         id: '',
@@ -124,27 +122,18 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     const { currentTime, duration } = videoRef.current
+    const startTime = currentTime * 1000
+    const endTime = Math.min(startTime + 3000, duration * 1000)
     const existingData = data.find(item => 
-      currentTime >= item.start && currentTime <= item.end
+      startTime < item.end && endTime > item.start
     )
     if (existingData) {
-      console.log('Edit existingData: ', existingData)
       return existingData
     }
-    const startTime = currentTime * 1000
-    const endTime = startTime + 3000
-
-
-    
-    // need a 'reset to defaults' button for styles in textEditor
-    // consider consolidating textAlign and positioning sliders
-    // then replace cartesian plane with reset button
-   // const type = id.split('Menu')[0]
-   // const { style: existingStyle } = storage.local.get(type) ?? {}
+    const { style: existingStyle } = storage.local.get('text') ?? {}
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
-     // backgroundColor: type === 'card' ? 'black': 'transparent', 
-    //  ...existingStyle
+      ...existingStyle
     }
     setDraft({
       id: crypto.randomUUID(),
@@ -191,10 +180,6 @@ function Editor({ openCamera, openPublisher }) {
       document.removeEventListener('click', offClickToClose)
     }
   }, [offClickToClose])
-
-  useEffect(() => {
-    // storage.local.set(draft.type, draft)
-  }, [draft])
 
   // move figure, this is a section
   return (
