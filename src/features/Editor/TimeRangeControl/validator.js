@@ -6,10 +6,10 @@ const compare = (a, b) => {
 const rules = {
   required: value => value !== '',
   hasLetters: value => /[a-zA-Z]/.test(value),
+  pattern: (value, pattern) => pattern.test(String(value)),
   nonNegative: value => value >= 0,
   beforeDuration: (value, duration) => value < duration,
   withinDuration: (value, duration) => value <= duration,
-  pattern: (value, pattern) => pattern.test(String(value)),
   beforeEnd: (value, end) => value < end,
   afterStart: (value, start) => value > start,
   minDuration: (value, { otherValue, field, min }) =>
