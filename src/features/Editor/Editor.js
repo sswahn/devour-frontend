@@ -40,6 +40,7 @@ function Editor({ openCamera, openPublisher }) {
     style: {},
     segments: []
   })
+  const [activeMenu, setActiveMenu] = useState(null)
   const [isMuted, setIsMuted] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -116,7 +117,7 @@ function Editor({ openCamera, openPublisher }) {
     }
   }
 
-  const createDraft = id => {
+  const initiateDraft = id => {
     if (!videoRef.current) {
       return
     }
@@ -136,7 +137,7 @@ function Editor({ openCamera, openPublisher }) {
     }
     setDraft({
       id: crypto.randomUUID(),
-      type: '', // type,
+      type: '', // might not need type
       text: '',
       start: startTime, 
       end: endTime,
@@ -152,7 +153,7 @@ function Editor({ openCamera, openPublisher }) {
   const openMenu = id => {
     pauseVideo()
     if (id !== 'spliceToolMenu') {
-      createDraft(id)
+      initiateDraft(id)
     }
     setActiveMenu(id)
   }
