@@ -1,25 +1,19 @@
-import { toInteger, subtract } from '../../../utilities/math'
 
 const compare = (a, b) => {
-  const left = toInteger(a)
-  const right = toInteger(b)
-  return left === right ? 0 : left > right ? 1 : -1
+  return a === b ? 0 : a > b ? 1 : -1
 }
 
 const rules = {
   required: value => value !== '',
-  nonNegative: value => Number(value) >= 0,
   hasLetters: value => /[a-zA-Z]/.test(value),
-  beforeDuration: (value, duration) => Number(value) < duration,
-  withinDuration: (value, duration) => Number(value) <= duration,
+  nonNegative: value => value >= 0,
+  beforeDuration: (value, duration) => value < duration,
+  withinDuration: (value, duration) => value <= duration,
   pattern: (value, pattern) => pattern.test(String(value)),
-  beforeEnd: (value, end) => Number(value) < end,
-  afterStart: (value, start) => Number(value) > start,
+  beforeEnd: (value, end) => value < end,
+  afterStart: (value, start) => value > start,
   minDuration: (value, { otherValue, field, min }) =>
-    compare(field === 'start'
-      ? subtract(otherValue, value)
-      : subtract(value, otherValue),
-      min) >= 0
+    compare(field === 'start' ? (otherValue - value) : (value - otherValue), min) >= 0
   /*minDuration: (value, {otherValue, field, min}) => 
     field === 'start' 
       ? otherValue - Number(value) >= min 
