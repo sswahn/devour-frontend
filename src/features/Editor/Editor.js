@@ -124,12 +124,14 @@ function Editor({ openCamera, openPublisher }) {
     const { currentTime, duration } = videoRef.current
     const startTime = currentTime * 1000
     const endTime = Math.min(startTime + 3000, duration * 1000)
+    /*
     const existingData = data.find(item => 
       startTime < item.end && endTime > item.start
     )
     if (existingData) {
       return existingData
     }
+    */
     const { style: existingStyle } = storage.local.get('text') ?? {}
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
