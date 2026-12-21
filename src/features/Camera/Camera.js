@@ -30,14 +30,14 @@ function Camera({ openEditor }) {
   const videoRef = useRef(null)
   const isFirstRender = useRef(true)
   const startPromiseRef = useRef(null)
-  let mounted = true
+  const mountedRef = useRef(true)
  
   const startCamera = async () => {
     // Wait for any previous acquisition to finish.
     if (startPromiseRef.current) {
       await startPromiseRef.current.catch(console.error)
     }
-    if (!mounted) { 
+    if (!mountedRef.current) { 
       return // The component may have been cleaned up while waiting.
     }
     const request = camera.on({ video: { facingMode: { ideal: facingMode } }})
@@ -45,7 +45,7 @@ function Camera({ openEditor }) {
     try {
       const stream = await request
      // const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
-      if (!mounted) { // avoids race condition with stopCamra on unmount
+      if (!mountedRef.current) { // avoids race condition with stopCamra on unmount
         return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
       streamRef.current = stream
@@ -169,13 +169,12 @@ function Camera({ openEditor }) {
   }
   
   useEffect(() => {
-    mounted = true
     if (streamRef.current) {
       stopCamera() // stops on facingMode change
     }
     startCamera()
     return () => {
-      mounted = false
+      mountedRef.current = false
       stopCamera()
     }
   }, [facingMode])
