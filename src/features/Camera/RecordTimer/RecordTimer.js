@@ -17,7 +17,9 @@ const formatTime = seconds => {
 function RecordTimer({ mode, setIsExpired }) {
   const { footage } = useFootage()
   const [timer, setTimer] = useState(MAX_DURATION)
-  const interval = useRef(null)
+  //const interval = useRef(null)
+  const timerRef = useRef(timer)
+  const animationFrameRef = useRef(null)
 
   useEffect(() => {
     if (mode === 'on') {
@@ -29,6 +31,7 @@ function RecordTimer({ mode, setIsExpired }) {
     setIsExpired(timeRemaining === 0)
   }, [footage])
 
+  /*
   useEffect(() => {
     if (mode !== 'on') {
       return
@@ -54,7 +57,45 @@ function RecordTimer({ mode, setIsExpired }) {
       clearInterval(interval.current)
     }
   }, [mode])
+  */
 
+
+
+  // Run smooth, high-precision countdown synced to screen repaints
+  useEffect(() => {
+    if (mode !== 'on' || timerRef.current <= 0) {
+      return
+    }
+
+    const endTime = performance.now() + timerRef.current * 1000
+
+    const updateTimer = () => {
+      const remainingMs = endTime - performance.now()
+
+      if (remainingMs <= 0) {
+        setTimer(0)
+        setIsExpired(true)
+        return
+      }
+
+      const nextTime = Number((remainingMs / 1000).toFixed(2))
+      // Only trigger a React re-render when the displayed hundredth actually changes
+      if (nextTime !== timerRef.current) {
+        setTimer(nextTime)
+      }
+
+      animationFrameRef.current = requestAnimationFrame(updateTimer)
+    }
+
+    animationFrameRef.current = requestAnimationFrame(updateTimer)
+
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current)
+      }
+    }
+  }, [mode, setIsExpired])
+  
   return (
     <div className={styles.recordTimer}>
       {formatTime(timer)}
