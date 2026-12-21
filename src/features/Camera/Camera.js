@@ -52,6 +52,8 @@ function Camera({ openEditor }) {
     } catch (error) {
       console.error('Error accessing camera. Please try again.') // display error then close overlay or recover
       throw error
+    } finally {
+      startPromiseRef.current = null
     }
   }
 
@@ -107,10 +109,10 @@ function Camera({ openEditor }) {
     */
 
  
-    const capabilities = camera.getCapabilities(streamRef.current)
-    const settings = camera.getSettings(streamRef.current)
-    console.log('camera capabilities', capabilities)
-    console.log('camera settings', settings)
+    // const capabilities = camera.getCapabilities(streamRef.current)
+   // const settings = camera.getSettings(streamRef.current)
+    //console.log('camera capabilities', capabilities)
+   // console.log('camera settings', settings)
   }
 
   const toggleFacingMode = () => {
@@ -162,26 +164,17 @@ function Camera({ openEditor }) {
   const onPageHide = () => {
     stopCamera()
   }
-
-  // this needs attention
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-    stopCamera()
-    startCamera()
-  }, [facingMode])
   
   useEffect(() => {
-    if (!streamRef.current) {
-      startCamera()
+    if (streamRef.current) {
+      stopCamera() // stops on facingMode change
     }
+    startCamera()
     return () => {
       mounted = false
       stopCamera()
     }
-  }, [])
+  }, [facingMode])
 
   useEffect(() => {
     document.addEventListener('visibilitychange', onVisibilityChange) // 1. Fires when switching tabs, minimizing the browser, or locking the phone
@@ -200,42 +193,6 @@ function Camera({ openEditor }) {
     storage.local.set(config.storage.preferences, preferences)
   }, [preferences])
 
-  useEffect(() => {
-  let active = true
-
-  const startCamera = async () => {
-
-
-
-
-      // Never retain a stream from an obsolete effect.
-      if (!active) {
-        camera.off(stream)
-        return
-      }
-
-      streamRef.current = stream
-      videoRef.current.srcObject = stream
-
-    } catch (error) {
-      if (active) {
-        console.error('Error accessing camera:', error)
-      }
-    } finally {
-      if (startPromiseRef.current === request) {
-        startPromiseRef.current = null
-      }
-    }
-  }
-
-  stopCamera()
-  startCamera()
-
-  return () => {
-    active = false
-    stopCamera()
-  }
-}, [facingMode, stopCamera])
   
   return (
     <section className={styles.camera}>
@@ -267,7 +224,7 @@ function Camera({ openEditor }) {
         openEditor={next}
       />
       {overlay === 'gridlines' && <GridlinesOverlay />}
-      {overlay === 'settings' && <SettingsMenu capabilities={capabilities} setCapabilities={setCapabilities} />}
+      {overlay === 'settings' && <SettingsMenu />}
     </section>
   )
 }
