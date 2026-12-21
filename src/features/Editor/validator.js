@@ -10,7 +10,7 @@ export const validateData = (draft, data) => {
   if (hasOverlap) {
     throw new Error('Data overlaps with an existing item.')
   }
-  return activeData
+  return draft
 }
 
   // maximum of 42 characters per line, 2 lines max
