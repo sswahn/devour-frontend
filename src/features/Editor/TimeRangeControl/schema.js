@@ -1,5 +1,5 @@
 
-const TIME_PATTERN = /^(?:(?:[0-5]?\d)?\.\d{1,2}|[0-5]?\d|60(?:\.0{1,2})?)$/
+const TIME_PATTERN = /^[0-5][0-9]:[0-5][0-9]\.[0-9]{2}$/
 
 export const createFormatSchema = () => ({
   start: {
