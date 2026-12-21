@@ -4,6 +4,7 @@ import styles from './RecordTimer.module.css'
 
 const MAX_DURATION = 60
 
+// make a utility:
 const formatTime = seconds => {
   const totalCentiseconds = Math.max(0, Math.ceil(seconds * 100))
   const mins = Math.floor(totalCentiseconds / 6000)
