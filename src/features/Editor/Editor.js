@@ -27,6 +27,8 @@ import styles from './Editor.module.css'
 
 // cards menu should allow, take photo, take photo from current frame, seledt from current photos
 
+// set start end as values js can math, the format on presentation with utility, (delete math util)
+
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [draft, setDraft] = useState({
