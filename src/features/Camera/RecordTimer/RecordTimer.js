@@ -2,11 +2,11 @@ import { useState, useRef, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
 import styles from './RecordTimer.module.css'
 
-const MAX_DURATION = 60
+const MAX_DURATION = 60 * 1000
 
 // make a utility:
-const formatTime = seconds => {
-  const totalCentiseconds = Math.max(0, Math.ceil(seconds * 100))
+const formatTime = milliseconds => {
+  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds * 10))
   const mins = Math.floor(totalCentiseconds / 6000)
   const secs = Math.floor((totalCentiseconds % 6000) / 100)
   const centisecs = totalCentiseconds % 100
@@ -24,7 +24,7 @@ function RecordTimer({ mode, setIsExpired }) {
       return
     }
     const totalDuration = footage.reduce((acc, val) => acc + val.duration, 0)
-    const timeRemaining = Math.max(0, MAX_DURATION - totalDuration)
+    const timeRemaining = Math.max(0, MAX_DURATION - totalDuration * 1000)
     setTimer(timeRemaining)
     setIsExpired(timeRemaining === 0)
   }, [footage])
