@@ -137,6 +137,8 @@ function Editor({ openCamera, openPublisher }) {
       ...DEFAULT_TEXT_STYLE, 
       ...existingStyle
     }
+
+    console.log('"start" just before creating it: ', startTime)
     setDraft({
       id: crypto.randomUUID(),
       type: '', // might not need type
