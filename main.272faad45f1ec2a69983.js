@@ -2651,14 +2651,12 @@ __webpack_require__.r(__webpack_exports__);
 
 const Overlays = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_1__.lazy)(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js"), __webpack_require__.e("node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js")]).then(() => (__webpack_require__(/*! ../Overlays/Overlays */ 3280))));
 function Interface() {
-  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(13);
+  const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(10);
   const [, setIsMobile] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
   const {
     isActive
   } = (0,_hooks_useOverlay__WEBPACK_IMPORTED_MODULE_4__["default"])();
-  const {
-    isFullscreen
-  } = (0,_hooks_useFullscreen__WEBPACK_IMPORTED_MODULE_2__["default"])();
+  (0,_hooks_useFullscreen__WEBPACK_IMPORTED_MODULE_2__["default"])();
   (0,_hooks_useScrollLock__WEBPACK_IMPORTED_MODULE_3__["default"])(isActive);
   (0,_hooks_useContextMenu__WEBPACK_IMPORTED_MODULE_6__["default"])();
   let t0;
@@ -2689,58 +2687,49 @@ function Interface() {
   ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   const t3 = !!isActive;
   let t4;
-  if ($[3] !== isFullscreen) {
-    t4 = !isFullscreen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Header_Header__WEBPACK_IMPORTED_MODULE_7__["default"], {});
-    $[3] = isFullscreen;
-    $[4] = t4;
-  } else {
-    t4 = $[4];
-  }
   let t5;
+  if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
+    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
+    $[3] = t4;
+    $[4] = t5;
+  } else {
+    t4 = $[3];
+    t5 = $[4];
+  }
   let t6;
-  if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
-    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
-    t6 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
-    $[5] = t5;
+  if ($[5] !== t3) {
+    t6 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+      id: "app-shell",
+      inert: t3,
+      children: [t4, t5]
+    });
+    $[5] = t3;
     $[6] = t6;
   } else {
-    t5 = $[5];
     t6 = $[6];
   }
   let t7;
-  if ($[7] !== t3 || $[8] !== t4) {
-    t7 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
-      id: "app-shell",
-      inert: t3,
-      children: [t4, t5, t6]
-    });
-    $[7] = t3;
-    $[8] = t4;
-    $[9] = t7;
-  } else {
-    t7 = $[9];
-  }
-  let t8;
-  if ($[10] === Symbol.for("react.memo_cache_sentinel")) {
-    t8 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
+  if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
+    t7 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
       fallback: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(Overlays, {})
     });
-    $[10] = t8;
+    $[7] = t7;
   } else {
-    t8 = $[10];
+    t7 = $[7];
   }
-  let t9;
-  if ($[11] !== t7) {
-    t9 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
-      children: [t7, t8]
+  let t8;
+  if ($[8] !== t6) {
+    t8 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+      children: [t6, t7]
     });
-    $[11] = t7;
-    $[12] = t9;
+    $[8] = t6;
+    $[9] = t8;
   } else {
-    t9 = $[12];
+    t8 = $[9];
   }
-  return t9;
+  return t8;
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Interface);
 
@@ -7798,4 +7787,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.8d730e6c5a203cb4393a.js.map
+//# sourceMappingURL=main.272faad45f1ec2a69983.js.map
