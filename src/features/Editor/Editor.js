@@ -123,6 +123,8 @@ function Editor({ openCamera, openPublisher }) {
     }
     const { currentTime, duration } = videoRef.current
     const startTime = currentTime * 1000
+    console.log('"start" just before creating it: ', startTime)
+    
     const endTime = Math.min(startTime + 3000, duration * 1000)
     /*
     const existingData = data.find(item => 
@@ -137,8 +139,6 @@ function Editor({ openCamera, openPublisher }) {
       ...DEFAULT_TEXT_STYLE, 
       ...existingStyle
     }
-
-    console.log('"start" just before creating it: ', startTime)
     setDraft({
       id: crypto.randomUUID(),
       type: '', // might not need type
