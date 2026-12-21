@@ -41,7 +41,7 @@ function Camera({ openEditor }) {
       if (!mounted) { 
         return // The component may have been cleaned up while waiting.
       }
-      startPromiseRef.current = camera.on({ video: { facingMode: { exact: facingMode } }})
+      startPromiseRef.current = camera.on({ video: { facingMode: { ideal: facingMode } }})
       const stream = await startPromiseRef.current
      // const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
       if (!mounted) { // avoids race condition with stopCamra on unmount
