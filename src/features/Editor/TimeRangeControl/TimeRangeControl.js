@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { add, subtract } from '../../../utilities/math'
+import { parseTime } from '../../../utilities/time'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
 import TimeInput from './TimeInput/TimeInput'
@@ -12,11 +13,13 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [errors, setErrors] = useState({})
 
   const increment = id => {
-    setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
+    // setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
+    setDraft(prev => ({ ...prev, [id]: parseTime(prev[id]) + 10 }))
   }
   
   const decrement = id => {
-    setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
+    // setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
+    setDraft(prev => ({ ...prev, [id]: parseTime(prev[id]) - 10 }))
   }
   
   const normalizeEvent = event => {
