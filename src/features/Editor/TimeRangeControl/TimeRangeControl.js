@@ -14,6 +14,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
 
   const increment = id => {
     // setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
+    console.log('initial start: ', draft.start)
     setDraft(prev => ({ ...prev, [id]: parseTime(prev[id]) + 10 }))
   }
   
