@@ -34,23 +34,9 @@ function RecordTimer({ mode, setIsExpired }) {
     if (mode !== 'on') {
       return
     }
-    // Capture the exact end time based on timer is when started/resumed
-    const endTime = performance.now() + timer
-
-    /*
-    interval.current = setInterval(() => {
-      const remainingMs = endTime - performance.now()
-
-      // Trigger expiration right when it hits 0
-      if (remainingMs <= 0) {
-        setTimer(0)
-        return clearInterval(interval.current)
-      }
-      setTimer(remainingMs / 1000)
-    }, 10)
-    */
     
     let frame
+    const endTime = performance.now() + timer // Capture the exact end time based on timer is when started/resumed
     const updateTimer = () => {
       const remainingMs = endTime - performance.now()
       if (remainingMs < 0) {
