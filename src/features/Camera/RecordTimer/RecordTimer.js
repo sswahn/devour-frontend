@@ -47,8 +47,7 @@ function RecordTimer({ mode, setIsExpired }) {
         setIsExpired(true) 
         return clearInterval(interval.current)
       }
-      
-      setTimer(Number((remainingMs / 1000).toFixed(2)))
+      setTimer(remainingMs / 1000)
     }, 10)
   
     return () => {
