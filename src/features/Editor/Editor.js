@@ -122,7 +122,7 @@ function Editor({ openCamera, openPublisher }) {
     }
     const { currentTime, duration } = videoRef.current
     const startTime = currentTime * 1000
-    console.log('initial startTime (start): ', startTime // fix so no decimal
+    console.log('initial startTime (start): ', startTime) // fix so no decimal
     
     const endTime = Math.min(startTime + 3000, duration * 1000) 
     /*
