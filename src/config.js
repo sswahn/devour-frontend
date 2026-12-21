@@ -31,7 +31,8 @@ export const storage = {
   preferences: 'preferences',
   publisher: 'publisher',
   queue: 'queue',
-  sidecars: 'sidecars'
+  sidecars: 'sidecars',
+  timer: 'timer'
 }
 
 export const field = {
