@@ -28,23 +28,23 @@ function Camera({ openEditor }) {
   )
   const streamRef = useRef(null)
   const videoRef = useRef(null)
-  const startPromiseRef = useRef(null)
-  const mountedRef = useRef(true)
+  const active = useRef(null)
+  const promiseControl = useRef(null)
  
   const startCamera = async () => {
     // Wait for any previous acquisition to finish.
-    if (startPromiseRef.current) {
-      await startPromiseRef.current.catch(console.error)
+    if (promiseControl.current) {
+      await promiseControl.current.catch(console.error)
     }
-    if (!mountedRef.current) { 
+    if (!active.current) { 
       return // The component may have been cleaned up while waiting.
     }
     const request = camera.on({ video: { facingMode: { ideal: facingMode } }})
-    startPromiseRef.current = request
+    promiseControl.current = request
     try {
       const stream = await request
      // const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
-      if (!mountedRef.current) { // avoids race condition with stopCamera on unmount
+      if (!active.current) { // avoids race condition with stopCamera on unmount
         return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
       streamRef.current = stream
@@ -53,8 +53,8 @@ function Camera({ openEditor }) {
       console.error('Error accessing camera. Please try again.') // display error then close overlay or recover
       throw error
     } finally {
-      if (startPromiseRef.current === request) {
-        startPromiseRef.current = null
+      if (promiseControl.current === request) {
+        promiseControl.current = null
       }
     }
   }
@@ -173,7 +173,7 @@ function Camera({ openEditor }) {
     }
     startCamera()
     return () => {
-      mountedRef.current = false
+      active.current = false
       stopCamera()
     }
   }, [facingMode])
