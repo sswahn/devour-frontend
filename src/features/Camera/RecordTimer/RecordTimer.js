@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import useFootage from '../../../hooks/useFootage'
 import { subtract } from '../../../utilities/math'
 import styles from './RecordTimer.module.css'
@@ -23,6 +23,7 @@ const formatTime = seconds => {
 function RecordTimer({ mode, setIsExpired }) {
   const { footage } = useFootage()
   const [timer, setTimer] = useState(MAX_DURATION)
+  const interval = useRef(null)
 
   useEffect(() => {
     if (mode === 'on') {
@@ -38,20 +39,14 @@ function RecordTimer({ mode, setIsExpired }) {
     if (mode !== 'on') {
       return
     }
-  
     // Capture the exact end time based on whatever `timer` is when started/resumed
     const endTime = performance.now() + timer * 1000
   
-    const interval = setInterval(() => {
+    interval.current = setInterval(() => {
       const remainingMs = endTime - performance.now()
-  
       if (remainingMs <= 0) {
-        clearInterval(interval)
-        setTimer(0)
-        // Optional: setMode('off') if you want it to switch modes automatically at 0
-        return
+        return setTimer(0)
       }
-  
       setTimer(Number((remainingMs / 1000).toFixed(2)))
     }, 10)
   
@@ -60,6 +55,12 @@ function RecordTimer({ mode, setIsExpired }) {
     }
   }, [mode]) // Keep dependencies strictly to [mode] so the effect doesn't restart every 10ms!
 
+  useEffect(() => {
+    if (mode === 'on' && timer === 0) {
+      setIsExpired(true)
+      clearInterval(interval.current)
+    }
+  }, [mode, timer, setIsExpired])
 
   /*
   useEffect(() => {
@@ -77,11 +78,7 @@ function RecordTimer({ mode, setIsExpired }) {
   }, [mode])
   */
 
-  useEffect(() => {
-    if (mode === 'on' && timer === 0) {
-      setIsExpired(true)
-    }
-  }, [mode, timer, setIsExpired])
+
 
   return (
     <div className={styles.recordTimer}>
