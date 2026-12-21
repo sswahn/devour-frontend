@@ -154,12 +154,6 @@ function Camera({ openEditor }) {
     stopCamera()
     startCamera()
   }, [facingMode])
-
-  useEffect(() => {
-    if (isExpired) {
-      alert('Maximum video duration exceeded.')
-    }
-  }, [isExpired])
   
   useEffect(() => {
     if (!streamRef.current) {
