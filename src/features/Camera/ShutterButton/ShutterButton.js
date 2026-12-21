@@ -77,6 +77,12 @@ function ShutterButton({ cameraType, mode, setMode, streamRef, isExpired }) {
   }
 
   useEffect(() => {
+    if (isExpired) {
+      stopRecording()
+    }
+  }, [isExpired])
+
+  useEffect(() => {
     preloadShutterAudio(shutterSound).catch(console.error)
   }, [])
   
@@ -84,7 +90,7 @@ function ShutterButton({ cameraType, mode, setMode, streamRef, isExpired }) {
     <button 
       type="button" 
       onClick={onClick} 
-      className={`${styles.shutterButton} ${mode === 'on' && !isExpired ? styles.isRecording : ''}`} 
+      className={`${styles.shutterButton} ${mode === 'on' ? styles.isRecording : ''}`} 
       aria-label={cameraType === 'camera' ? 'Take photo' : mode === 'on' ? 'Stop recording' : 'Start recording'}>
     </button>
   )
