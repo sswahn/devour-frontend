@@ -11,23 +11,11 @@ import LoadingSpinner from '../LoadingSpinner/LoadingSpinner'
 const Overlays = lazy(() => import('../Overlays/Overlays'))
 
 function Interface() {
-  const [isMobile, setIsMobile] = useState(false)
   const { isActive } = useOverlay()
-  const { isFullscreen } = useFullscreen()
+  const { isFullscreen } = useFullscreen() // flagged for deletion
   useScrollLock(isActive)
   // useSelectionToSpeech()
   useContextMenu()
-
-  const detectMobile = () => {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera
-    // Regex to detect common mobile devices
-    const mobileRegex = /android|blackberry|iphone|ipad|ipod|opera mini|iemobile|wpdesktop/i
-    setIsMobile(mobileRegex.test(userAgent))
-  }
-
-  useEffect(() => {
-    detectMobile()
-  }, [])
   
   return (
     <>
