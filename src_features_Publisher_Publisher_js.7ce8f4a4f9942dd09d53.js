@@ -105,7 +105,7 @@ function Publisher({
 
       // then send to S3 { blob: composition.blob, key: response.key, etc. } 
     } catch (error) {
-      ;(0,_utilities_errorHandler__WEBPACK_IMPORTED_MODULE_4__.errorHandler)(error, setErrors);
+      (0,_utilities_errorHandler__WEBPACK_IMPORTED_MODULE_4__.errorHandler)(error, setErrors);
     } finally {
       setLoading(false);
     }

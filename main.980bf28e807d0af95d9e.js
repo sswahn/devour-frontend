@@ -598,7 +598,7 @@ function Dropdown(t0) {
     t7 = $[4];
     t8 = $[5];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t7, t8);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t7, t8);
   let t10;
   let t9;
   if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
@@ -612,7 +612,7 @@ function Dropdown(t0) {
     t10 = $[6];
     t9 = $[7];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t9, t10);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t9, t10);
   const t11 = `${_Dropdown_module_css__WEBPACK_IMPORTED_MODULE_4__["default"].dropdown} ${isOpen ? _Dropdown_module_css__WEBPACK_IMPORTED_MODULE_4__["default"].isOpen : ""}`;
   let t12;
   if ($[8] !== id || $[9] !== isOpen || $[10] !== label) {
@@ -819,7 +819,7 @@ function DropdownList(t0) {
   } else {
     t3 = $[6];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
   const t4 = `dropdown-list-${id}`;
   const t5 = `${_DropdownList_module_css__WEBPACK_IMPORTED_MODULE_3__["default"].dropdownList} ${isMounted ? _DropdownList_module_css__WEBPACK_IMPORTED_MODULE_3__["default"].open : ""}`;
   const t6 = `dropdown-button-${id}`;
@@ -1249,7 +1249,7 @@ const Header = t0 => {
   } else {
     t2 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("button", {
@@ -2830,7 +2830,7 @@ function Main() {
   } else {
     t2 = $[3];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   let t3;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_5__["default"], {});
@@ -3310,7 +3310,7 @@ function ContentProvider(t0) {
   }
   return t3;
 }
-;
+
 
 /***/ },
 
@@ -3393,7 +3393,7 @@ function DialogProvider(t0) {
   } else {
     t5 = $[7];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t4, t5);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t4, t5);
   let t6;
   if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
     t6 = {
@@ -3430,7 +3430,7 @@ function DialogProvider(t0) {
   }
   return t8;
 }
-;
+
 
 /***/ },
 
@@ -3484,7 +3484,7 @@ function FullscreenProvider(t0) {
     t2 = $[1];
     t3 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
   let t4;
   if ($[3] !== isFullscreen) {
     t4 = {
@@ -3509,7 +3509,7 @@ function FullscreenProvider(t0) {
   }
   return t5;
 }
-;
+
 
 /***/ },
 
@@ -3624,7 +3624,7 @@ function OverlayProvider(t0) {
     t6 = $[7];
     t7 = $[8];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t6, t7);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t6, t7);
   let t8;
   if ($[9] !== isActive) {
     t8 = {
@@ -3656,7 +3656,7 @@ function _temp() {
     history.back();
   }
 }
-;
+
 
 /***/ },
 
@@ -3709,7 +3709,7 @@ function ProfileProvider(t0) {
   }
   return t2;
 }
-;
+
 
 /***/ },
 
@@ -3773,7 +3773,7 @@ function SessionProvider(t0) {
   }
   return t3;
 }
-;
+
 
 /***/ },
 
@@ -3980,7 +3980,7 @@ function SlideShow(t0) {
   } else {
     t4 = $[7];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
   let t5;
   let t6;
   if ($[8] !== data.length) {
@@ -4219,7 +4219,7 @@ function Comments(t0) {
   } else {
     t4 = $[3];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(_temp, t4);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(_temp, t4);
   let t5;
   if ($[4] !== isOpen) {
     t5 = () => {
@@ -4241,7 +4241,7 @@ function Comments(t0) {
   } else {
     t6 = $[6];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t5, t6);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t5, t6);
   let t7;
   if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
     t7 = [];
@@ -4249,7 +4249,7 @@ function Comments(t0) {
   } else {
     t7 = $[7];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(_temp3, t7);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(_temp3, t7);
   let t8;
   if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
     t8 = (deltaX, currentTarget$0) => {
@@ -4868,7 +4868,7 @@ function Feed(t0) {
     t2 = $[2];
     t3 = $[3];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
   let t4;
   let t5;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
@@ -4882,7 +4882,7 @@ function Feed(t0) {
     t4 = $[4];
     t5 = $[5];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t4, t5);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t4, t5);
   let t6;
   if ($[6] !== data || $[7] !== videoRefs) {
     let t7;
@@ -5118,7 +5118,7 @@ function FeedNode(t0) {
   } else {
     t11 = $[15];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t10, t11);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t10, t11);
   let t12;
   if ($[16] !== item.picture || $[17] !== item.username) {
     t12 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_TopNav_TopNav__WEBPACK_IMPORTED_MODULE_5__["default"], {
@@ -5479,7 +5479,7 @@ function Sentinel(t0) {
     t3 = $[3];
     t4 = $[4];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
   let t5;
   if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
     t5 = {
@@ -5548,7 +5548,7 @@ function ShareButton(t0) {
     t1 = $[1];
     t2 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t1, t2);
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_components_Button_Button__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -5868,7 +5868,7 @@ function useContextMenu() {
     t0 = $[0];
     t1 = $[1];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
 }
 function _temp(event) {
   console.log("contextmenu event fired.");
@@ -5909,7 +5909,7 @@ function useDebounce(fn, delay) {
     t0 = $[1];
     t1 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
   let t2;
   let t3;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
@@ -5923,7 +5923,7 @@ function useDebounce(fn, delay) {
     t2 = $[3];
     t3 = $[4];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t2, t3);
   let t4;
   if ($[5] !== delay) {
     t4 = (...t5) => {
@@ -6361,7 +6361,7 @@ function useScrollEffect() {
     t3 = $[3];
     t4 = $[4];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t3, t4);
   let t5;
   if ($[5] === Symbol.for("react.memo_cache_sentinel")) {
     t5 = {
@@ -6414,7 +6414,7 @@ function useScrollLock(isActive) {
     t0 = $[1];
     t1 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
 }
 function _temp() {
   const {
@@ -6470,7 +6470,7 @@ function useSelectionToSpeech() {
   } else {
     t1 = $[2];
   }
-  ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(t0, t1);
 }
 function _temp() {
   const selection = window.getSelection().toString().trim();
@@ -7761,4 +7761,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.a3401af767492222814d.js.map
+//# sourceMappingURL=main.980bf28e807d0af95d9e.js.map
