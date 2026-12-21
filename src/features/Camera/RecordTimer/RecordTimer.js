@@ -17,7 +17,7 @@ const formatTime = milliseconds => {
 
 function RecordTimer({ mode, setIsExpired }) {
   const [timer, setTimer] = useState(() => {
-    const store = storage.local.get(config.storage.timer)) 
+    const store = storage.local.get(config.storage.timer)
     return store ? Number(store) : MAX_DURATION
   })
   
