@@ -21,33 +21,27 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     // setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
     setDraft(prev => ({ ...prev, [id]: parseTime(prev[id]) - 10 }))
   }
-  
-  const normalizeEvent = event => {
-    const { id, value } = event.target
-    const newValue = value.split(':').at(1).trim()
-    return { field: id, value: newValue }
-  }
 
-  const onChange = event => {
-    const { field, value } = normalizeEvent(event)
+  const onChange = ({ target: { id, value } }) => {
     setErrors(prev => {
       const next = { ...prev }
-      delete next[field]
+      delete next[id]
       return next
     })
-    const nextDraft = { ...draft, [field]: value }
+    const parsedValue = parseTime(value)
+    const nextDraft = { ...draft, [id]: parsedValue }
     setDraft(nextDraft)
     const individualSchema = createIndividualSchema(duration) // needs to validate isNumber 
-    const first = validator(value, field, individualSchema) 
+    const first = validator(parsedValue, id, individualSchema) 
     if (!first.isValid) {
-      return setErrors(prev => ({ ...prev, [field]: first.message }))
+      return setErrors(prev => ({ ...prev, [id]: first.message }))
     }
     const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
-    const second = validator(value, field, comparisonSchema)
+    const second = validator(parsedValue, id, comparisonSchema)
     if (!second.isValid) {
-      return setErrors(prev => ({ ...prev, [field]: second.message }))
+      return setErrors(prev => ({ ...prev, [id]: second.message }))
     }
-    setTimeRange({ target: { id: field, value } })
+    setTimeRange({ target: { id, value: parsedValue } })
   }
 
   const handleSliderChange = data => {
