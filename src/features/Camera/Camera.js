@@ -106,6 +106,8 @@ function Camera({ openEditor }) {
     setFacingMode(prev => prev === 'environment' ? 'user' : 'environment')
   }
 
+  // looks like these toggles and useEffects belong un the button
+
   const toggleLight = () => {
     setLight(prev => !prev)
   }
