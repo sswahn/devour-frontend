@@ -29,11 +29,21 @@ function Camera({ openEditor }) {
   const streamRef = useRef(null)
   const videoRef = useRef(null)
   const isFirstRender = useRef(true)
+  const startPromiseRef = useRef(null)
   let mounted = true
  
   const startCamera = async () => {
     try {
-      const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
+      // Wait for any previous acquisition to finish.
+      if (startPromiseRef.current) {
+        await startPromiseRef.current.catch(console.error)
+      }
+      if (!mounted) { 
+        return // The component may have been cleaned up while waiting.
+      }
+      startPromiseRef.current = camera.on({ video: { facingMode: { exact: facingMode } }})
+      const stream = await startPromiseRef.current
+     // const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
       if (!mounted) { // avoids race condition with stopCamra on unmount
         // return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
@@ -42,7 +52,6 @@ function Camera({ openEditor }) {
     } catch (error) {
       console.error('Error accessing camera. Please try again.') // display error then close overlay or recover
       throw error
-      // stopCamera()
     }
   }
 
@@ -190,6 +199,43 @@ function Camera({ openEditor }) {
   useEffect(() => {
     storage.local.set(config.storage.preferences, preferences)
   }, [preferences])
+
+  useEffect(() => {
+  let active = true
+
+  const startCamera = async () => {
+
+
+
+
+      // Never retain a stream from an obsolete effect.
+      if (!active) {
+        camera.off(stream)
+        return
+      }
+
+      streamRef.current = stream
+      videoRef.current.srcObject = stream
+
+    } catch (error) {
+      if (active) {
+        console.error('Error accessing camera:', error)
+      }
+    } finally {
+      if (startPromiseRef.current === request) {
+        startPromiseRef.current = null
+      }
+    }
+  }
+
+  stopCamera()
+  startCamera()
+
+  return () => {
+    active = false
+    stopCamera()
+  }
+}, [facingMode, stopCamera])
   
   return (
     <section className={styles.camera}>
