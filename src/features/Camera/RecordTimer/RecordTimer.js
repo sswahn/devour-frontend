@@ -36,13 +36,13 @@ function RecordTimer({ mode, setIsExpired }) {
     }
     
     let frame
-    const endTime = performance.now() + timer // Capture the exact end time based on timer is when started/resumed
+    const totalTime = performance.now() + timer // Capture the exact end time based on timer is when started/resumed
     const updateTimer = () => {
-      const remainingMs = endTime - performance.now()
-      if (remainingMs < 0) {
+      const remainingTime = totalTime - performance.now()
+      if (remainingTime < 0) {
         return setTimer(0)
       }
-      setTimer(remainingMs)
+      setTimer(remainingTime)
       frame = requestAnimationFrame(updateTimer)
     }
     frame = requestAnimationFrame(updateTimer)
