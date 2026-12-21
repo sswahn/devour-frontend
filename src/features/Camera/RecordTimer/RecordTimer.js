@@ -20,26 +20,12 @@ function RecordTimer({ mode, setIsExpired }) {
     storage.local.get(config.local.timer) ?? MAX_DURATION
   )
   
-  /*
-  useEffect(() => {
-    if (mode === 'on') {
-      return
-    }
-    const totalDuration = footage.reduce((acc, val) => acc + val.duration, 0)
-    const timeRemaining = Math.max(0, MAX_DURATION - totalDuration * 1000)
-    setTimer(timeRemaining)
-    setIsExpired(timeRemaining === 0)
-  }, [footage])
-  */
-
-  
   useEffect(() => {
     if (mode !== 'on') {
       return
     }
-    
     let frame
-    const totalTime = performance.now() + timer // Capture the exact end time based on timer is when started/resumed
+    const totalTime = performance.now() + timer
     const updateTimer = () => {
       const remainingTime = totalTime - performance.now()
       if (remainingTime < 0) {
@@ -59,6 +45,12 @@ function RecordTimer({ mode, setIsExpired }) {
       setIsExpired(true) 
     }
   }, [timer])
+
+  useEffect(() => {
+    if (mode === 'off') {
+      storage.local.set(config.local.timer, timer)
+    }
+  }, [mode])
   
   return (
     <div className={styles.recordTimer}>
