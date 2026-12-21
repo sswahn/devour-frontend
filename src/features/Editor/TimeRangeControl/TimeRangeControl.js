@@ -33,7 +33,9 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
     if (!format.isValid) {
       return setErrors(prev => ({ ...prev, [id]: format.message }))
     }
+    console.log('initial value: ', value)
     const parsedValue = parseTime(value)
+    console.log('parsed value: ', parsedValue)
     const nextDraft = { ...draft, [id]: parsedValue }
     setDraft(nextDraft)
     
