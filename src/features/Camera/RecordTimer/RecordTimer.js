@@ -44,7 +44,6 @@ function RecordTimer({ mode, setIsExpired }) {
       // Trigger expiration right when it hits 0
       if (remainingMs <= 0) {
         setTimer(0)
-        setIsExpired(true) 
         return clearInterval(interval.current)
       }
       setTimer(remainingMs / 1000)
@@ -54,6 +53,12 @@ function RecordTimer({ mode, setIsExpired }) {
       clearInterval(interval.current)
     }
   }, [mode])
+
+  useEffect(() => {
+    if (timer <= 0) {
+      setIsExpired(true) 
+    }
+  }, [timer])
   
   return (
     <div className={styles.recordTimer}>
