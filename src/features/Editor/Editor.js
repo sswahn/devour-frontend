@@ -125,7 +125,7 @@ function Editor({ openCamera, openPublisher }) {
     const startTime = currentTime * 1000
     console.log('initial startTime (start): ', startTime)
     
-    const endTime = Math.min(startTime + 3000, duration * 1000)
+    const endTime = Math.min(startTime + 3000, duration * 1000) // fix so no decimal
     /*
     const existingData = data.find(item => 
       startTime < item.end && endTime > item.start
