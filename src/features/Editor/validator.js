@@ -1,10 +1,11 @@
 // review this logic:
-export const validateData = (activeData, data) => {
+// this needs to be fixed.
+export const validateData = (draft, data) => {
   const hasOverlap = data.some(existing => {
-    if (existing.id === activeData.id) {
+    if (existing.id === draft.id) {
       return false
     }
-    return activeData.start < existing.end && activeData.end > existing.start
+    return draft.start < existing.end && draft.end > existing.start
   })
   if (hasOverlap) {
     throw new Error('Data overlaps with an existing item.')
