@@ -55,8 +55,7 @@ function RecordTimer({ mode, setIsExpired }) {
     const updateTimer = () => {
       const remainingMs = endTime - performance.now()
       if (remainingMs <= 0) {
-        setTimer(0)
-        return
+        return setTimer(0)
       }
       setTimer(remainingMs / 1000)
       frame = requestAnimationFrame(updateTimer)
