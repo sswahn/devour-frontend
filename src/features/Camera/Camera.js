@@ -28,7 +28,6 @@ function Camera({ openEditor }) {
   )
   const streamRef = useRef(null)
   const videoRef = useRef(null)
-  const isFirstRender = useRef(true)
   const startPromiseRef = useRef(null)
   const mountedRef = useRef(true)
  
