@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
-import useFootage from '../../../hooks/useFootage'
+import * as config from '../../../config'
+import storage from '../../../utilities/storage'
 import styles from './RecordTimer.module.css'
 
 const MAX_DURATION = 60 * 1000
@@ -15,10 +16,11 @@ const formatTime = milliseconds => {
 }
 
 function RecordTimer({ mode, setIsExpired }) {
-  const { footage } = useFootage()
-  const [timer, setTimer] = useState(MAX_DURATION)
-  const interval = useRef(null)
-
+  const [timer, setTimer] = useState(() => 
+    storage.local.get(config.local.timer) ?? MAX_DURATION
+  )
+  
+  /*
   useEffect(() => {
     if (mode === 'on') {
       return
@@ -28,6 +30,7 @@ function RecordTimer({ mode, setIsExpired }) {
     setTimer(timeRemaining)
     setIsExpired(timeRemaining === 0)
   }, [footage])
+  */
 
   
   useEffect(() => {
