@@ -107,20 +107,20 @@ function Camera({ openEditor }) {
   }
 
   const toggleLight = () => {
-    setLight(prev => { // make pure
-      const light = !prev
-      light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
-      return light
-    })
+    setLight(prev => !prev)
   }
 
   const toggleMute = () => {
-    setMute(prev => { // make pure
-      const mute = !prev
-      mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
-      return mute
-    })
+    setMute(prev => !prev)
   }
+
+  useEffect(() => {
+    light ? camera.dark(streamRef.current) : camera.light(streamRef.current)
+  }, [light])
+
+  useEffect(() => {
+    mute ? camera.mute(streamRef.current) : camera.unmute(streamRef.current)
+  }, [mute])
 
   const toggleOverlay = id => {
     setOverlay(prev => prev === id ? null : id)
