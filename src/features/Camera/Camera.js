@@ -45,7 +45,7 @@ function Camera({ openEditor }) {
     try {
       const stream = await request
      // const stream = await camera.on({ video: { facingMode: { exact: facingMode } }})
-      if (!mountedRef.current) { // avoids race condition with stopCamra on unmount
+      if (!mountedRef.current) { // avoids race condition with stopCamera on unmount
         return camera.off(stream) // turned this off for debugging fullscreen in desktop, turn back on for production
       }
       streamRef.current = stream
