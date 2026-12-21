@@ -28,14 +28,20 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
       delete next[id]
       return next
     })
-    const individualSchema = createIndividualSchema(duration) // needs to validate isNumber 
-    const individual = validator(parsedValue, id, individualSchema) 
-    if (!individual.isValid) {
-      return setErrors(prev => ({ ...prev, [id]: individual.message }))
+    const formatSchema = createFormatSchema()
+    const format = validator(value, id, formatSchema)
+    if (!format.isValid) {
+      return setErrors(prev => ({ ...prev, [id]: format.message }))
     }
     const parsedValue = parseTime(value)
     const nextDraft = { ...draft, [id]: parsedValue }
     setDraft(nextDraft)
+    
+    const individualSchema = createIndividualSchema(duration)
+    const individual = validator(parsedValue, id, individualSchema) 
+    if (!individual.isValid) {
+      return setErrors(prev => ({ ...prev, [id]: individual.message }))
+    }
     const comparisonSchema = createComparisonSchema(nextDraft.start, nextDraft.end)
     const comparison = validator(parsedValue, id, comparisonSchema)
     if (!comparison.isValid) {
