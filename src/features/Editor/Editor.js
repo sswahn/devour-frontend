@@ -132,8 +132,8 @@ function Editor({ openCamera, openPublisher }) {
     console.log('msStartTime: ', msStartTime)
     
 
-    const truncDuration = Math.round(msDuration)
-    const truncStartTime = Math.round(msStartTime)
+    const truncDuration = Math.trunc(msDuration)
+    const truncStartTime = Math.trunc(msStartTime)
     console.log('truncDuration: ', truncDuration)
     console.log('truncStartTime: ', truncStartTime)
     
