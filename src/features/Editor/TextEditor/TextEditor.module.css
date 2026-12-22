@@ -11,3 +11,8 @@
   transform: translateX(-50%); */
   width: 100%;
 }
+
+.textEditor label {
+  font-size: 12px;
+  text-transform: uppercase;
+}
