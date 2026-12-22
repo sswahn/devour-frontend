@@ -1,3 +1,4 @@
+import AngleUpIcon from '../../icons/AngleUpIcon/AngleUpIcon'
 import styles './FontSize.module.css'
 
 function FontSize({ fontSize, setFontSize }) {
@@ -25,7 +26,7 @@ function FontSize({ fontSize, setFontSize }) {
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
-      <button onClick={increment}>up</button>
+      <button onClick={increment}><AngleUpIcon size={8} /></button>
       <button onClick={decrement}>down</button>
     </div>
   )
