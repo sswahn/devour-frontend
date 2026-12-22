@@ -5,12 +5,12 @@ function AlignLeftButton({ textAlign, setTextAlign }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    setTextAlign(prev => ({ ...prev, textAlign: event.target.id }))
+    setTextAlign(prev => ({ ...prev, textAlign: 'left' }))
   }
   
   return (
-    <button className={`${styles.alignLeftButton} ${fontWeight === 'bold' ? styles.isActive : ''} `} onClick={onClick} type="button" aria-label="Align left">
-      <BoldIcon size={16} />
+    <button className={`${styles.alignLeftButton} ${textAlign === 'left' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Align left">
+      <AlignLeftIcon />
     </button>
   )
 }
