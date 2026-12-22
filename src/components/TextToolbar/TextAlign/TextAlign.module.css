@@ -1,0 +1,9 @@
+/* Text Toolbar Text Align  */
+
+.textAlign {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+}
