@@ -91,6 +91,7 @@ function Editor({ openCamera, openPublisher }) {
       validateData(draft, data)
       const id = draft.id
       const type = draft.type
+      // type might not be used
       const text = validator(draft.text.trim(), { ...textSchema, required: type === 'caption' })   // text should not be required for cards
       const start = validator(draft.start, startSchema)
       const end = validator(draft.end, endSchema)
