@@ -125,6 +125,10 @@ function Editor({ openCamera, openPublisher }) {
     const newDuration = Math.trunc(duration * 1000)
     const startTime = Math.trunc(currentTime * 1000)
     const endTime = Math.min(startTime + 3000, newDuration) 
+
+    console.log('startTime: ', startTime)
+    console.log('endTime: ', endTime)
+    
     /*
     const existingData = data.find(item => 
       startTime < item.end && endTime > item.start
