@@ -10,7 +10,7 @@ function TextAlignCenterButton({ textAlign, setTextAlign }) {
   
   return (
     <button className={`${styles.textAlignCenterButton} ${textAlign === 'center' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Align center">
-      <AlignCenterIcon />
+      <AlignCenterIcon size={16} />
     </button>
   )
 }
