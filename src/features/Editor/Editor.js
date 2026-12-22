@@ -132,13 +132,13 @@ function Editor({ openCamera, openPublisher }) {
     console.log('usStartTime: ', usStartTime)
     
 
-    const truncDuration = !Number.isInteger(usDuration) ? Math.round(usDuration) : usDuration
-    const truncStartTime = !Number.isInteger(usStartTime) ? Math.round(usStartTime) : usStartTime
-    console.log('truncDuration: ', truncDuration)
-    console.log('truncStartTime: ', truncStartTime)
+    const newDuration = !Number.isInteger(usDuration) ? Math.round(usDuration) : usDuration
+    const newStartTime = !Number.isInteger(usStartTime) ? Math.round(usStartTime) : usStartTime
+    console.log('newDuration: ', newDuration)
+    console.log('newStartTime: ', newStartTime)
     
-    const startTime = truncStartTime
-    const endTime = Math.min(truncStartTime + 3_000_000, truncDuration) 
+    const startTime = newStartTime
+    const endTime = Math.min(newStartTime + 3_000_000, newDuration) 
     console.log('endTime: ', endTime)
 
     
