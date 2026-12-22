@@ -20,6 +20,4 @@
   transform: translateX(-50%);
   width: calc(100% - 16px);
   z-index: 300;
-
-  border: 1px dashed red;
 }
