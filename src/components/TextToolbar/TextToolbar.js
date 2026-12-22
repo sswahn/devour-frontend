@@ -41,9 +41,11 @@ function TextToolbar({ style, setStyle }) {
   
   return (
     <div className={styles.textToolbar}>
-      <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
-      <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
-      <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
+      <div className={styles.formatting}>
+        <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
+        <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
+        <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
+      </div>
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
