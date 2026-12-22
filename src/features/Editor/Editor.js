@@ -122,12 +122,24 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     const { currentTime, duration } = videoRef.current
-    const newDuration = Math.trunc(duration * 1000)
-    const startTime = Math.trunc(currentTime * 1000)
-    const endTime = Math.min(startTime + 3000, newDuration) 
+    console.log('raw currentTime: ', currentTime)
+    console.log('raw duration: ', duration)
+    
+    const msDuration = duration * 1000
+    console.log('msDuration: ', msDuration)
+    
+    const msStartTime = currentTime * 1000
+    console.log('msStartTime: ', msStartTime)
+    
 
-    console.log('startTime: ', startTime)
+    const truncDuration = Math.trunc(msDuration)
+    const truncStartTime = Math.trunc(msStartTime)
+    console.log('truncDuration: ', truncDuration)
+    console.log('truncStartTime: ', truncStartTime)
+
+    const endTime = Math.min(truncStartTime + 3000, truncDuration) 
     console.log('endTime: ', endTime)
+
     
     /*
     const existingData = data.find(item => 
