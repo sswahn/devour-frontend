@@ -11,23 +11,17 @@ function AlignText({ textAlign, setTextAlign }) {
   }
 
   return (
-    <menu className={styles.alignText}>
-      <li>
-        <button id="left" className={`${styles.btn} ${textAlign === 'left' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align left">
-          <AlignLeftIcon /> <span>Align left</span>
-        </button>
-      </li>
-      <li>
-        <button id="center" className={`${styles.btn} ${textAlign === 'center' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align center">
-          <AlignCenterIcon /> <span>Align center</span>
-        </button>
-      </li>
-      <li>
-        <button id="right" className={`${styles.btn} ${textAlign === 'right' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align right">
-          <AlignRightIcon /> <span>Align right</span>
-        </button>
-      </li>
-    </menu>
+    <div className={styles.alignText}>
+      <button id="left" className={`${styles.btn} ${textAlign === 'left' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align left">
+        <AlignLeftIcon /> <span>Align left</span>
+      </button>
+      <button id="center" className={`${styles.btn} ${textAlign === 'center' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align center">
+        <AlignCenterIcon /> <span>Align center</span>
+      </button>
+      <button id="right" className={`${styles.btn} ${textAlign === 'right' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="align right">
+        <AlignRightIcon /> <span>Align right</span>
+      </button>
+    </div>
   )
 }
 
