@@ -5,7 +5,7 @@ function TextAlignCenterButton({ textAlign, setTextAlign }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    setTextAlign(prev => ({ ...prev, textAlign: 'left' }))
+    setTextAlign(prev => ({ ...prev, textAlign: 'center' }))
   }
   
   return (
