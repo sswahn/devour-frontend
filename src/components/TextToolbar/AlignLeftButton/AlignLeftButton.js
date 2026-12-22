@@ -5,7 +5,7 @@ function AlignLeftButton({ textAlign, setTextAlign }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    setFontWeight(prev => ({ ...prev, fontWeight: prev.fontWeight === 'bold' ? 'normal' : 'bold' }))
+    setTextAlign(prev => ({ ...prev, textAlign: event.target.id }))
   }
   
   return (
