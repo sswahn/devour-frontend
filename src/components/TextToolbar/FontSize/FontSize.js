@@ -8,22 +8,22 @@ function FontSize({ fontSize, setFontSize }) {
     if (fontSize > 24) {
       return alert('Reached maximum font size.')
     }
-    setFontSize(prev => ({ ...prev, fontSize: fontSize.split('px').at(0) + 1 }))
+    setFontSize(prev => ({ ...prev, fontSize: `${fontSize.split('px').at(0) + 1}` }))
   }
 
   const decrement = event => {
     if (fontSize < 9) {
       return alert('Reached minimum font size.')
     }
-    setFontSize(prev => ({ ...prev, fontSize: fontSize.split('px').at(0) - 1 }))
+    setFontSize(prev => ({ ...prev, fontSize: `${fontSize.split('px').at(0) - 1}` }))
   }
 
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
       <div>
-        <button onClick={increment}><AngleUpIcon size={8} /></button>
-        <button onClick={decrement}><AngleDownIcon size={8} /></button>
+        <button onClick={increment}><AngleUpIcon size={14} /></button>
+        <button onClick={decrement}><AngleDownIcon size={14} /></button>
       </div>
     </div>
   )
