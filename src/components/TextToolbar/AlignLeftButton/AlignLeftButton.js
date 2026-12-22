@@ -1,7 +1,7 @@
 import AlignLeftIcon from '../../Icons/AlignLeftIcon/AlignLeftIcon'
 import styles from './AlignLeftButton.module.css'
 
-function AlignLeftButton({ fontWeight, setFontWeight }) {
+function AlignLeftButton({ textAlign, setTextAlign }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
