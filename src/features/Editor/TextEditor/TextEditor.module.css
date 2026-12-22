@@ -4,11 +4,11 @@
  /* align-items: center; /* Vertically centers the div text with the button 
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;  Aligns button & div to the left */
+  justify-content: flex-start;  Aligns button & div to the left 
   left: 50%;
   position: fixed;
   top: 56px;
-  transform: translateX(-50%);
+  transform: translateX(-50%); */
   width: calc(100% - 16px);
   z-index: 350;
 }
