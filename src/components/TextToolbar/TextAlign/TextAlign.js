@@ -1,7 +1,7 @@
 import TextAlignLeftButton from './TextAlignLeftButton/TextAlignLeftButton'
 import TextAlignCenterButton from './TextAlignCenterButton/TextAlignCenterButton'
 import TextAlignRightButton from './TextAlignRightButton/TextAlignRightButton'
-import styles from './AlignText.module.css'
+import styles from './TextAlign.module.css'
 
 function TextAlign({ textAlign, setTextAlign }) {
   return (
