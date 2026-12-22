@@ -12,6 +12,7 @@ function FontSize({ }) {
   return (
     <Input 
       className={styles.fontSize} 
+      onKeyDown={onKeyDown}
       type="number" 
       inputmode="numeric" 
       step="1" 
