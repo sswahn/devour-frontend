@@ -8,6 +8,7 @@ import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
+import FontSize from './FontSize/FontSize'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import TextAlign from './TextAlign/TextAlign'
 import ColorPicker from '../ColorPicker/ColorPicker'
@@ -46,6 +47,8 @@ function TextToolbar({ style, setStyle }) {
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
+      <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
+
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
