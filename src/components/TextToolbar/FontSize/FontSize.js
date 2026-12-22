@@ -25,8 +25,8 @@ function FontSize({ fontSize, setFontSize }) {
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
-      <button>up</button>
-      <button>down</button>
+      <button onClick={increment}>up</button>
+      <button onClick={decrement}>down</button>
     </div>
   )
 }
