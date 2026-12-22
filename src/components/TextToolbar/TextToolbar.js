@@ -5,12 +5,11 @@ import UnderlineButton from './UnderlineButton/UnderlineButton'
 import PositionButton from './PositionButton/PositionButton'
 import FontSizeButton from './FontSizeButton/FontSizeButton'
 import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
-import TextAlignButton from './TextAlignButton/TextAlignButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
-import AlignText from './AlignText/AlignText'
+import TextAlign from './TextAlign/TextAlign'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import CartesianPlane from '../CartesianPlane/CartesianPlane'
 import styles from './TextToolbar.module.css'
@@ -46,9 +45,7 @@ function TextToolbar({ style, setStyle }) {
         <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
-      <div className={styles.formatting}>
-  
-      </div>
+      <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
