@@ -10,7 +10,7 @@ function TextAlignRightButton({ textAlign, setTextAlign }) {
   
   return (
     <button className={`${styles.textAlignRightButton} ${textAlign === 'right' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Align right">
-      <AlignRightIcon />
+      <AlignRightIcon size={16} />
     </button>
   )
 }
