@@ -46,10 +46,10 @@ function TextToolbar({ style, setStyle }) {
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
+  
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-      <TextAlignButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
