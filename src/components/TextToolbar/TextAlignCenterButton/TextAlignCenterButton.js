@@ -1,0 +1,18 @@
+import AlignCenterIcon from '../../Icons/AlignCenterIcon/AlignCenterIcon'
+import styles from './TextAlignCenterButton.module.css'
+
+function TextAlignCenterButton({ textAlign, setTextAlign }) {
+
+  const onClick = event => {
+    navigator.vibrate?.(50)
+    setTextAlign(prev => ({ ...prev, textAlign: 'left' }))
+  }
+  
+  return (
+    <button className={`${styles.textAlignCenterButton} ${textAlign === 'center' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Align center">
+      <AlignCenterIcon />
+    </button>
+  )
+}
+
+export default TextAlignCenterButton
