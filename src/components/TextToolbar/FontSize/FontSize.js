@@ -21,8 +21,10 @@ function FontSize({ fontSize, setFontSize }) {
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
-      <button onClick={increment}><AngleUpIcon size={8} /></button>
-      <button onClick={decrement}><AngleDownIcon size={8} /></button>
+      <div>
+        <button onClick={increment}><AngleUpIcon size={8} /></button>
+        <button onClick={decrement}><AngleDownIcon size={8} /></button>
+      </div>
     </div>
   )
 }
