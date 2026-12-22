@@ -10,7 +10,7 @@ function TextAlignLeftButton({ textAlign, setTextAlign }) {
   
   return (
     <button className={`${styles.textAlignLeftButton} ${textAlign === 'left' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Align left">
-      <AlignLeftIcon />
+      <AlignLeftIcon size={16} />
     </button>
   )
 }
