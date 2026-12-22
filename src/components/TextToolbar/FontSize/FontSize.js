@@ -1,5 +1,6 @@
 import AngleUpIcon from '../../icons/AngleUpIcon/AngleUpIcon'
-import styles './FontSize.module.css'
+import AngleDownIcon from '../../icons/AngleDownIcon/AngleDownIcon'
+import styles from './FontSize.module.css'
 
 function FontSize({ fontSize, setFontSize }) {
   
@@ -12,22 +13,16 @@ function FontSize({ fontSize, setFontSize }) {
 
   const decrement = event => {
     if (fontSize < 9) {
-      return alert('Reached minmum font size.')
+      return alert('Reached minimum font size.')
     }
     setFontSize(prev => ({ ...prev, fontSize: fontSize.split('px').at(0) - 1 }))
-  }
-
-  const onKeyDown = event => {
-    if (!['Tab', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
-      event.preventDefault()
-    }
   }
 
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
       <button onClick={increment}><AngleUpIcon size={8} /></button>
-      <button onClick={decrement}>down</button>
+      <button onClick={decrement}><AngleDownIcon size={8} /></button>
     </div>
   )
 }
