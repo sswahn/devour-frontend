@@ -126,10 +126,10 @@ function Editor({ openCamera, openPublisher }) {
     console.log('raw duration: ', duration)
     
     const usDuration = duration * 1_000_000
-    console.log('msDuration: ', msDuration)
+    console.log('usDuration: ', usDuration)
     
     const usStartTime = currentTime * 1_000_000
-    console.log('msStartTime: ', msStartTime)
+    console.log('usStartTime: ', usStartTime)
     
 
     const truncDuration = !Number.isInteger(usDuration) ? Math.round(usDuration) : usDuration
