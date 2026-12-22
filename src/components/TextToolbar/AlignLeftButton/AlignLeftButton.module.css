@@ -1,5 +1,18 @@
 /* Toolbar Align Left Button */
 
 .alignLeftButton {
-  
+  align-items: center; 
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  padding: 8px;
+  width: 24px;
+}
+
+.isActive {
+  background: var(--accent);
 }
