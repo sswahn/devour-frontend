@@ -22,8 +22,6 @@ function FontSize({ fontSize, setFontSize }) {
     }
   }
 
-  // dont use input here use custom buttons to control, and a div to show fontSize state.
-  
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
