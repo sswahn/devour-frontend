@@ -125,20 +125,20 @@ function Editor({ openCamera, openPublisher }) {
     console.log('raw currentTime: ', currentTime)
     console.log('raw duration: ', duration)
     
-    const msDuration = duration * 1000
+    const msDuration = duration * 1_000_000
     console.log('msDuration: ', msDuration)
     
-    const msStartTime = currentTime * 1000
+    const msStartTime = currentTime * 1_000_000
     console.log('msStartTime: ', msStartTime)
     
 
-    const truncDuration = Math.trunc(msDuration)
-    const truncStartTime = Math.trunc(msStartTime)
+    const truncDuration = Math.round(msDuration)
+    const truncStartTime = Math.round(msStartTime)
     console.log('truncDuration: ', truncDuration)
     console.log('truncStartTime: ', truncStartTime)
     
     const startTime = truncStartTime
-    const endTime = Math.min(truncStartTime + 3000, truncDuration) 
+    const endTime = Math.min(truncStartTime + 3_000_000, truncDuration) 
     console.log('endTime: ', endTime)
 
     
