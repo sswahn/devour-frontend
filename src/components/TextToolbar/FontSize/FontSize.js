@@ -1,8 +1,22 @@
+import Input from '../../Input/Input'
 import styles './FontSize.module.css'
 
 function FontSize({ }) {
 
+  const onKeyDown = event => {
+    if (!['Tab', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault()
+    }
+  }
+  
   return (
-    <input type="number" className={styles.fontSize} />
+    <Input 
+      className={styles.fontSize} 
+      type="number" 
+      inputmode="numeric" 
+      step="1" 
+    />
   )
 }
+
+export default FontSize
