@@ -12,7 +12,7 @@
 }
 
 .menu {
-  background: rgba(0, 0, 0, 0.5);
+  background-color: red; /*nrgba(0, 0, 0, 0.5); */
   border-radius: 5px;
   left: 50%;
   position: fixed;
