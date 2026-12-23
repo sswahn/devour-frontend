@@ -29,3 +29,7 @@
   outline: none;
   box-shadow: none;
 }
+
+.fontSize ::picker(select) {
+  width: 32px;
+}
