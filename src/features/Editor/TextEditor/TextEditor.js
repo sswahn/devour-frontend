@@ -52,6 +52,7 @@ function TextEditor({ text, style, setDraft }) {
 
   return (
     <section className={styles.textEditor}>
+      <div>{text.length}/100</div>
       <Input 
         ref={inputRef}
         id="text"
