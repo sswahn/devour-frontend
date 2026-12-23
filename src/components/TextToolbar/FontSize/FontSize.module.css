@@ -1,19 +1,20 @@
 /* Text Toolbar Text Align  */
 
 .fontSize {
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  display: flex;
-  gap: 2px;
-  padding: 2px 8px;
+  position: relative;
 }
 
 .fontSize div {
   display: flex;
   flex-direction: column;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 .fontSize select {
+  border: 1px solid var(--border);
+  border-radius: 5px;
   appearance: none;
-  padding-right: 24px;
+  padding: 2px 24px 2px 8px;
 }
