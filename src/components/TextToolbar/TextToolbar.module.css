@@ -3,6 +3,7 @@
 .textToolbar {
   display: flex;
   flex-wrap: wrap;
+  gap: 4px;
   justify-content: space-between;
   row-gap: 4px;
 }
