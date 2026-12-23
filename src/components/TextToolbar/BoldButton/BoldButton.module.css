@@ -14,5 +14,5 @@
 }
 
 .isActive {
-  background: var(--accent);
+  background: var(--surface-raised);
 }
