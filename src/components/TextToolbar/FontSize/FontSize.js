@@ -29,8 +29,8 @@ function FontSize({ fontSize, setFontSize }) {
         <option value="24px">24px</option>
       </select>
       <div>
-        <AngleUpIcon size={14} />
-        <AngleDownIcon size={14} />
+        <AngleUpIcon size={12} />
+        <AngleDownIcon size={12} />
       </div>
     </div>
   )
