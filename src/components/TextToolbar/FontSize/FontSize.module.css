@@ -16,7 +16,7 @@
 }
 
 .fontSize select {
-  appearance: none;
+  appearance: base-select;
   background: none;
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -32,5 +32,5 @@
 
 .fontSize ::picker(select) {
   border-radius: 5px;
-  width: 16px;
+  width: 24px;
 }
