@@ -5,7 +5,7 @@ import styles from './FontSize.module.css'
 function FontSize({ fontSize, setFontSize }) {
   
   const increment = event => {
-    const size = pareseInt(fontSize)
+    const size = parseInt(fontSize)
     if (size > 24) {
       return alert('Reached maximum font size.')
     }
