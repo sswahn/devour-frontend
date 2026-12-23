@@ -13,6 +13,7 @@
   flex-direction: column;
 }
 
-.fontSize {
+.fontSize select {
   appearance: none;
+  padding-right: 24px;
 }
