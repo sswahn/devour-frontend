@@ -35,7 +35,7 @@ function FontSize({ fontSize, setFontSize }) {
         <option value="11px">11px</option>
         <option value="12px">12px</option>
         <option value="13px">13px</option>
-        <option value="14px">14px</option>
+        <option value="14px" selected>14px</option>
         <option value="15px">15px</option>
         <option value="16px">16px</option>
         <option value="17px">17px</option>
