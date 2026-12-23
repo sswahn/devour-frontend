@@ -30,7 +30,11 @@
   box-shadow: none;
 }
 
+.fontSize select::picker-icon {
+  display: none;
+}
+
 .fontSize select::picker(select) {
   border-radius: 5px;
-  width: 24px;
+  width: 16px;
 }
