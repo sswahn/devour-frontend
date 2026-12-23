@@ -4,32 +4,13 @@ import styles from './FontSize.module.css'
 
 function FontSize({ fontSize, setFontSize }) {
   
-  const increment = event => {
-    const size = parseInt(fontSize)
-    if (size >= 24) {
-      return alert('Reached maximum font size.')
-    }
-    setFontSize(prev => ({ ...prev, fontSize: `${size + 1}px` }))
+  const onChange = event => {
+    setFontSize(prev => ({ ...prev, fontSize: event.target.value }))
   }
-
-  const decrement = event => {
-    const size = parseInt(fontSize)
-    if (size <= 9) {
-      return alert('Reached minimum font size.')
-    }
-    setFontSize(prev => ({ ...prev, fontSize: `${size - 1}px` }))
-  }
-
-  // make a select dropdown that looks like a number input (up/down angles)
 
   return (
     <div className={styles.fontSize}>
-      <span>{fontSize}</span>
-      <div>
-        <AngleUpIcon size={14} />
-        <AngleDownIcon size={14} />
-      </div>
-      <select aria-label="Font size">
+      <select onChange={onChange} aria-label="Font size">
         <option value="9px">9px</option>
         <option value="10px">10px</option>
         <option value="11px">11px</option>
@@ -47,6 +28,10 @@ function FontSize({ fontSize, setFontSize }) {
         <option value="23px">23px</option>
         <option value="24px">24px</option>
       </select>
+      <div>
+        <AngleUpIcon size={14} />
+        <AngleDownIcon size={14} />
+      </div>
     </div>
   )
 }
