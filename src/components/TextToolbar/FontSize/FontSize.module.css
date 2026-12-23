@@ -25,7 +25,7 @@
   padding-right: 32px; 
 }
 
-.fontSize select:focus:not(:focus-visible) {
+.fontSize select.mouseFocus:focus {
   outline: none;
   box-shadow: none;
 }
