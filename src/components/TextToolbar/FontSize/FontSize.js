@@ -5,7 +5,7 @@ import styles from './FontSize.module.css'
 function FontSize({ fontSize, setFontSize }) {
   
   const increment = event => {
-    const size = Number(fontSize.split('px').at(0))
+    const size = pareseInt(fontSize)
     if (size > 24) {
       return alert('Reached maximum font size.')
     }
@@ -13,7 +13,7 @@ function FontSize({ fontSize, setFontSize }) {
   }
 
   const decrement = event => {
-    const size = Number(fontSize.split('px').at(0))
+    const size = parseInt(fontSize)
     if (size < 9) {
       return alert('Reached minimum font size.')
     }
