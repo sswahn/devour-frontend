@@ -12,6 +12,12 @@ function FontColorButton({ activeDropdown, openDropdown }) {
     <button id="color" className={`${styles.fontColorButton} ${activeDropdown === 'color' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="font color">
       <FontIcon size={16} />
       <div></div>
+    {/*
+    instead:
+    
+    show color on round div
+    show hex value ex. #FFFFFF
+  */}
     </button>
   )
 }
