@@ -18,7 +18,7 @@
   text-transform: uppercase;
 }
 
-.textEditor div:first-child {
+.count {
   position: absolute;
   right: 0;
   top: 0;
