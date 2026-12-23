@@ -5,17 +5,19 @@ import styles from './FontSize.module.css'
 function FontSize({ fontSize, setFontSize }) {
   
   const increment = event => {
-    if (fontSize > 24) {
+    const size = Number(fontSize.split('px').at(0))
+    if (size > 24) {
       return alert('Reached maximum font size.')
     }
-    setFontSize(prev => ({ ...prev, fontSize: `${Number(fontSize.split('px').at(0)) + 1}px` }))
+    setFontSize(prev => ({ ...prev, fontSize: `${size + 1}px` }))
   }
 
   const decrement = event => {
-    if (fontSize < 9) {
+    const size = Number(fontSize.split('px').at(0))
+    if (size < 9) {
       return alert('Reached minimum font size.')
     }
-    setFontSize(prev => ({ ...prev, fontSize: `${Number(fontSize.split('px').at(0)) - 1}px` }))
+    setFontSize(prev => ({ ...prev, fontSize: `${size - 1}px` }))
   }
 
   return (
