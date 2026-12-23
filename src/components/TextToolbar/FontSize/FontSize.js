@@ -6,7 +6,7 @@ function FontSize({ fontSize, setFontSize }) {
   
   const increment = event => {
     const size = parseInt(fontSize)
-    if (size > 24) {
+    if (size >= 24) {
       return alert('Reached maximum font size.')
     }
     setFontSize(prev => ({ ...prev, fontSize: `${size + 1}px` }))
@@ -14,7 +14,7 @@ function FontSize({ fontSize, setFontSize }) {
 
   const decrement = event => {
     const size = parseInt(fontSize)
-    if (size < 9) {
+    if (size <= 9) {
       return alert('Reached minimum font size.')
     }
     setFontSize(prev => ({ ...prev, fontSize: `${size - 1}px` }))
