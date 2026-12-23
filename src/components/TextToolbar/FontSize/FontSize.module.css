@@ -20,6 +20,7 @@
   border: 1px solid var(--border);
   border-radius: 5px;
   height: 32px;
+  outline: none;
   padding-left: 8px;
   padding-right: 24px; 
 }
