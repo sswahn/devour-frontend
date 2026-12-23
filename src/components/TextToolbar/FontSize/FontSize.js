@@ -20,6 +20,8 @@ function FontSize({ fontSize, setFontSize }) {
     setFontSize(prev => ({ ...prev, fontSize: `${size - 1}px` }))
   }
 
+  // make a select dropdown that looks like a number input (up/down angles)
+
   return (
     <div className={styles.fontSize}>
       <span>{fontSize}</span>
