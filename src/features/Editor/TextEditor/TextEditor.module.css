@@ -20,10 +20,12 @@
 }
 
 .count {
+  color: #ccc;
+  font-size: 12px;
   position: absolute;
   right: 0;
   top: 0;
-  width: 64px;
+  width: 48px;
 
   border: 1px dashed red;
 }
