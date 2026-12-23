@@ -30,7 +30,7 @@
   box-shadow: none;
 }
 
-.fontSize ::picker(select) {
+.fontSize select::picker(select) {
   border-radius: 5px;
   width: 24px;
 }
