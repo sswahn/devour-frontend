@@ -13,9 +13,11 @@
 }
 
 .fontSize select {
+  appearance: none;
   background: none;
   border: 1px solid var(--border);
   border-radius: 5px;
-  appearance: none;
-  padding: 4px 24px 4px 8px;
+  height: 28px;
+  padding-left: 8px;
+  padding-right: 24px; 
 }
