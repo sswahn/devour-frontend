@@ -16,7 +16,7 @@
 }
 
 .fontSize select {
-  appearance: base-select;
+  appearance: none;
   background: none;
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -28,13 +28,4 @@
 .fontSize select:focus:not(:focus-visible) {
   outline: none;
   box-shadow: none;
-}
-
-.fontSize select::picker-icon {
-  display: none;
-}
-
-.fontSize select::picker(select) {
-  border-radius: 5px;
-  width: 16px;
 }
