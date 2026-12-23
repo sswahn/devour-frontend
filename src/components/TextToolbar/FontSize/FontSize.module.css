@@ -31,5 +31,6 @@
 }
 
 .fontSize ::picker(select) {
-  width: 24px;
+  border-radius: 5px;
+  width: 16px;
 }
