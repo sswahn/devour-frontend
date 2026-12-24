@@ -3,7 +3,7 @@
 .fontColor {
   align-items: center; 
   background: var(--surface);
-  border: none;
+  border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
   display: flex;
