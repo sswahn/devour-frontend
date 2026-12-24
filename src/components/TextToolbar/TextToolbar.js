@@ -8,6 +8,7 @@ import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
+import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
 import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import TextAlign from './TextAlign/TextAlign'
@@ -48,7 +49,7 @@ function TextToolbar({ style, setStyle }) {
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
-
+      <FontColor color={style.color} openDropdown={openDropdown} />
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
