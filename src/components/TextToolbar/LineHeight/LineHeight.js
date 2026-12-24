@@ -1,7 +1,7 @@
 import LineHeightIcon from '../../icons/LineHeightIcon/LineHeightIcon'
 import styles from './LineHeight.module.css'
 
-function LineHeight() {
+function LineHeight({ lineHeight }) {
 
   const onClick = event => {
     
@@ -10,6 +10,7 @@ function LineHeight() {
   return (
     <button className={styles.lineHeight} onClick={onClick} type="button" aria-label="Line height">
       <LineHeightIcon size={12} />
+      <span>{lineHeight}</span>
     </button>
   )
 }
