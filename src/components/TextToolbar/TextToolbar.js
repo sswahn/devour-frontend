@@ -8,7 +8,7 @@ import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 
-import StrikeThroughButton from './StrikeThroughButton/StrikeThroughButton'
+import TextDecorationButton from './TextDecorationButton/TextDecorationButton'
 import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
 import TextAlign from './TextAlign/TextAlign'
