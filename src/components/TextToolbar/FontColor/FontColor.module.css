@@ -13,7 +13,7 @@
   position: relative;
 }
 
-.fontColor div {
+.fontColor div:first-child {
   border-radius: 50%;
   height: 16px;
   width: 16px;
@@ -23,6 +23,8 @@
   font-size: 14px;
 }
 
-.fontColor svg {
-  
+.fontColor div:last-child {
+  position: absolute;
+  right: 0;
+  top: 0;
 }
