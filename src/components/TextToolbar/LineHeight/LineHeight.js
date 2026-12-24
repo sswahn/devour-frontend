@@ -3,15 +3,20 @@ import styles from './LineHeight.module.css'
 
 function LineHeight({ lineHeight }) {
 
-  const onClick = event => {
+  const onChange = event => {
     
   }
   
   return (
-    <button className={styles.lineHeight} onClick={onClick} type="button" aria-label="Line height">
-      <LineHeightIcon size={12} />
-      <span>{lineHeight}</span>
-    </button>
+    <div className={styles.lineHeight}>
+      <select value={lineHeight} onChange={onChange} aria-label="Line height">
+        <option value="9px">9px</option>
+        <option value="10px">10px</option>
+      </select>
+      <div>
+        <AngleDownIcon size={12} />
+      </div>
+    </div>
   )
 }
 
