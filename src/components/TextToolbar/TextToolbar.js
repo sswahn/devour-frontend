@@ -12,7 +12,6 @@ import FontSize from './FontSize/FontSize'
 import TextAlign from './TextAlign/TextAlign'
 import LineHeight from './LineHeight/LineHeight'
 import ColorPicker from '../ColorPicker/ColorPicker'
-import CartesianPlane from '../CartesianPlane/CartesianPlane'
 import styles from './TextToolbar.module.css'
 
 function TextToolbar({ style, setStyle }) {
@@ -59,7 +58,6 @@ function TextToolbar({ style, setStyle }) {
         <Dropdown>
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
           {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} setColors={setStyle} />}
-          {activeDropdown === 'position' && <CartesianPlane position={{ bottom: style.bottom, left: style.left }} setPosition={setStyle} />}
         </Dropdown>
       }
     </div>
