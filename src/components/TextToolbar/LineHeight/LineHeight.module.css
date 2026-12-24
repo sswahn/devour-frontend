@@ -24,6 +24,7 @@
 .lineHeight select {
   appearance: none;
   background: none;
+  border: none;
   border-radius: 5px;
   cursor: pointer;
   height: 32px;
