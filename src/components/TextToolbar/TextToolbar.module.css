@@ -4,7 +4,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: space-between;
   row-gap: 8px;
 }
 
