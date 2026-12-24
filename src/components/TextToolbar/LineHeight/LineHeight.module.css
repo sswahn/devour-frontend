@@ -1,5 +1,28 @@
 /* Text Toolbar Line Height */
 
 .lineHeight {
-  
+  position: relative;
+}
+
+.fontSize select {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  height: 32px;
+  padding-left: 8px;
+  padding-right: 32px; 
+}
+
+.fontSize div:last-of-type {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  height: 100%;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  top: 0;
 }
