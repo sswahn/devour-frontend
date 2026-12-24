@@ -7,6 +7,8 @@ import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
+
+import StrikeThroughButton from './StrikeThroughButton/StrikeThroughButton'
 import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
 import TextAlign from './TextAlign/TextAlign'
@@ -44,6 +46,7 @@ function TextToolbar({ style, setStyle }) {
         <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
         <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
+        <StrikeThroughButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
