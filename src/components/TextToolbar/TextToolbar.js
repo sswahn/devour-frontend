@@ -36,9 +36,7 @@ function TextToolbar({ style, setStyle }) {
     }
   }, [])
 
-  // consider: strikethrough, , bulleted list, numbered list, font family
-  // consider: drilldownDropdown consolidate lesser used features such as strikethrough.
-  // each list item then opens its respective dropdown (in place), with a back button [<-]
+  // consider: font family, bulleted list, numbered list, etc. more full blown text editor features; more details (line-through colors positioning)
   
   return (
     <div className={styles.textToolbar}>
