@@ -10,6 +10,7 @@ import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
 import TextAlign from './TextAlign/TextAlign'
+import LineHeight from './LineHeight/LineHeight'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import CartesianPlane from '../CartesianPlane/CartesianPlane'
 import styles from './TextToolbar.module.css'
@@ -47,7 +48,9 @@ function TextToolbar({ style, setStyle }) {
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
+      <LineHeight lineHeight={style.lineHeight} setLineHeight={setStyle} />
       <FontColor color={style.color} openDropdown={openDropdown} />
+     
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
