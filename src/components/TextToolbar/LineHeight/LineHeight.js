@@ -14,8 +14,8 @@ function LineHeight({ lineHeight, setLineHeight }) {
         <LineHeightIcon size={16} />
       </div>
       <select value={lineHeight} onChange={onChange} aria-label="Line height">
-        <option value="9px">9px</option>
-        <option value="10px">10px</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
       </select>
       <div>
         <AngleDownIcon size={12} />
