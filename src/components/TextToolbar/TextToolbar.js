@@ -48,8 +48,9 @@ function TextToolbar({ style, setStyle }) {
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
+  <FontColor color={style.color} openDropdown={openDropdown} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
-      <FontColor color={style.color} openDropdown={openDropdown} />
+      
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
