@@ -11,6 +11,16 @@
   position: relative;
 }
 
+.lineHeight div:first-of-type {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  left: 8px;
+  top: 0;
+}
+
 .lineHeight select {
   appearance: none;
   background: var(--surface);
