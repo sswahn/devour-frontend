@@ -4,7 +4,7 @@ import styles from './StrikeThroughButton.module.css'
 function StrikeThroughButton({ textDecoration, setTextDecoration }) {
 
   const onClick = event => {
-    setTextDecoration(prev => ({ ...prev, textDecoration: 'line-through' })
+    setTextDecoration(prev => ({ ...prev, textDecoration: 'line-through' }))
   }
 
   return (
