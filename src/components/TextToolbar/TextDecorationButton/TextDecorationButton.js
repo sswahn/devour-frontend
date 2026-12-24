@@ -1,7 +1,7 @@
 import StikeThroughIcon from '../../icons/StikeThroughIcon/StikeThroughIcon'
-import styles from './StrikeThroughButton.module.css'
+import styles from './TextDecorationButton.module.css'
 
-function StrikeThroughButton({ textDecoration, setTextDecoration }) {
+function TextDecorationButton({ textDecoration, setTextDecoration }) {
 
   // textDecoration has many other options, ex. red/wavy etc.
   const onClick = event => {
@@ -15,4 +15,4 @@ function StrikeThroughButton({ textDecoration, setTextDecoration }) {
   )
 }
 
-export default StrikeThroughButton
+export default TextDecorationButton
