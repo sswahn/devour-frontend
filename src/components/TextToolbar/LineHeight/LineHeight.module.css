@@ -5,7 +5,6 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 5px;
-  cursor: pointer;
   display: flex;
   gap: 8px;
   position: relative;
@@ -24,8 +23,6 @@
 
 .lineHeight select {
   appearance: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
   height: 32px;
