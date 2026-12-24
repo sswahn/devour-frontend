@@ -21,6 +21,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 5px;
+  cursor: pointer;
   height: 32px;
   padding-left: 8px;
   padding-right: 32px; 
