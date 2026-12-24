@@ -2,7 +2,7 @@
 export const DEFAULT_TEXT_STYLE = {
   backgroundColor: 'transparent',
   bottom: '16px',
-  color: '#ffffff',
+  color: '#FFFFFF',
   // fontFamily: '', dont forget popular foreign options.
   fontSize: '16px',
   fontStyle: 'normal',
