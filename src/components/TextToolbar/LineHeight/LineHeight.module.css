@@ -1,6 +1,15 @@
 /* Text Toolbar Line Height */
 
 .lineHeight {
+  align-items: center; 
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  padding-left: 32px;
+  padding-right: 32px;
   position: relative;
 }
 
