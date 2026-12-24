@@ -13,7 +13,7 @@
   position: relative;
 }
 
-.fontSize select {
+.lineHeight select {
   appearance: none;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -24,7 +24,7 @@
   padding-right: 32px; 
 }
 
-.fontSize div:last-of-type {
+.lineHeight div:last-of-type {
   display: flex;
   flex-direction: column;
   gap: 0px;
