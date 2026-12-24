@@ -1,9 +1,11 @@
 import StikeThroughIcon from '../../icons/StikeThroughIcon/StikeThroughIcon'
 
-function StrikeThroughButton() {
+function StrikeThroughButton({  }) {
 
   return (
-    <button></button>
+    <button className={`${styles.boldButton} ${fontWeight === 'bold' ? styles.isActive : ''} `} onClick={onClick} type="button" aria-label="bold">
+      <StikeThroughIcon size={16} />
+    </button>
   )
 }
 
