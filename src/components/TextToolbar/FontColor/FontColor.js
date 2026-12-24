@@ -12,7 +12,7 @@ function FontColor({ color, openDropdown }) {
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
       <div style={{backgroundColor: color}}></div>
       <span>{color}</span>
-      <AngleDownIcon size={14} />
+      <AngleDownIcon size={12} />
     </button>
   )
 }
