@@ -1,3 +1,4 @@
+import AngleDownIcon from '../../icons/AngleDownIcon/AngleDownIcon'
 import styles from './FontColor.module.css'
 
 function FontColor({ color, openDropdown }) {
@@ -11,6 +12,7 @@ function FontColor({ color, openDropdown }) {
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
       <div style={{backgroundColor: color}}></div>
       <span>{color}</span>
+      <AngleDownIcon size={14} />
     </button>
   )
 }
