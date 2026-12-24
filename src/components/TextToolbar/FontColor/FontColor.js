@@ -5,7 +5,7 @@ function FontColor({ color, openDropdown }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    openDropdown('color')
+    openDropdown('colorPicker')
   }
 
   return (
