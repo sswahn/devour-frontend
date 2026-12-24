@@ -13,7 +13,7 @@
   position: relative;
 }
 
-.fontColor div:first-child {
+.fontColor div:first-of-type {
   border-radius: 50%;
   height: 16px;
   width: 16px;
@@ -23,7 +23,7 @@
   font-size: 12px;
 }
 
-.fontColor div:last-child {
+.fontColor div:last-of-type {
   align-items: center;
   display: flex;
   height: 100%;
