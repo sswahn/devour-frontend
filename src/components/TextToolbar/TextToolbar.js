@@ -3,14 +3,12 @@ import BoldButton from './BoldButton/BoldButton'
 import ItalicButton from './ItalicButton/ItalicButton'
 import UnderlineButton from './UnderlineButton/UnderlineButton'
 import PositionButton from './PositionButton/PositionButton'
-import FontSizeButton from './FontSizeButton/FontSizeButton'
 import ColorPickerButton from './ColorPickerButton/ColorPickerButton'
 import TextStrokeButton from './TextStrokeButton/TextStrokeButton'
 import Dropdown from './Dropdown/Dropdown'
 import TextStrokeSlider from './TextStrokeSlider/TextStrokeSlider'
 import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
-import FontSizeSlider from './FontSizeSlider/FontSizeSlider'
 import TextAlign from './TextAlign/TextAlign'
 import ColorPicker from '../ColorPicker/ColorPicker'
 import CartesianPlane from '../CartesianPlane/CartesianPlane'
@@ -53,11 +51,9 @@ function TextToolbar({ style, setStyle }) {
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-      <FontSizeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
-          {activeDropdown === 'fontSize' && <FontSizeSlider fontSize={style.fontSize} lineHeight={style.lineHeight} setStyle={setStyle} />}
           {activeDropdown === 'textAlign' && <AlignText textAlign={style.textAlign} setTextAlign={setStyle} />}
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
           {activeDropdown === 'colorPicker' && <ColorPicker colors={{ color, backgroundColor, WebkitTextStrokeColor }} setColors={setStyle} />}
