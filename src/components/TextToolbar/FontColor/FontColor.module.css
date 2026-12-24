@@ -24,7 +24,8 @@
 }
 
 .fontColor div:last-child {
+  height: 100%;
   position: absolute;
-  right: 0;
+  right: 8px;
   top: 0;
 }
