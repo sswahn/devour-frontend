@@ -9,7 +9,7 @@ function FontColor({ color, openDropdown }) {
 
   return (
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
-      <div></div>
+      <div style={{backgroundColor: color}}></div>
       <span>{color}</span>
     </button>
   )
