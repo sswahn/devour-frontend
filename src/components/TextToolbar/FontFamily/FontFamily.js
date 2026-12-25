@@ -9,7 +9,7 @@ function FontFamily({ fontFamily, setFontFamily }) {
   }
   
   return (
-    <select className={styles.fontFamily} value={value} onChange={onChange} style={{ fontFamily }} aria-label="Font family">
+    <select className={styles.fontFamily} value={fontFamily} onChange={onChange} style={{ fontFamily }} aria-label="Font family">
       {Object.entries(WEB_FONTS).map(([category, fonts]) => (
         <optgroup key={category} label={category}>
           {fonts.map(font => (
