@@ -61,7 +61,7 @@ function DecrementButton({ id, decrement }) {
       onPointerLeave={onPointerLeave}
       onPointerCancel={onPointerCancel} 
       aria-label="Decrement">
-      <ChevronLeftIcon size={16} />
+      <ChevronLeftIcon size={14} />
     </button>
   )
 }
