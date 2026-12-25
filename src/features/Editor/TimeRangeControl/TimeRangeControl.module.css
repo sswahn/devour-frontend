@@ -4,3 +4,7 @@
   display: flex;
   width: 100%;
 }
+
+.timeRangeControl > :last-child {
+  flex: 1 0 100%;
+}
