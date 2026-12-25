@@ -228,9 +228,9 @@ function Editor({ openCamera, openPublisher }) {
           */}
         </div>
       }
-      {!loading && activeMenu === null && <>
+      {!loading && activeMenu === null && 
         <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
-      </>}
+      }
       <BottomNav
         openMenu={openMenu} 
         openPublisher={openPublisher} 
