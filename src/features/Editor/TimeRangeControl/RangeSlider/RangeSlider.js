@@ -1,11 +1,7 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import './RangeSlider.css'
-
-
 import { useState, useEffect, useRef } from 'react'
 import './RangeSlider.css'
 
-function RangeSlider({ value, min = 1, max = 100, step = 1, onChange }) {
+function RangeSlider({ value, min = 1, max = 100, step = 1, onChange, isLinked }) {
   const [minValue, setMinValue] = useState(min)
   const [maxValue, setMaxValue] = useState(max)
   const rangeRef = useRef(null)
