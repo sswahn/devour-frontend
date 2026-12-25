@@ -8,18 +8,39 @@ import './RangeSlider.css'
 function RangeSlider({ value, min = 1, max = 100, step = 1, onChange }) {
   const [minValue, setMinValue] = useState(min)
   const [maxValue, setMaxValue] = useState(max)
-
   const rangeRef = useRef(null)
-
-  const getPercent = value => ((value - min) / (max - min)) * 100
-
+  
   const handleMinChange = event => {
-    setMinValue(Math.min(Number(event.target.value), maxValue - step))
+    const nextValue = Number(event.target.value)
+    const delta = nextValue - minValue
+    if (isLinked) {
+      const nextMax = maxValue + delta
+      if (nextMax > max) {
+        return
+      }
+      setMinValue(nextValue)
+      setMaxValue(nextMax)
+    } else {
+      setMinValue(Math.min(nextValue, maxValue - step))
+    }
   }
 
   const handleMaxChange = event => {
-    setMaxValue(Math.max(Number(event.target.value), minValue + step))
+    const nextValue = Number(event.target.value)
+    const delta = nextValue - maxValue
+    if (isLinked) {
+      const nextMin = minValue + delta
+      if (nextMin < min) {
+        return
+      }
+      setMinValue(nextMin)
+      setMaxValue(nextValue)
+    } else {
+      setMaxValue(Math.max(nextValue, minValue + step))
+    }
   }
+
+  const getPercent = value => ((value - min) / (max - min)) * 100
 
   useEffect(() => {
     const minPercent = getPercent(minValue)
