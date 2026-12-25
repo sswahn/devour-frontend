@@ -1,6 +1,6 @@
 
 export const formatTime = microseconds => {
-  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds / 10000))
+  const totalCentiseconds = Math.max(0, Math.ceil(microseconds / 10000))
   const mins = Math.floor(totalCentiseconds / 6000)
   const secs = Math.floor((totalCentiseconds % 6000) / 100)
   const centisecs = totalCentiseconds % 100
