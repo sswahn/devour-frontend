@@ -1,50 +1,57 @@
+
 import { useState, useEffect, useRef } from 'react'
 import './RangeSlider.css'
 
-function RangeSlider({ value, min = 1, max = 100, step = 1, onChange, isLinked }) {
+function RangeSlider({ min = 1, max = 100, step = 1, onChange, isLinked }) {
   const [minValue, setMinValue] = useState(min)
   const [maxValue, setMaxValue] = useState(max)
+
   const rangeRef = useRef(null)
-  
+
+  const moveRange = delta => {
+    const offset = Math.min(
+      maxValue - minValue,
+      Math.max(min - minValue, delta),
+      max - maxValue
+    )
+
+    setMinValue(minValue + offset)
+    setMaxValue(maxValue + offset)
+  }
+
   const handleMinChange = event => {
     const nextValue = Number(event.target.value)
-    const delta = nextValue - minValue
+
     if (isLinked) {
-      const nextMax = maxValue + delta
-      if (nextMax > max) {
-        return
-      }
-      setMinValue(nextValue)
-      setMaxValue(nextMax)
-    } else {
-      setMinValue(Math.min(nextValue, maxValue - step))
+      moveRange(nextValue - minValue)
+      return
     }
+
+    setMinValue(Math.min(nextValue, maxValue - step))
   }
 
   const handleMaxChange = event => {
     const nextValue = Number(event.target.value)
-    const delta = nextValue - maxValue
+
     if (isLinked) {
-      const nextMin = minValue + delta
-      if (nextMin < min) {
-        return
-      }
-      setMinValue(nextMin)
-      setMaxValue(nextValue)
-    } else {
-      setMaxValue(Math.max(nextValue, minValue + step))
+      moveRange(nextValue - maxValue)
+      return
     }
+
+    setMaxValue(Math.max(nextValue, minValue + step))
   }
 
   const getPercent = value => ((value - min) / (max - min)) * 100
 
   useEffect(() => {
+    if (!rangeRef.current) return
+
     const minPercent = getPercent(minValue)
     const maxPercent = getPercent(maxValue)
 
     rangeRef.current.style.left = `${minPercent}%`
     rangeRef.current.style.width = `${maxPercent - minPercent}%`
-  }, [minValue, maxValue])
+  }, [minValue, maxValue, min, max])
 
   useEffect(() => {
     onChange?.({ min: minValue, max: maxValue })
