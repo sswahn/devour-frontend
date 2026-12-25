@@ -79,7 +79,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         onChange={onChange}
         required={true} 
       />
-      <LinkButton isLinked={isLinked} setIsLinked={setIsLinked} duration={draft.end - draft.start} />
+      <LinkButton isLinked={isLinked} setIsLinked={setIsLinked} />
       <TimeInput
         id="end"
         label="End"
