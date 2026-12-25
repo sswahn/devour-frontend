@@ -51,14 +51,10 @@ function TextToolbar({ style, setStyle }) {
   
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
-      <LineHeight lineHeight={style.lineHeight} setLineHeight={setStyle} />
-      <FontColor color={style.color} openDropdown={openDropdown} />
       <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
-     
+      {/* <TextOptions  /> */}
   
-      <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       <ColorPickerButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
-      <PositionButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
       {activeDropdown !== null && 
         <Dropdown>
           {activeDropdown === 'textStroke' && <TextStrokeSlider WebkitTextStrokeWidth={WebkitTextStrokeWidth} WebkitTextStrokeColor={WebkitTextStrokeColor} setStyle={setStyle} />}
