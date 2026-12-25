@@ -6,7 +6,7 @@ import styles from './RecordTimer.module.css'
 
 function RecordTimer({ mode, setIsExpired }) {
   const [timer, setTimer] = useState(() => 
-    storage.local.get(config.storage.timer) ?? 60 * 1000
+    storage.local.get(config.storage.timer) ?? 60 * 1_000_000
   )
   
   useEffect(() => {
