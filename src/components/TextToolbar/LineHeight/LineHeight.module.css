@@ -10,6 +10,7 @@
 }
 
 .lineHeight div:first-of-type {
+  appearance: none;
   align-items: center;
   display: flex;
   height: 100%;
