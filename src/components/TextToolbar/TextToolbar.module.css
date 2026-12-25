@@ -13,5 +13,6 @@
   border-radius: 5px;
   display: flex;
   gap: 2px;
+  height: 32px;
   padding: 2px;
 }
