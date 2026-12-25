@@ -1,10 +1,12 @@
 /* Text Toolbar Text Align  */
 
 .textAlign {
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 5px;
   display: flex;
   gap: 2px;
+  height: 31px;
   padding: 2px;
 }
