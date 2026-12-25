@@ -12,14 +12,23 @@ import styles from './TimeRangeControl.module.css'
 
 function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
+  const [isLinked, setIsLinked] = useState(true)
   const [errors, setErrors] = useState({})
 
   const increment = id => {
-    setDraft(prev => ({ ...prev, [id]: prev[id] + 10_000 }))
+    if (isLinked) {
+      setDraft(prev => ({ ...prev, start: prev['start'] + 10_000, end: prev['end'] + 10_000 }))
+    } else {
+      setDraft(prev => ({ ...prev, [id]: prev[id] + 10_000 }))
+    }
   }
   
   const decrement = id => {
-    setDraft(prev => ({ ...prev, [id]: prev[id] - 10_000 }))
+    if (isLinked) {
+      setDraft(prev => ({ ...prev, start: prev['start'] - 10_000, end: prev['end'] - 10_000 }))
+    } else {
+      setDraft(prev => ({ ...prev, [id]: prev[id] - 10_000 }))
+    }
   }
 
   const onChange = ({ target: { id, value } }) => {
@@ -70,7 +79,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         onChange={onChange}
         required={true} 
       />
-      <LinkButton duration={draft.end - draft.start} />
+      <LinkButton isLinked={isLinked} setIsLinked={setIsLinked} duration={draft.end - draft.start} />
       <TimeInput
         id="end"
         label="End"
