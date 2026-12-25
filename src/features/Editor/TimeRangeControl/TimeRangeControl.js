@@ -23,7 +23,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   
   const decrement = id => {
     // setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
-    setDraft(prev => ({ ...prev, [id]: prev[id]) - 10_000 }))
+    setDraft(prev => ({ ...prev, [id]: prev[id] - 10_000 }))
   }
 
   const onChange = ({ target: { id, value } }) => {
