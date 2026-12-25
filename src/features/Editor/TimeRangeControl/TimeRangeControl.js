@@ -67,6 +67,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   }
 
   return (
+    <>
     <div className={styles.timeRangeControl}>
       <TimeInput
         id="start"
@@ -88,7 +89,8 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         decrement={decrement}
         onChange={onChange}
       />
-      <RangeSlider value={draft.end - draft.start} max={duration} onChange={handleSliderChange} />
+    </div>
+    <RangeSlider value={draft.end - draft.start} max={duration} onChange={handleSliderChange} />
           
       {/*
       <div>
@@ -106,7 +108,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
           step=".01"
           aria-valuetext={draftDuration} />
       </div> */}
-    </div>
+    </>
   )
 } 
 
