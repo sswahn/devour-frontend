@@ -2,56 +2,29 @@
 import { useState, useEffect, useRef } from 'react'
 import './RangeSlider.css'
 
-function RangeSlider({ min = 1, max = 100, step = 1, onChange, isLinked }) {
+function RangeSlider({ value, min = 1, max = 100, step = 1, onChange }) {
   const [minValue, setMinValue] = useState(min)
   const [maxValue, setMaxValue] = useState(max)
 
   const rangeRef = useRef(null)
 
-  const moveRange = delta => {
-    const offset = Math.min(
-      maxValue - minValue,
-      Math.max(min - minValue, delta),
-      max - maxValue
-    )
-
-    setMinValue(minValue + offset)
-    setMaxValue(maxValue + offset)
-  }
+  const getPercent = value => ((value - min) / (max - min)) * 100
 
   const handleMinChange = event => {
-    const nextValue = Number(event.target.value)
-
-    if (isLinked) {
-      moveRange(nextValue - minValue)
-      return
-    }
-
-    setMinValue(Math.min(nextValue, maxValue - step))
+    setMinValue(Math.min(Number(event.target.value), maxValue - step))
   }
 
   const handleMaxChange = event => {
-    const nextValue = Number(event.target.value)
-
-    if (isLinked) {
-      moveRange(nextValue - maxValue)
-      return
-    }
-
-    setMaxValue(Math.max(nextValue, minValue + step))
+    setMaxValue(Math.max(Number(event.target.value), minValue + step))
   }
 
-  const getPercent = value => ((value - min) / (max - min)) * 100
-
   useEffect(() => {
-    if (!rangeRef.current) return
-
     const minPercent = getPercent(minValue)
     const maxPercent = getPercent(maxValue)
 
     rangeRef.current.style.left = `${minPercent}%`
     rangeRef.current.style.width = `${maxPercent - minPercent}%`
-  }, [minValue, maxValue, min, max])
+  }, [minValue, maxValue])
 
   useEffect(() => {
     onChange?.({ min: minValue, max: maxValue })
