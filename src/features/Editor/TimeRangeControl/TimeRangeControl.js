@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { add, subtract } from '../../../utilities/math'
-import { formatTime, parseTime } from '../../../utilities/time'
+import { formatMicroSeconds, parseTime } from '../../../utilities/time'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
 import TimeInput from './TimeInput/TimeInput'
@@ -67,7 +67,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
       <TimeInput
         id="start"
         label="Start"
-        value={formatTime(draft.start)}
+        value={formatMicroSeconds(draft.start)}
         error={errors.start}
         increment={increment}
         decrement={decrement}
@@ -78,7 +78,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
       <TimeInput
         id="end"
         label="End"
-        value={formatTime(draft.end)}
+        value={formatMicroSeconds(draft.end)}
         error={errors.end}
         increment={increment}
         decrement={decrement}
