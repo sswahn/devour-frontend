@@ -6,6 +6,11 @@
   width: 100%;
 }
 
+.timeRangeControl > :not(:last-child) {
+  flex: 1;       /* Distributes available space equally so they fit together */
+  min-width: 0;  /* Allows text/inputs to shrink instead of forcing a wrap */
+}
+
 .timeRangeControl > :last-child {
   flex: 1 0 100%;
 }
