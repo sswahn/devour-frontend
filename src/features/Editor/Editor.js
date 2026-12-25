@@ -212,7 +212,7 @@ function Editor({ openCamera, openPublisher }) {
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
-
+      {loading ? <LoadingSpinner /> } 
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1000} setTimeRange={setTimeRange} />
@@ -228,7 +228,7 @@ function Editor({ openCamera, openPublisher }) {
           */}
         </div>
       }
-      {loading ? <LoadingSpinner /> : <>
+      {!loading && activeMenu === null && <>
         <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
       </>}
       <BottomNav
