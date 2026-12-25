@@ -12,8 +12,8 @@ export const parseTime = value => {
   const [minutes, seconds] = value.split(':')
   const [secs, centiseconds] = seconds.split('.')
   return (
-    Number(minutes) * 60000000 +
-    Number(secs) * 1000000 +
+    Number(minutes) * 60_000_000 +
+    Number(secs) * 1_000_000 +
     Number(centiseconds) * 10000
   )
 }
