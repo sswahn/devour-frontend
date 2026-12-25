@@ -209,13 +209,17 @@ function Editor({ openCamera, openPublisher }) {
   
   return (
     <figure className={styles.editor}>
+      {loading && <LoadingSpinner />}
+      {!loading && activeMenu === null && 
+        <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
+      }
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
-      {loading && <LoadingSpinner />}
+     
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
-          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1000} setTimeRange={setTimeRange} />
+          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
@@ -228,13 +232,7 @@ function Editor({ openCamera, openPublisher }) {
           */}
         </div>
       }
-      {!loading && activeMenu === null && 
-        <TopNav openCamera={openCamera} isPaused={isPaused} togglePause={togglePause} isMuted={isMuted} toggleMute={toggleMute} /> 
-      }
-      <BottomNav
-        openMenu={openMenu} 
-        openPublisher={openPublisher} 
-      />
+      <BottomNav openMenu={openMenu} openPublisher={openPublisher} />
     </figure>
   )
 }
