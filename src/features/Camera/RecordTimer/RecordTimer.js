@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import * as config from '../../../config'
 import storage from '../../../utilities/storage'
-import { formatTime } from '../../../utilities/time'
+import { formatMilliseconds } from '../../../utilities/time'
 import styles from './RecordTimer.module.css'
 
 function RecordTimer({ mode, setIsExpired }) {
@@ -43,7 +43,7 @@ function RecordTimer({ mode, setIsExpired }) {
   
   return (
     <div className={styles.recordTimer}>
-      {formatTime(timer)}
+      {formatMilliseconds(timer)}
     </div>
   )
 }
