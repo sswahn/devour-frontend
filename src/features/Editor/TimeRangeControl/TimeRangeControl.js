@@ -88,11 +88,9 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         decrement={decrement}
         onChange={onChange}
       />
-     
+      <RangeSlider value={draft.end - draft.start} max={duration} onChange={handleSliderChange} />
+          
       {/*
-
-       <RangeSlider value={draft.end - draft.start} max={duration} onChange={handleSliderChange} />
-      
       <div>
         <label htmlFor="draftDuration">
           {`Duration: ${formatedDuration}s`}
