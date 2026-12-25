@@ -1,12 +1,13 @@
 function LineHeightIcon({ size = 24 }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width={size} height={size} aria-hidden="true">
-      <path d="M6.25 4.5v15" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M3.25 6.8l3-3 3 3" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M3.25 17.2l3 3 3-3" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="11.5" y="4.2" width="10" height="2.7" rx="1.35" fill="currentColor" />
-      <rect x="11.5" y="10.65" width="10" height="2.7" rx="1.35" fill="currentColor" />
-      <rect x="11.5" y="17.1" width="10" height="2.7" rx="1.35" fill="currentColor" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size} aria-hidden="true">
+      <line x1="6" y1="5" x2="6" y2="19" />
+      <polyline points="3.5 7.5 6 5 8.5 7.5" />
+      <polyline points="3.5 16.5 6 19 8.5 16.5" />
+      <line x1="11" y1="6" x2="21" y2="6" />
+      <line x1="11" y1="10" x2="21" y2="10" />
+      <line x1="11" y1="14" x2="21" y2="14" />
+      <line x1="11" y1="18" x2="21" y2="18" />
     </svg>
   )
 }
