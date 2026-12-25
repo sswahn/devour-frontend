@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react'
 import './RangeSlider.css'
 
-function RangeSlider({ value, min = 1, max = 100, step = 1, onChange }) {
+function RangeSlider({ min, max, step = 1, onChange }) {
   const [minValue, setMinValue] = useState(min)
   const [maxValue, setMaxValue] = useState(max)
 
