@@ -9,6 +9,8 @@ import BoldButton from './BoldButton/BoldButton'
 import ItalicButton from './ItalicButton/ItalicButton'
 import UnderlineButton from './UnderlineButton/UnderlineButton'
 import StrikeThroughButton from './StrikeThroughButton/StrikeThroughButton'
+
+import FontFamily from './FontFamily/FontFamily'
 import FontColor from './FontColor/FontColor'
 import FontSize from './FontSize/FontSize'
 import TextAlign from './TextAlign/TextAlign'
@@ -46,10 +48,12 @@ function TextToolbar({ style, setStyle }) {
         <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
         <StrikeThroughButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
       </div>
+  
       <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
       <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
       <LineHeight lineHeight={style.lineHeight} setLineHeight={setStyle} />
       <FontColor color={style.color} openDropdown={openDropdown} />
+      <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
      
   
       <TextStrokeButton activeDropdown={activeDropdown} openDropdown={openDropdown} />
