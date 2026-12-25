@@ -1,4 +1,4 @@
-const DEFAULT_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif'
+const DEFAULT_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
 
 export const WEB_FONTS = {
   Default: [{ label: 'System UI (Default)', value: DEFAULT_FONT }],
