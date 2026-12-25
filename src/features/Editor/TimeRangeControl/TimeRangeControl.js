@@ -18,12 +18,12 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const increment = id => {
     // setDraft(prev => ({ ...prev, [id]: add(prev[id], 0.01) }))
     console.log('initial start: ', draft.start)
-    setDraft(prev => ({ ...prev, [id]: parseTimeToMicroseconds(prev[id]) + 10_000 }))
+    setDraft(prev => ({ ...prev, [id]: prev[id] + 10_000 }))
   }
   
   const decrement = id => {
     // setDraft(prev => ({ ...prev, [id]: subtract(prev[id], 0.01) }))
-    setDraft(prev => ({ ...prev, [id]: parseTimeToMicroseconds(prev[id]) - 10_000 }))
+    setDraft(prev => ({ ...prev, [id]: prev[id]) - 10_000 }))
   }
 
   const onChange = ({ target: { id, value } }) => {
