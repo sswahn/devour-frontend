@@ -206,13 +206,13 @@ function Editor({ openCamera, openPublisher }) {
   }, [draft.start])
 
   // move figure, this is a section
+  
   return (
-    <>
     <figure className={styles.editor}>
       <Video videoRef={videoRef} setLoading={setLoading} togglePause={togglePause} />
       <VideoTimeline videoRef={videoRef} />
       <VideoOverlay videoRef={videoRef} draft={draft} pauseVideo={pauseVideo} playVideo={playVideo} />
-      {loading ? <LoadingSpinner /> } 
+      {loading && <LoadingSpinner />}
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1000} setTimeRange={setTimeRange} />
@@ -236,7 +236,6 @@ function Editor({ openCamera, openPublisher }) {
         openPublisher={openPublisher} 
       />
     </figure>
-    </>
   )
 }
 
