@@ -1,5 +1,8 @@
 /* Text Toolbar Font Family */
 
 .fontFamily {
-  
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 8px;
 }
