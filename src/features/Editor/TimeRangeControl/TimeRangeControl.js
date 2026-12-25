@@ -8,6 +8,9 @@ import LinkButton from './LinkButton/LinkButton'
 import RangeSlider from './RangeSlider/RangeSlider'
 import styles from './TimeRangeControl.module.css'
 
+// fix time calculation to handle us (micro seconds)
+// fix range slider
+
 function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
   const [draft, setDraft] = useState(() => ({ start, end }))
   const [errors, setErrors] = useState({})
