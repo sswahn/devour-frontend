@@ -3,8 +3,8 @@ import { useState, useEffect, useRef } from 'react'
 import './RangeSlider.css'
 
 function RangeSlider({ min, max, step = 1, onChange }) {
-  const [minValue, setMinValue] = useState(min)
-  const [maxValue, setMaxValue] = useState(max)
+  const [minValue, setMinValue] = useState(() => min)
+  const [maxValue, setMaxValue] = useState(() => max)
 
   const rangeRef = useRef(null)
 
