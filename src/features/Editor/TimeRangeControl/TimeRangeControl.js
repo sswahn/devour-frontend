@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { add, subtract } from '../../../utilities/math'
-import { formatMicroSeconds, parseTime } from '../../../utilities/time'
+import { formatMicroSeconds, parseTimeToMicroseconds } from '../../../utilities/time'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
 import TimeInput from './TimeInput/TimeInput'
@@ -38,7 +38,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
       return setErrors(prev => ({ ...prev, [id]: format.message }))
     }
     console.log('initial value: ', value)
-    const parsedValue = parseTime(value)
+    const parsedValue = parseTimeToMicroseconds(value)
     console.log('parsed value: ', parsedValue)
     const nextDraft = { ...draft, [id]: parsedValue }
     setDraft(nextDraft)
