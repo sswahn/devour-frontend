@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { WEB_FONTS } from './constants'
 import styles from './FontFamily.module.css'
 
-function FontSelector({ fontFamily, setFontFamily }) {
+function FontFamily({ fontFamily, setFontFamily }) {
 
   const onChange = event => {
     setFontFamily(prev => ({ ...prev, fontFamily: event.target.value }))
