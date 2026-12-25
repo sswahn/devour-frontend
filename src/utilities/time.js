@@ -1,6 +1,4 @@
 
-
-
 const formatCentiseconds = totalCentiseconds => {
   const clamped = Math.max(0, Math.ceil(totalCentiseconds))
   const mins = Math.floor(clamped / 6000)
@@ -9,12 +7,6 @@ const formatCentiseconds = totalCentiseconds => {
   const pad = n => String(n).padStart(2, '0')
   return `${pad(mins)}:${pad(secs)}.${pad(centisecs)}`
 }
-
-export const formatMilliseconds = milliseconds => 
-  formatCentiseconds(milliseconds / 10)
-
-export const formatMicroSeconds = microseconds => 
-  formatCentiseconds(microseconds / 10_000)
 
 const parseToCentiseconds = value => {
   const [minutes, seconds] = value.split(':')
@@ -25,6 +17,12 @@ const parseToCentiseconds = value => {
     Number(centiseconds)
   )
 }
+
+export const formatMilliseconds = milliseconds => 
+  formatCentiseconds(milliseconds / 10)
+
+export const formatMicroSeconds = microseconds => 
+  formatCentiseconds(microseconds / 10_000)
 
 export const parseTimeToMilliseconds = value => 
   parseToCentiseconds(value) * 10
