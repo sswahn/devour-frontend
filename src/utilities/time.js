@@ -1,6 +1,6 @@
 
 export const formatTime = microseconds => {
-  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds / 10))
+  const totalCentiseconds = Math.max(0, Math.ceil(milliseconds / 10000))
   const mins = Math.floor(totalCentiseconds / 6000)
   const secs = Math.floor((totalCentiseconds % 6000) / 100)
   const centisecs = totalCentiseconds % 100
@@ -12,8 +12,8 @@ export const parseTime = value => {
   const [minutes, seconds] = value.split(':')
   const [secs, centiseconds] = seconds.split('.')
   return (
-    Number(minutes) * 60000 +
-    Number(secs) * 1000 +
-    Number(centiseconds) * 10
+    Number(minutes) * 60000000 +
+    Number(secs) * 1000000 +
+    Number(centiseconds) * 10000
   )
 }
