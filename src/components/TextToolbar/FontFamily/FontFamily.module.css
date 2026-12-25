@@ -16,8 +16,8 @@
   border-radius: 5px;
   cursor: pointer;
   height: 32px;
-  padding-right: 24px; 
-  text-align: center;
+  padding-left: 0px;
+  padding-right: 16px; 
 }
 
 .fontFamily div {
