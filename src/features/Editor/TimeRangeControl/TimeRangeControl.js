@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { add, subtract } from '../../../utilities/math'
 import { formatMicroSeconds, parseTimeToMicroseconds } from '../../../utilities/time'
 import { createIndividualSchema, createComparisonSchema } from './schema'
 import { validator } from './validator'
