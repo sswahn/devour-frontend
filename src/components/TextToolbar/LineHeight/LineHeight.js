@@ -19,10 +19,12 @@ function LineHeight({ lineHeight, setLineHeight }) {
         <option value="1.5">1.5</option>
         <option value="2">2</option>
       </select>
+  {/* This angle is native to the select element. Flagged for deletion:
       <div>
         <AngleDownIcon size={12} />
       </div>
     </div>
+    */}
   )
 }
 
