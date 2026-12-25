@@ -1,16 +1,9 @@
+const DEFAULT_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif'
+
 export const WEB_FONTS = {
-  Generic: [
-    { label: 'Sans-Serif (Default)', value: 'sans-serif' },
-    { label: 'Serif (Default)', value: 'serif' },
-    { label: 'Monospace (Default)', value: 'monospace' },
-    { label: 'Cursive (Default)', value: 'cursive' },
-    { label: 'Fantasy (Default)', value: 'fantasy' },
-    {
-      label: 'System UI',
-      value: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    },
-  ],
+  Default: [{ label: 'System UI (Default)', value: DEFAULT_FONT }],
   'Sans-Serif': [
+    { label: 'Sans-Serif (Generic)', value: 'sans-serif' },
     { label: 'Arial', value: 'Arial, Helvetica, sans-serif' },
     { label: 'Arial Black', value: "'Arial Black', Gadget, sans-serif" },
     { label: 'Calibri', value: "Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif" },
@@ -30,6 +23,7 @@ export const WEB_FONTS = {
     { label: 'Verdana', value: 'Verdana, Geneva, Tahoma, sans-serif' },
   ],
   Serif: [
+    { label: 'Serif (Generic)', value: 'serif' },
     { label: 'Baskerville', value: "Baskerville, 'Baskerville Old Face', 'Hoefler Text', Garamond, 'Times New Roman', serif" },
     { label: 'Big Caslon', value: "'Big Caslon', 'Book Antiqua', 'Palatino Linotype', Georgia, serif" },
     { label: 'Bodoni MT', value: "'Bodoni MT', Didot, 'Didot LT STD', 'Hoefler Text', Garamond, 'Times New Roman', serif" },
@@ -47,6 +41,7 @@ export const WEB_FONTS = {
     { label: 'Times New Roman', value: "'Times New Roman', Times, Baskerville, Georgia, serif" },
   ],
   Monospace: [
+    { label: 'Monospace (Generic)', value: 'monospace' },
     { label: 'Andale Mono', value: "'Andale Mono', AndaleMono, monospace" },
     { label: 'Consolas', value: 'Consolas, monaco, monospace' },
     { label: 'Courier New', value: "'Courier New', Courier, 'Lucida Sans Typewriter', 'Lucida Typewriter', monospace" },
@@ -54,9 +49,11 @@ export const WEB_FONTS = {
     { label: 'Monaco', value: "Monaco, Consolas, 'Lucida Console', monospace" },
   ],
   'Cursive & Fantasy': [
+    { label: 'Cursive (Generic)', value: 'cursive' },
+    { label: 'Fantasy (Generic)', value: 'fantasy' },
     { label: 'Brush Script MT', value: "'Brush Script MT', cursive" },
     { label: 'Comic Sans MS', value: "'Comic Sans MS', 'Comic Sans', cursive" },
     { label: 'Copperplate', value: "Copperplate, 'Copperplate Gothic Light', fantasy" },
     { label: 'Papyrus', value: 'Papyrus, fantasy' },
-  ],
+  ]
 }
