@@ -47,12 +47,13 @@ function Editor({ openCamera, openPublisher }) {
   const sideNavRef = useRef(null)
   const videoRef = useRef(null)
 
-  const seek = milliseconds => {
+  const seek = microseconds => {
     const video = videoRef.current
     if (!video || !Number.isFinite(video.duration)) {
       return
     }
-    const clampMin = Math.max(0, milliseconds)
+    const seconds = microseconds / 1_000_000
+    const clampMin = Math.max(0, seconds)
     const clampMax = Math.min(clampMin, video.duration)
     video.currentTime = clampMax
   } 
