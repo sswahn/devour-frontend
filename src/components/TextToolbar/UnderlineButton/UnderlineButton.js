@@ -12,7 +12,7 @@ function UnderlineButton({ textDecoration, setTextDecoration }) {
   }
   
   return (
-    <button className={`${styles.underlineButton} ${textDecoration === 'underline' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="underline">
+    <button className={`${styles.underlineButton} ${textDecoration === 'underline' ? styles.isActive : ''}`} onClick={onClick} type="button" aria-label="Underline">
       <UnderlineIcon size={16} />
     </button>
   )
