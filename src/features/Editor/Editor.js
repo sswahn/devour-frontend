@@ -89,8 +89,6 @@ function Editor({ openCamera, openPublisher }) {
     try {
       validateData(draft, data)
       const id = draft.id
-      const type = draft.type
-      // type might not be used
       const text = validator(draft.text.trim(), { ...textSchema, required: type === 'caption' })   // text should not be required for cards
       const start = validator(draft.start, startSchema)
       const end = validator(draft.end, endSchema)
@@ -101,10 +99,9 @@ function Editor({ openCamera, openPublisher }) {
       // storage.local.set('text', draft)
       
       
-      createSidecarData({ id, type, text, start, end, style, segments })
+      createSidecarData({ id, text, start, end, style, segments })
       setDraft({
         id: '',
-        type: '',
         text: '',
         start: 0, 
         end: 0,
@@ -141,7 +138,6 @@ function Editor({ openCamera, openPublisher }) {
     }
     setDraft({
       id: crypto.randomUUID(),
-      type: '', // might not need type
       text: '',
       start: startTime, 
       end: endTime,
