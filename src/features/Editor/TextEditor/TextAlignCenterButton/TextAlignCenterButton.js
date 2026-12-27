@@ -1,4 +1,4 @@
-import AlignCenterIcon from '../../../components/Icons/AlignCenterIcon/AlignCenterIcon'
+import AlignCenterIcon from '../../../../components/Icons/AlignCenterIcon/AlignCenterIcon'
 import styles from './TextAlignCenterButton.module.css'
 
 function TextAlignCenterButton({ textAlign, setTextAlign }) {
