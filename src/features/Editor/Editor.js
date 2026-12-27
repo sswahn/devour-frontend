@@ -230,7 +230,7 @@ function Editor({ openCamera, openPublisher }) {
           <div>
             // line-height: [select]
             // animations: [select (presets)] 
-            // ?
+            // position: x: [ ] y: [ ]
           </div>
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
