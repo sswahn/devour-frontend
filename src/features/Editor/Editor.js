@@ -24,9 +24,7 @@ import styles from './Editor.module.css'
 
 // videoRef.current.playbackRate = 0.5 // 50% speed slow motion
 
-// cards menu should allow, take photo, take photo from current frame, seledt from current photos
-
-// set start end as values js can math, the format on presentation with utility, (delete math util)
+// cards menu should allow, take photo, take photo from current frame, select from current photos
 
 function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
@@ -123,34 +121,19 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     const { currentTime, duration } = videoRef.current
-    console.log('raw currentTime: ', currentTime)
-    console.log('raw duration: ', duration)
-    
-    const usDuration = duration * 1_000_000
-    console.log('usDuration: ', usDuration)
-    
+    const usDuration = duration * 1_000_000 
     const usStartTime = currentTime * 1_000_000
-    console.log('usStartTime: ', usStartTime)
     
-
     const newDuration = !Number.isInteger(usDuration) ? Math.round(usDuration) : usDuration
-    const newStartTime = !Number.isInteger(usStartTime) ? Math.round(usStartTime) : usStartTime
-    console.log('newDuration: ', newDuration)
-    console.log('newStartTime: ', newStartTime)
-    
-    const startTime = newStartTime
-    const endTime = Math.min(newStartTime + 3_000_000, newDuration) 
-    console.log('endTime: ', endTime)
+    const startTime = !Number.isInteger(usStartTime) ? Math.round(usStartTime) : usStartTime
+    const endTime = Math.min(startTime + 3_000_000, newDuration) 
 
-    
-    /*
     const existingData = data.find(item => 
       startTime < item.end && endTime > item.start
     )
     if (existingData) {
       return existingData
     }
-    */
     const { style: existingStyle } = storage.local.get('text') ?? {}
     const styleOverides = { 
       ...DEFAULT_TEXT_STYLE, 
@@ -223,23 +206,26 @@ function Editor({ openCamera, openPublisher }) {
           <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />
           <div>
-            // fill: [palette]
-            // stroke: [palette]
-            // background: [palette]
+            {/* 
+                fill: [palette]
+                stroke: [palette]
+                background: [palette]
+            */}
           </div>
           <div>
-            // line-height: [select]
-            // animations: [select (presets)] 
-            // position: x: [ ] y: [ ]
+           {/* 
+               line-height: [select]
+               animations: [select (presets)] 
+               position: x: [ ] y: [ ]
+            */}
           </div>
           {/*
-          {activeMenu === 'musicMenu' && <MusicMenu />}
-          {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
-          {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
-          {activeMenu === 'filtersMenu' && <FiltersMenu />}
-          {activeMenu === 'textMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
-          {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
-          
+            {activeMenu === 'musicMenu' && <MusicMenu />}
+            {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
+            {activeMenu === 'crankingMenu' && <CrankingMenu videoRef={videoRef} />}
+            {activeMenu === 'filtersMenu' && <FiltersMenu />}
+            {activeMenu === 'textMenu' && <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />}
+            {activeMenu === 'spliceToolMenu' && <SpliceToolMenu videoRef={videoRef} />}
           */}
         </div>
       }
