@@ -1,75 +1,85 @@
-import { useState } from 'react'
 import styles from './RangeSlider.module.css'
 
 const STEP = 10_000
 const MIN_GAP = 1_000_000
 
-function RangeSlider({ min, max, isLinked, onChange }) {
-  const [minValue, setMinValue] = useState(min)
-  const [maxValue, setMaxValue] = useState(max)
-
-  const gap = Math.min(MIN_GAP, max - min)
+function RangeSlider({ min, max, duration, isLinked, onChange }) {
+  const gap = Math.min(MIN_GAP, duration)
 
   const handleMinChange = event => {
     const value = Number(event.target.value)
-    let nextMin = value
-    let nextMax = maxValue
+    const width = max - min
 
     if (isLinked) {
-      const width = maxValue - minValue
-      nextMin = Math.max(min, Math.min(value, max - width))
-      nextMax = nextMin + width
-    } else {
-      nextMin = Math.max(min, Math.min(value, maxValue - gap))
+      const nextMin = Math.min(value, duration - width)
+
+      onChange({
+        min: nextMin,
+        max: nextMin + width
+      })
+
+      return
     }
 
-    setMinValue(nextMin)
-    setMaxValue(nextMax)
-    onChange({ min: nextMin, max: nextMax })
+    onChange({
+      min: Math.min(value, max - gap),
+      max
+    })
   }
 
   const handleMaxChange = event => {
     const value = Number(event.target.value)
-    let nextMin = minValue
-    let nextMax = value
+    const width = max - min
 
     if (isLinked) {
-      const width = maxValue - minValue
-      nextMax = Math.max(min + width, Math.min(value, max))
-      nextMin = nextMax - width
-    } else {
-      nextMax = Math.max(minValue + gap, Math.min(value, max))
+      const nextMax = Math.max(value, width)
+
+      onChange({
+        min: nextMax - width,
+        max: nextMax
+      })
+
+      return
     }
 
-    setMinValue(nextMin)
-    setMaxValue(nextMax)
-    onChange({ min: nextMin, max: nextMax })
+    onChange({
+      min,
+      max: Math.max(value, min + gap)
+    })
   }
 
-  const range = max - min
-  const left = ((minValue - min) / range) * 100
-  const right = ((maxValue - min) / range) * 100
+  const left = (min / duration) * 100
+  const right = (max / duration) * 100
 
   return (
     <div className={styles.sliderContainer}>
       <div className={styles.sliderTrack} />
-      <div className={styles.sliderRange} style={{left: `${left}%`, width: `${right - left}%`}} />
+
+      <div
+        className={styles.sliderRange}
+        style={{
+          left: `${left}%`,
+          width: `${right - left}%`
+        }}
+      />
+
       <input
         type="range"
-        min={min}
-        max={max}
+        min={0}
+        max={duration}
         step={STEP}
-        value={minValue}
+        value={min}
         onChange={handleMinChange}
         className={`${styles.thumb} ${styles.thumbLeft}`}
         aria-label="Minimum value"
       />
+
       <input
         type="range"
-        min={min}
-        max={max}
+        min={0}
+        max={duration}
         step={STEP}
-        value={maxValue}
+        value={max}
         onChange={handleMaxChange}
         className={`${styles.thumb} ${styles.thumbRight}`}
         aria-label="Maximum value"
