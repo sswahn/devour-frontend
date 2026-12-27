@@ -222,6 +222,16 @@ function Editor({ openCamera, openPublisher }) {
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />
+          <div>
+            // fill: [palette]
+            // stroke: [palette]
+            // background: [palette]
+          </div>
+          <div>
+            // line-height: [select]
+            // animations: [select (presets)] 
+            // ?
+          </div>
           {/*
           {activeMenu === 'musicMenu' && <MusicMenu />}
           {activeMenu === 'spotBlurMenu' && <SpotBlurMenu />}
