@@ -1,5 +1,12 @@
 /* Editor Text Editor Formatting Toolbar */
 
 .formattingToolbar {
-  
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  padding: 2px;
 }
