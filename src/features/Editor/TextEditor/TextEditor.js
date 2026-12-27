@@ -29,7 +29,7 @@ function TextEditor({ text, style, setDraft }) {
 
   // does selection need to be reset to default somewhere?
   
-  const updateStyle = update => {
+  const setStyle = update => {
     const { selectionStart, selectionEnd } = inputRef.current
     let selection = null
     if (selectionStart !== selectionEnd) {
@@ -69,8 +69,15 @@ function TextEditor({ text, style, setDraft }) {
         value={text}
         placeholder="Welcome back to the studio"
         error={errors.text}
-        onChange={updateText} />
-      <TextToolbar style={style} setStyle={updateStyle} />
+        onChange={updateText} 
+      />
+      <div className={styles.textToolbar}>
+        <FormatText style={style} setStyle={setStyle} />
+        <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
+        <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
+        <LineHeight lineHeight={styles.lineHeight} setLineHeight={setStyle} />
+        <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
+      </div>
     </section>
   )
 }
