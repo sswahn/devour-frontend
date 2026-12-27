@@ -1,0 +1,9 @@
+/* Editor Text Editor Text Toolbar */
+
+.textToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  row-gap: 8px;
+}
