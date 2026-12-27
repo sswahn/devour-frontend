@@ -21,7 +21,7 @@ function RangeSlider({ min, max, isLinked, onChange }) { // min/max are microsec
   }, [minValue, maxValue, onChange])
 
   return (
-    <div className={styles.sliderContainer">
+    <div className={styles.sliderContainer}>
       <input
         type="range"
         min={min}
