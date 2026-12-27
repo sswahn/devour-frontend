@@ -90,7 +90,7 @@ function TimeRangeControl({ start, end, duration, seek, setTimeRange }) {
         onChange={onChange}
       />
     </div>
-    <RangeSlider min={draft.start} max={draft.end} isLinked={isLinked} onChange={handleSliderChange} />
+    <RangeSlider min={draft.start} max={draft.end} duration={duration} isLinked={isLinked} onChange={handleSliderChange} />
           
       {/*
       <div>
