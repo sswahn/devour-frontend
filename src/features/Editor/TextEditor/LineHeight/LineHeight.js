@@ -1,5 +1,5 @@
-import LineHeightIcon from '../../../components/icons/LineHeightIcon/LineHeightIcon'
-import AngleDownIcon from '../../../components/icons/AngleDownIcon/AngleDownIcon'
+import LineHeightIcon from '../../../../components/icons/LineHeightIcon/LineHeightIcon'
+import AngleDownIcon from '../../../../components/icons/AngleDownIcon/AngleDownIcon'
 import styles from './LineHeight.module.css'
 
 function LineHeight({ lineHeight, setLineHeight }) {
