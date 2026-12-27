@@ -11,7 +11,7 @@ function LineHeight({ lineHeight, setLineHeight }) {
   return (
     <div className={styles.lineHeight}>
       <div>
-        <LineHeightIcon size={16} />
+        <LineHeightIcon />
       </div>
       <select value={lineHeight} onChange={onChange} aria-label="Line height">
         <option value="1">1</option>
