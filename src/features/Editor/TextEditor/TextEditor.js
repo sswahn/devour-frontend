@@ -88,38 +88,32 @@ function TextEditor({ text, style, setDraft }) {
           <input id="fill" type="color" value={style.color} list="brand-swatches"  colorSpace="display-p3" alpha />
         </div>
         <div>
+          {/* checkbox, select for size, color input */}
           <label htmlFor="stroke">Stroke:</label>
-          {/* 
-              need a select dropdown for choosing stroke,
-              then the color with a picker using the following
-              WebkitTextStrokeWidth: '2px',
-              WebkitTextStrokeColor: strokeColor
-          
-          <select onChange={e => setStroke(prev => [WebkitTextStrokeWidth]: e.target.value )}>
-          
-          </select>
-          */}
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorSpace="display-p3" alpha />
         </div>
         <div>
+          {/* checkbox, select for padding/spacing, color input */}
           <label htmlFor="background">Background:</label>
           <input id="background" type="color" value={style.backgroundColor} list="brand-swatches" colorSpace="display-p3" alpha />
         </div>
         <div>
+          {/* checkbox, select for strikethrough (wavy etc), color input */}
+          <label htmlFor="strikethrough">Strikethrough:</label>
+          <input id="strikethrough" type="color" list="brand-swatches" colorSpace="display-p3" alpha />
+        </div>
+        <div>
+          {/* checkbox, color input */}
           <label htmlFor="highlight">Highlight:</label>
           <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorSpace="display-p3" alpha />
         </div>
         <div>
-          {/* 
-            need a select dropdown for choosing strikethrough, then what kind of strikethrough, then what color strikethrough 
-          */}
-          <label htmlFor="strikethrough">Strikethrough:</label>
-          <input id="strikethrough" type="color" list="brand-swatches" colorSpace="display-p3" alpha />
+          {/* text dropshadow, checkbox, options: width, opacity or whatever. */}    
         </div>
       </div>
+            
       <div>
            {/* 
-               line-height: [select]
                animations: [select (presets)] 
                position: x: [ ] y: [ ]
           */}
