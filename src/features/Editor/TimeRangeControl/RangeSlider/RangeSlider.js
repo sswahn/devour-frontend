@@ -9,18 +9,13 @@ function RangeSlider({ min, max, duration, isLinked, onChange }) {
   const handleMinChange = event => {
     const value = Number(event.target.value)
     const width = max - min
-
     if (isLinked) {
       const nextMin = Math.min(value, duration - width)
-
-      onChange({
+      return onChange({
         min: nextMin,
         max: nextMin + width
       })
-
-      return
     }
-
     onChange({
       min: Math.min(value, max - gap),
       max
@@ -30,18 +25,13 @@ function RangeSlider({ min, max, duration, isLinked, onChange }) {
   const handleMaxChange = event => {
     const value = Number(event.target.value)
     const width = max - min
-
     if (isLinked) {
       const nextMax = Math.max(value, width)
-
-      onChange({
+      return onChange({
         min: nextMax - width,
         max: nextMax
       })
-
-      return
     }
-
     onChange({
       min,
       max: Math.max(value, min + gap)
@@ -54,15 +44,7 @@ function RangeSlider({ min, max, duration, isLinked, onChange }) {
   return (
     <div className={styles.sliderContainer}>
       <div className={styles.sliderTrack} />
-
-      <div
-        className={styles.sliderRange}
-        style={{
-          left: `${left}%`,
-          width: `${right - left}%`
-        }}
-      />
-
+      <div className={styles.sliderRange} style={{left: `${left}%`, width: `${right - left}%`}} />
       <input
         type="range"
         min={0}
@@ -73,7 +55,6 @@ function RangeSlider({ min, max, duration, isLinked, onChange }) {
         className={`${styles.thumb} ${styles.thumbLeft}`}
         aria-label="Minimum value"
       />
-
       <input
         type="range"
         min={0}
