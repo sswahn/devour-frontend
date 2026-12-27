@@ -1,7 +1,11 @@
 import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import Input from '../../../components/Input/Input'
-import TextToolbar from './TextToolbar/TextToolbar'
+import FormatText from './FormatText/FormatText'
+import TextAlign from './TextAlign/TextAlign'
+import FontSize from './FontSize/FontSize'
+import LineHeight from './LineHeight/LineHeight'
+import FontFamily from './FontFamily/FontFamily'
 import styles from './TextEditor.module.css'
 
 function TextEditor({ text, style, setDraft }) {
