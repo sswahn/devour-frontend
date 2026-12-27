@@ -1,5 +1,5 @@
-import AngleUpIcon from '../../../components/icons/AngleUpIcon/AngleUpIcon'
-import AngleDownIcon from '../../../components/icons/AngleDownIcon/AngleDownIcon'
+import AngleUpIcon from '../../../../components/icons/AngleUpIcon/AngleUpIcon'
+import AngleDownIcon from '../../../../components/icons/AngleDownIcon/AngleDownIcon'
 import styles from './FontSize.module.css'
 
 function FontSize({ fontSize, setFontSize }) {
