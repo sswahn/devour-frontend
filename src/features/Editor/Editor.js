@@ -30,7 +30,6 @@ function Editor({ openCamera, openPublisher }) {
   const { data, createSidecarData } = useSidecar()
   const [draft, setDraft] = useState({
     id: '',
-    type: '',
     text: '',
     start: 0, 
     end: 0,
