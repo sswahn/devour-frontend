@@ -10,7 +10,8 @@ function StrikeThroughButton({ textDecoration, setTextDecoration }) {
     setTextDecoration(prev => {
       const next = new Set(prev)
       next.has('line-through') ? next.delete('line-through') : next.add('line-through')
-    return { ...prev, textDecoration: Array.from(next).join(' ') || 'none' }
+      return { ...prev, textDecoration: Array.from(next).join(' ') || 'none' }
+    })
   }
 
   return (
