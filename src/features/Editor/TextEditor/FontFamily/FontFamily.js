@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { WEB_FONTS } from './constants'
-import AngleDownIcon from '../../../components/icons/AngleDownIcon/AngleDownIcon'
+import AngleDownIcon from '../../../../components/icons/AngleDownIcon/AngleDownIcon'
 import styles from './FontFamily.module.css'
 
 function FontFamily({ fontFamily, setFontFamily }) {
