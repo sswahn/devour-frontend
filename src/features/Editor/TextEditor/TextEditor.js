@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import Input from '../../../components/Input/Input'
-import TextToolbar from '../../../components/TextToolbar/TextToolbar'
+import TextToolbar from './TextToolbar/TextToolbar'
 import styles from './TextEditor.module.css'
 
 function TextEditor({ text, style, setDraft }) {
@@ -20,7 +20,15 @@ function TextEditor({ text, style, setDraft }) {
     }))
   }
 
+  // for the refactor, buttons like bold will pass the id and value:
+  // ex. setBold('fontWeight', event.target.value)
+  
+  const newUpdateStyle = (id, value) => {
+    setDraft(prev => ({ ...prev, style: { ...prev.style, [id]: value } }))
+  }
+
   // does selection need to be reset to default somewhere?
+  
   const updateStyle = update => {
     const { selectionStart, selectionEnd } = inputRef.current
     let selection = null
