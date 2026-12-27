@@ -26,16 +26,20 @@ import styles from './Editor.module.css'
 
 // cards menu should allow, take photo, take photo from current frame, select from current photos
 
-function Editor({ openCamera, openPublisher }) {
-  const { data, createSidecarData } = useSidecar()
-  const [draft, setDraft] = useState({
+const resetDraft = (style = {}) => {
+  return {
     id: '',
     text: '',
     start: 0, 
     end: 0,
-    style: {},
+    style: { ...style }, 
     segments: []
-  })
+  }
+}
+
+function Editor({ openCamera, openPublisher }) {
+  const { data, createSidecarData } = useSidecar()
+  const [draft, setDraft] = useState(resetDraft())
   const [activeMenu, setActiveMenu] = useState(null)
   const [isMuted, setIsMuted] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
@@ -99,14 +103,7 @@ function Editor({ openCamera, openPublisher }) {
       
       
       createSidecarData({ id, text, start, end, style, segments })
-      setDraft({
-        id: '',
-        text: '',
-        start: 0, 
-        end: 0,
-        style: { ...style }, 
-        segments: []
-      })
+      setDraft(resetDraft(style))
     } catch (error) {
       console.error('Editor: ', error)
     }
