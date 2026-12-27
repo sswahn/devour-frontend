@@ -1,11 +1,11 @@
 import BoldButton from '../BoldButton/BoldButton'
 import ItalicButton from '../ItalicButton/ItalicButton'
 import UnderlineButton from '../UnderlineButton/UnderlineButton'
-import styles from './FormattingToolbar.module.css'
+import styles from './FormatText.module.css'
 
-function FormattingToolbar({ style, setStyle }) {
+function FormatText({ style, setStyle }) {
   return (
-    <div className={styles.formattingToolbar}>
+    <div className={styles.formatText}>
       <BoldButton fontWeight={style.fontWeight} setFontWeight={setStyle} />
       <ItalicButton fontStyle={style.fontStyle} setFontStyle={setStyle} />
       <UnderlineButton textDecoration={style.textDecoration} setTextDecoration={setStyle} />
@@ -13,4 +13,4 @@ function FormattingToolbar({ style, setStyle }) {
   )
 }
 
-export default FormattingToolbar
+export default FormatText
