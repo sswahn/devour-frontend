@@ -6,6 +6,7 @@ import TextAlign from './TextAlign/TextAlign'
 import FontSize from './FontSize/FontSize'
 import LineHeight from './LineHeight/LineHeight'
 import FontFamily from './FontFamily/FontFamily'
+import Checkbox from '../../../components/Checkbox/Checkbox'
 import styles from './TextEditor.module.css'
 
 function TextEditor({ text, style, setDraft }) {
@@ -89,6 +90,7 @@ function TextEditor({ text, style, setDraft }) {
         </div>
         <div>
           {/* checkbox, select for size, color input */}
+          <Checkbox />
           <label htmlFor="stroke">Stroke:</label>
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorSpace="display-p3" alpha />
         </div>
@@ -114,8 +116,8 @@ function TextEditor({ text, style, setDraft }) {
             
       <div>
            {/* 
-               animations: [select (presets)] 
-               position: x: [ ] y: [ ]
+               animations: [select (presets)]
+               position: x: [ ] y: [ ] (use inputs type number with min/max limits)
           */}
       </div>
     </section>
