@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import styles from './RangeSlider.module.css'
 
 const step = 10_000
@@ -6,7 +6,6 @@ const step = 10_000
 function RangeSlider({ min, max, isLinked, onChange }) { // min/max are microseconds
   const [minValue, setMinValue] = useState(() => min)
   const [maxValue, setMaxValue] = useState(() => max)
-  const rangeRef = useRef(null)
 
   const handleMinChange = event => {
     setMinValue(Math.min(Number(event.target.value), maxValue - step))
