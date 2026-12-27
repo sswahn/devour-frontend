@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import './RangeSlider.module.css'
+import styles from './RangeSlider.module.css'
 
 const step = 10_000
 
@@ -21,7 +21,7 @@ function RangeSlider({ min, max, isLinked, onChange }) {
   }, [minValue, maxValue, onChange])
 
   return (
-    <div className="slider-container">
+    <div className={styles.sliderContainer">
       <input
         type="range"
         min={min}
@@ -29,7 +29,7 @@ function RangeSlider({ min, max, isLinked, onChange }) {
         step={step}
         value={minValue}
         onChange={handleMinChange}
-        className="thumb thumb--left"
+        className={`${styles.thumb} ${styles.thumbLeft}`}
         style={{ zIndex: minValue > max - 10 ? 5 : 3 }}
         aria-label="Minimum value"
       />
@@ -40,7 +40,7 @@ function RangeSlider({ min, max, isLinked, onChange }) {
         step={step}
         value={maxValue}
         onChange={handleMaxChange}
-        className="thumb thumb--right"
+        className={`${styles.thumb} ${styles.thumbRight}`}
         aria-label="Maximum value"
       />
     </div>
