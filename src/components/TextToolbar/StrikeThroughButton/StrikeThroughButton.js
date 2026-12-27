@@ -4,8 +4,13 @@ import styles from './StrikeThroughButton.module.css'
 function StrikeThroughButton({ textDecoration, setTextDecoration }) {
 
   // textDecoration has many other options, ex. red/wavy etc.
+  
   const onClick = event => {
-    setTextDecoration(prev => ({ ...prev, textDecoration: 'line-through' }))
+    navigator.vibrate?.(50)
+    setTextDecoration(prev => {
+      const next = new Set(prev)
+      next.has('line-through') ? next.delete('line-through') : next.add('line-through')
+    return { ...prev, textDecoration: Array.from(next).join(' ') || 'none' }
   }
 
   return (
