@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import './RangeSlider.css'
+import './RangeSlider.module.css'
 
 const step = 10_000
 
