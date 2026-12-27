@@ -8,7 +8,8 @@ function UnderlineButton({ textDecoration, setTextDecoration }) {
     setTextDecoration(prev => {
       const next = new Set(prev)
       next.has('underline') ? next.delete('underline') : next.add('underline')
-    return { ...prev, textDecoration: Array.from(next).join(' ') || 'none' }
+      return { ...prev, textDecoration: Array.from(next).join(' ') || 'none' }
+    })
   }
   
   return (
