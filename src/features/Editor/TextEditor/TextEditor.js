@@ -82,6 +82,48 @@ function TextEditor({ text, style, setDraft }) {
         <LineHeight lineHeight={styles.lineHeight} setLineHeight={setStyle} />
         <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
       </div>
+      <div className={styles.colors}>
+        <div>
+          <label htmlFor="fill">Fill:</label>
+          <input id="fill" type="color" value={style.color} list="brand-swatches"  colorSpace="display-p3" alpha />
+        </div>
+        <div>
+          <label htmlFor="stroke">Stroke:</label>
+          {/* 
+              need a select dropdown for choosing stroke,
+              then the color with a picker using the following
+              WebkitTextStrokeWidth: '2px',
+              WebkitTextStrokeColor: strokeColor
+          
+          <select onChange={e => setStroke(prev => [WebkitTextStrokeWidth]: e.target.value )}>
+          
+          </select>
+          */}
+          <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorSpace="display-p3" alpha />
+        </div>
+        <div>
+          <label htmlFor="background">Background:</label>
+          <input id="background" type="color" value={style.backgroundColor} list="brand-swatches" colorSpace="display-p3" alpha />
+        </div>
+        <div>
+          <label htmlFor="highlight">Highlight:</label>
+          <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorSpace="display-p3" alpha />
+        </div>
+        <div>
+          {/* 
+            need a select dropdown for choosing strikethrough, then what kind of strikethrough, then what color strikethrough 
+          */}
+          <label htmlFor="strikethrough">Strikethrough:</label>
+          <input id="strikethrough" type="color" list="brand-swatches" colorSpace="display-p3" alpha />
+        </div>
+      </div>
+      <div>
+           {/* 
+               line-height: [select]
+               animations: [select (presets)] 
+               position: x: [ ] y: [ ]
+          */}
+      </div>
     </section>
   )
 }
