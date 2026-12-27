@@ -1,4 +1,4 @@
-import AlignLeftIcon from '../../Icons/AlignLeftIcon/AlignLeftIcon'
+import AlignLeftIcon from '../../../components/Icons/AlignLeftIcon/AlignLeftIcon'
 import styles from './TextAlignLeftButton.module.css'
 
 function TextAlignLeftButton({ textAlign, setTextAlign }) {
