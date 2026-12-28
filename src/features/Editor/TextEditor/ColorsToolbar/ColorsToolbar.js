@@ -16,7 +16,7 @@ function ColorsToolbar({ style, setStyle }) {
         <div>
           <Checkbox checked={isChecked} onChange={setIsChecked} />
           <label htmlFor="stroke">Stroke:</label>
-          {/* use select insteas of type number for stroke width */}
+          {/* use select instead of type number for stroke width */}
           <input type="number" inputMode="numeric" value="1" step="1" min="1" max="100" />
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
@@ -32,14 +32,13 @@ function ColorsToolbar({ style, setStyle }) {
         <div>
           <Checkbox checked={isChecked} onChange={setIsChecked} />
           <label htmlFor="strikethrough">Strikethrough:</label>
-          {/* select for strikethrough (wavy etc), color input */}
-           <select value="solid">
-             <option value="solid">Solid (default single line)</option>
-             <option value="double">Double (two parallel lines)</option>
-             <option value="dotted">Dotted (series of dots)</option>
-             <option value="dashed">Dashed (series of short dashes)</option>
-             <option value="wavy">Wavy (sinusoidal wave)</option>
-            </select>
+          <select value="solid">
+            <option value="solid">Solid (default single line)</option>
+            <option value="double">Double (two parallel lines)</option>
+            <option value="dotted">Dotted (series of dots)</option>
+            <option value="dashed">Dashed (series of short dashes)</option>
+            <option value="wavy">Wavy (sinusoidal wave)</option>
+          </select>
           <input id="strikethrough" type="color" list="brand-swatches" colorspace="display-p3" alpha />
         </div>
     
