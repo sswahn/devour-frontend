@@ -28,9 +28,11 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
     
         <div role="group" aria-labelledby="background-label">
-          <Switch id="background-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="background-label" htmlFor="background-toggle">Background:</label>
-          <select value="1">
+          {/* consider a slider instead of select for numbers */}
+          <select>
+            <option value="" disabled hidden>Padding</option>
+            <option value="0">0</option>
             <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
