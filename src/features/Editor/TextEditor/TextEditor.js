@@ -66,6 +66,7 @@ function TextEditor({ text, style, setDraft }) {
   return (
     <section className={styles.textEditor}>
       <div className={styles.count}>{text.length}/100</div>
+      {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
       <Input 
         ref={inputRef}
         id="text"
