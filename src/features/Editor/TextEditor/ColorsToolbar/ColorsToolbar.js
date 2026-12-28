@@ -4,7 +4,7 @@ import styles from './ColorsToolbar.module.css'
 function ColorsToolbar({ style, setStyle }) {
   
   return (
-      <div className={styles.colorToolbar}>
+      <div className={styles.colorsToolbar}>
         <div>
           <label htmlFor="fill">Fill:</label>
           <input id="fill" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha />
