@@ -24,11 +24,11 @@
 }
 
 /* Active ("On") state */
-.toggleBtn[aria-pressed="true"] {
+.toggleBtn[aria-checked="true"] {
   background-color: #2563eb;
 }
 
-.toggleBtn[aria-pressed="true"] .thumb {
+.toggleBtn[aria-checked="true"] .thumb {
   transform: translateX(24px);
 }
 
