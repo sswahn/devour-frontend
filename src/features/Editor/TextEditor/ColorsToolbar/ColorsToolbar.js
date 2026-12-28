@@ -1,7 +1,7 @@
 
 import styles from './ColorToolbar.module.css'
 
-function ColorToolbar({ style, setStyle }) {
+function ColorsToolbar({ style, setStyle }) {
   
   return (
       <div className={styles.colorToolbar}>
@@ -37,4 +37,4 @@ function ColorToolbar({ style, setStyle }) {
   )
 }
 
-export default ColorToolbar
+export default ColorsToolbar
