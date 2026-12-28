@@ -1,6 +1,6 @@
 import styles from './Switch.module.css'
 
-function Switch({ id = null, isClicked, setIsClicked }) {
+function Switch({ id = null, isClicked = false, setIsClicked }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
