@@ -8,30 +8,41 @@ function ColorsToolbar({ style, setStyle }) {
   return (
       <div className={styles.colorsToolbar}>
     
-        <div>
-          <label htmlFor="fill">Fill:</label>
-          <input id="fill" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha />
+        <div role="group" aria-labelledby="fill-label">
+          <span>&nbsp;</span>
+          <label id="fill-label" htmlFor="fill-color">Fill:</label>
+          <input id="fill-color" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha />
         </div>
     
-        <div>
-          <Checkbox checked={isChecked} onChange={setIsChecked} />
-          <label htmlFor="stroke">Stroke:</label>
-          {/* use select instead of type number for stroke width */}
-          <input type="number" inputMode="numeric" value="1" step="1" min="1" max="100" />
+        <div role="group" aria-labelledby="stroke-label">
+          <Checkbox id="stroke-toggle" checked={isChecked} onChange={setIsChecked} />
+          <label id="stroke-label" htmlFor="stroke-toggle">Stroke:</label>
+          <select value="1">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
     
-        <div>
-          <Checkbox checked={isChecked} onChange={setIsChecked} />
-          <label htmlFor="background">Background:</label>
-          {/* use select for padding/spacing */}
-          <input type="number" inputMode="numeric" value="1" step="1" min="1" max="100" />
+        <div role="group" aria-labelledby="background-label">
+          <Checkbox id="background-toggle" checked={isChecked} onChange={setIsChecked} />
+          <label id="background-label" htmlFor="background-toggle">Background:</label>
+          <select value="1">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
           <input id="background" type="color" value={style.backgroundColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
     
-        <div>
-          <Checkbox checked={isChecked} onChange={setIsChecked} />
-          <label htmlFor="strikethrough">Strikethrough:</label>
+        <div role="group" aria-labelledby="strikethrough-label">
+          <Checkbox id="strikethrough-toggle" checked={isChecked} onChange={setIsChecked} />
+          <label id="strikethrough-label" htmlFor="strikethrough-toggle">Strikethrough:</label>
           <select value="solid">
             <option value="solid">Solid (default single line)</option>
             <option value="double">Double (two parallel lines)</option>
@@ -42,9 +53,9 @@ function ColorsToolbar({ style, setStyle }) {
           <input id="strikethrough" type="color" list="brand-swatches" colorspace="display-p3" alpha />
         </div>
     
-        <div>
-          <Checkbox checked={isChecked} onChange={setIsChecked} />
-          <label htmlFor="highlight">Highlight:</label>
+        <div role="group" aria-labelledby="highlight-label">
+          <Checkbox id="highlight-toggle" checked={isChecked} onChange={setIsChecked} />
+          <label id="highlight-label" htmlFor="highlight-toggle">Highlight:</label>
           <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
     
