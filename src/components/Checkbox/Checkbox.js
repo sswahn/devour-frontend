@@ -6,21 +6,13 @@ import styles from './Checkbox.module.css'
 function Checkbox({ id = null, label = null, checked, onChange }) {
   const checkboxRef = useRef(null)
 
-  const action = () => {
+  const onClick = event => { 
+    navigator.vibrate?.(50)
     checkboxRef.current.click()
   }
 
-  const onClick = event => {
-    navigator.vibrate?.(50)
-    action()
-  }
-
-  const onKeyDown = event => {
-    if (event.key === 'Enter') {
-      action()
-    }
-  }
-
+  // shouldnt be a button, just label/input for a checkbox
+  
   return (
     <button className={styles.checkbox}>
       {label && <label onClick={onClick} onKeyDown={onKeyDown}>{label}</label>}
