@@ -44,11 +44,11 @@ function ColorsToolbar({ style, setStyle }) {
           <Checkbox id="strikethrough-toggle" checked={isChecked} onChange={setIsChecked} />
           <label id="strikethrough-label" htmlFor="strikethrough-toggle">Strikethrough:</label>
           <select value="solid">
-            <option value="solid">Solid (default single line)</option>
-            <option value="double">Double (two parallel lines)</option>
-            <option value="dotted">Dotted (series of dots)</option>
-            <option value="dashed">Dashed (series of short dashes)</option>
-            <option value="wavy">Wavy (sinusoidal wave)</option>
+            <option value="solid">Solid</option>
+            <option value="double">Double</option>
+            <option value="dotted">Dotted</option>
+            <option value="dashed">Dashed</option>
+            <option value="wavy">Wavy</option>
           </select>
           <input id="strikethrough" type="color" list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
