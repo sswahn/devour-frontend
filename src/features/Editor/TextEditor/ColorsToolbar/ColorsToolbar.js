@@ -1,4 +1,4 @@
-
+import Checkbox from '../../../components/Checkbox/Checkbox'
 import styles from './ColorsToolbar.module.css'
 
 function ColorsToolbar({ style, setStyle }) {
