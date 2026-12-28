@@ -1,6 +1,6 @@
 import styles from './Switch.module.css'
 
-function Switch({ isClicked, setIsClicked }) {
+function Switch({ id = null, isClicked, setIsClicked }) {
 
   const onClick = event => {
     navigator.vibrate?.(50)
@@ -8,7 +8,7 @@ function Switch({ isClicked, setIsClicked }) {
   }
 
   return (
-    <button className={styles.toggleBtn} onClick={onClick} type="button" role="switch" aria-label="Toggle setting" aria-pressed={isClicked}>
+    <button id={id} className={styles.toggleBtn} onClick={onClick} type="button" role="switch" aria-label="Toggle setting" aria-pressed={isClicked}>
       <span className={styles.thumb}></span>
     </button>
   )
