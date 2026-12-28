@@ -9,4 +9,6 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 8px;
+
+  border: 1px dashed red;
 }
