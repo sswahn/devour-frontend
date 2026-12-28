@@ -11,7 +11,7 @@ function ColorsToolbar({ style, setStyle }) {
         <div role="group" aria-labelledby="fill-label">
           <span>&nbsp;</span>
           <label id="fill-label" htmlFor="fill-color">Fill:</label>
-          <input id="fill-color" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha />
+          <input id="fill-color" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha="true" />
         </div>
     
         <div role="group" aria-labelledby="stroke-label">
@@ -24,7 +24,7 @@ function ColorsToolbar({ style, setStyle }) {
             <option value="4">4</option>
             <option value="5">5</option>
           </select>
-          <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
+          <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
     
         <div role="group" aria-labelledby="background-label">
@@ -37,7 +37,7 @@ function ColorsToolbar({ style, setStyle }) {
             <option value="4">4</option>
             <option value="5">5</option>
           </select>
-          <input id="background" type="color" value={style.backgroundColor} list="brand-swatches" colorspace="display-p3" alpha />
+          <input id="background" type="color" value={style.backgroundColor} list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
     
         <div role="group" aria-labelledby="strikethrough-label">
@@ -50,13 +50,13 @@ function ColorsToolbar({ style, setStyle }) {
             <option value="dashed">Dashed (series of short dashes)</option>
             <option value="wavy">Wavy (sinusoidal wave)</option>
           </select>
-          <input id="strikethrough" type="color" list="brand-swatches" colorspace="display-p3" alpha />
+          <input id="strikethrough" type="color" list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
     
         <div role="group" aria-labelledby="highlight-label">
           <Checkbox id="highlight-toggle" checked={isChecked} onChange={setIsChecked} />
           <label id="highlight-label" htmlFor="highlight-toggle">Highlight:</label>
-          <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorspace="display-p3" alpha />
+          <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
     
         <div>
