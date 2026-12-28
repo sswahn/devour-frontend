@@ -91,7 +91,7 @@ function TextEditor({ text, style, setDraft }) {
         </div>
         <div>
           {/* checkbox, select for size, color input */}
-          <Checkbox onChange={toggleStroke} />
+          <Checkbox checked={isStrokeChecked} onChange={setIsStrokeChecked} />
           <label htmlFor="stroke">Stroke:</label>
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
