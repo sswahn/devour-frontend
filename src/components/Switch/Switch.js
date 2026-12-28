@@ -8,7 +8,7 @@ function Switch({ id = null, isClicked = false, setIsClicked }) {
   }
 
   return (
-    <button id={id} className={styles.toggleBtn} onClick={onClick} type="button" role="switch" aria-label="Toggle setting" aria-pressed={isClicked}>
+    <button id={id} className={styles.toggleBtn} onClick={onClick} type="button" role="switch" aria-checked={isClicked} aria-label="Toggle setting">
       <span className={styles.thumb}></span>
     </button>
   )
