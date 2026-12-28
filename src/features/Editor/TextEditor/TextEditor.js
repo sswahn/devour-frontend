@@ -77,6 +77,7 @@ function TextEditor({ text, style, setDraft }) {
         error={errors.text}
         onChange={updateText} 
       />
+      {/* mic icon/button for speech to text */}
       <div className={styles.textToolbar}>
         <FormatText style={style} setStyle={setStyle} />
         <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
