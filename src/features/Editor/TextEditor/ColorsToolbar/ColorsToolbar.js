@@ -13,7 +13,7 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
         <div>
           {/* break these out into their own components... checkbox, select for size, color input */}
-          <Checkbox checked={isChecked} onChange={setIsStrokeChecked} />
+          <Checkbox checked={isChecked} onChange={setIsChecked} />
           <label htmlFor="stroke">Stroke:</label>
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
