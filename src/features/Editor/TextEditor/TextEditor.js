@@ -7,7 +7,6 @@ import FontSize from './FontSize/FontSize'
 import LineHeight from './LineHeight/LineHeight'
 import FontFamily from './FontFamily/FontFamily'
 import ColorsToolbar from './ColorsToolbar/ColorsToolbar'
-import Checkbox from '../../../components/Checkbox/Checkbox'
 import styles from './TextEditor.module.css'
 
 function TextEditor({ text, style, setDraft }) {
