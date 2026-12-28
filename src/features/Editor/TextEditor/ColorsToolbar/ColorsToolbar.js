@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import Checkbox from '../../../../components/Checkbox/Checkbox'
 import styles from './ColorsToolbar.module.css'
 
 function ColorsToolbar({ style, setStyle }) {
+  const [isChecked, setIsChecked] = useState(false)
   
   return (
       <div className={styles.colorsToolbar}>
@@ -10,8 +12,8 @@ function ColorsToolbar({ style, setStyle }) {
           <input id="fill" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha />
         </div>
         <div>
-          {/* checkbox, select for size, color input */}
-          <Checkbox checked={isStrokeChecked} onChange={setIsStrokeChecked} />
+          {/* break these out into their own components... checkbox, select for size, color input */}
+          <Checkbox checked={isChecked} onChange={setIsStrokeChecked} />
           <label htmlFor="stroke">Stroke:</label>
           <input id="stroke" type="color" value={style.WebkitTextStrokeColor} list="brand-swatches" colorspace="display-p3" alpha />
         </div>
