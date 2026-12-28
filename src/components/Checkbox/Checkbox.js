@@ -3,7 +3,7 @@ import CheckedIcon from '../Icons/CheckboxIcon/CheckedIcon.js'
 import UncheckedIcon from '../Icons/CheckboxIcon/UncheckedIcon.js'
 import styles from './Checkbox.module.css'
 
-function Checkbox({ label = null, checked, onChange }) {
+function Checkbox({ id = null, label = null, checked, onChange }) {
   const checkboxRef = useRef(null)
 
   const action = () => {
@@ -24,7 +24,7 @@ function Checkbox({ label = null, checked, onChange }) {
   return (
     <button className={styles.checkbox}>
       {label && <label onClick={onClick} onKeyDown={onKeyDown}>{label}</label>}
-      <input ref={checkboxRef} type="checkbox" checked={checked} onChange={onChange} />
+      <input ref={checkboxRef} id={id} type="checkbox" checked={checked} onChange={onChange} />
       {checked ? <CheckedIcon size={20} /> : <UncheckedIcon size={20} />}
     </button>
   )
