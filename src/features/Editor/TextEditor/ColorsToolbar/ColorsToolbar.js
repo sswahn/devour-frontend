@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import Checkbox from '../../../../components/Checkbox/Checkbox'
+import Switch from '../../../../components/Switch/Switch'
 import styles from './ColorsToolbar.module.css'
 
 function ColorsToolbar({ style, setStyle }) {
-  const [isChecked, setIsChecked] = useState(false)
+  const [isClicked, setIsClicked] = useState(false)
   
   return (
       <div className={styles.colorsToolbar}>
@@ -15,7 +15,7 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
     
         <div role="group" aria-labelledby="stroke-label">
-          <Checkbox id="stroke-toggle" checked={isChecked} onChange={setIsChecked} />
+          <Switch id="stroke-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="stroke-label" htmlFor="stroke-toggle">Stroke:</label>
           <select value="1">
             <option value="1">1</option>
@@ -28,7 +28,7 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
     
         <div role="group" aria-labelledby="background-label">
-          <Checkbox id="background-toggle" checked={isChecked} onChange={setIsChecked} />
+          <Switch id="background-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="background-label" htmlFor="background-toggle">Background:</label>
           <select value="1">
             <option value="1">1</option>
@@ -41,7 +41,7 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
     
         <div role="group" aria-labelledby="strikethrough-label">
-          <Checkbox id="strikethrough-toggle" checked={isChecked} onChange={setIsChecked} />
+          <Switch id="strikethrough-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="strikethrough-label" htmlFor="strikethrough-toggle">Strikethrough:</label>
           <select value="solid">
             <option value="solid">Solid</option>
@@ -54,7 +54,7 @@ function ColorsToolbar({ style, setStyle }) {
         </div>
     
         <div role="group" aria-labelledby="highlight-label">
-          <Checkbox id="highlight-toggle" checked={isChecked} onChange={setIsChecked} />
+          <Switch id="highlight-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="highlight-label" htmlFor="highlight-toggle">Highlight:</label>
           <input id="highlight" type="color" value={'#fef08a'} list="brand-swatches" colorspace="display-p3" alpha="true" />
         </div>
