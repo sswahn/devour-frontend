@@ -1,5 +1,11 @@
-/*  */
+/* Text Editor Colors Toolbar */
 
 .colorsToolbar {
+  
+}
+
+
+.colorsToolbar div {
+  display: flex;
   
 }
