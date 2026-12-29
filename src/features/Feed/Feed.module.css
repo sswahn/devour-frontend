@@ -1,5 +1,5 @@
 /* Feed */
 
 .feed {
-
+  margin-top: calc(-1 * env(safe-area-inset-top));
 }
