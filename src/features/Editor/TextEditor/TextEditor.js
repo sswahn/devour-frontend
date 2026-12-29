@@ -86,7 +86,7 @@ function TextEditor({ text, style, setDraft }) {
         <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
         <LineHeight lineHeight={styles.lineHeight} setLineHeight={setStyle} />
         <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
-        <FontColor color={color} setFontColor={setStyle} />
+        <FontColor color={color} setColor={setStyle} />
       </div>
       <ColorsToolbar style={style} setStyle={setStyle} />
       <div>
