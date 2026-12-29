@@ -1,17 +1,23 @@
+import { useRef } from 'react'
 import AngleDownIcon from '../../../../components/icons/AngleDownIcon/AngleDownIcon'
 import styles from './FontColor.module.css'
 
-function FontColor({ color, openDropdown }) {
+function FontColor({ color, setColor }) {
+  const inputRef = useRef(null) 
 
   const onClick = event => {
     navigator.vibrate?.(50)
-    openDropdown('colorPicker')
+    inputRef.current.click()
+  }
+
+  const onChange = event => {
+    setColor(prev => ({ ...prev, color: event.target.value }))
   }
 
   return (
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
       {/* <div style={{backgroundColor: color}}>&nbsp;</div> */}
-      <input type="color" value={color}>
+      <input ref={inputRef} type="color" value={color} colorspace="display-p3" alpha="true">
       <span>{color}</span>
       <div>
         <AngleDownIcon size={12} />
