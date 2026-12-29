@@ -1,4 +1,4 @@
-import {useState, useEffect, Suspense, lazy } from 'react'
+import { useState, useEffect, Suspense, lazy } from 'react'
 import useFullscreen from '../../hooks/useFullscreen'
 import useScrollLock from '../../hooks/useScrollLock'
 import useOverlay from '../../hooks/useOverlay'
@@ -9,6 +9,7 @@ import Main from '../Main/Main'
 import MobileNav from '../MobileNav/MobileNav'
 import LoadingSpinner from '../LoadingSpinner/LoadingSpinner'
 const Overlays = lazy(() => import('../Overlays/Overlays'))
+import styles from './Interface.module.css'
 
 function Interface() {
   const { isActive } = useOverlay()
@@ -19,7 +20,7 @@ function Interface() {
   
   return (
     <>
-      <div id="app-shell" inert={!!isActive}>
+      <div id="app-shell" className={styles.interface} inert={!!isActive}>
         {/* !isFullscreen && <Header /> */}
         <Main />
         {/* isMobile && <MobileNav /> */}
