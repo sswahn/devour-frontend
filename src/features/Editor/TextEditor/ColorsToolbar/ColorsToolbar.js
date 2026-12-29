@@ -8,12 +8,6 @@ function ColorsToolbar({ style, setStyle }) {
   return (
       <div className={styles.colorsToolbar}>
     
-        <div role="group" aria-labelledby="fill-label">
-          <span>&nbsp;</span>
-          <label id="fill-label" htmlFor="fill-color">Fill:</label>
-          <input id="fill-color" type="color" value={style.color} list="brand-swatches"  colorspace="display-p3" alpha="true" />
-        </div>
-    
         <div role="group" aria-labelledby="stroke-label">
           <Switch id="stroke-toggle" isClicked={isClicked} setIsClicked={setIsClicked} />
           <label id="stroke-label" htmlFor="stroke-toggle">Stroke:</label>
