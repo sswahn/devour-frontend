@@ -751,6 +751,8 @@ its the element within as well, whose height and position need adjusting.
   inset-inline: 0;
   position: fixed;
   top: 0;
+
+  border: 1px dashed red;
 }
 
 /*!*****************************************************************!*\
