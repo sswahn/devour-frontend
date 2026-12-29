@@ -56,7 +56,7 @@ dialog::backdrop {
   background: none;
   border: none;
   border-radius: 50%;
-  color: white;
+  color: var(--text);
   cursor: pointer;
   display: flex;
   flex-direction: column;
