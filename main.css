@@ -588,18 +588,6 @@ dialog::backdrop {
 
 .FXju5x6KeXy0fnVXd9I2 {
 
-  
-  inset-line: 0;
-  position: fixed;
-  
-  overflow-y: scroll;
-  scrollbar-width: none;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  scroll-padding-top: 0;
-  scroll-padding-bottom: 56px;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
 }
 
 /*!*************************************************************************************************!*\
