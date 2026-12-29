@@ -742,6 +742,17 @@ its the element within as well, whose height and position need adjusting.
 }
 
 
+/*!*************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./src/components/Interface/Interface.module.css ***!
+  \*************************************************************************************************/
+/* Interface */
+
+.zJdr5XZe3s0fw004WrnU {
+  inset-inline: 0;
+  position: fixed;
+  top: 0;
+}
+
 /*!*****************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./src/index.css ***!
   \*****************************************************************/

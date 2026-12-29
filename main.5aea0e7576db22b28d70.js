@@ -2636,8 +2636,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Main_Main__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../Main/Main */ 9428);
 /* harmony import */ var _MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../MobileNav/MobileNav */ 8452);
 /* harmony import */ var _LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../LoadingSpinner/LoadingSpinner */ 8620);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
-
+/* harmony import */ var _Interface_module_css__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./Interface.module.css */ 3529);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ 4848);
 
 
 
@@ -2650,6 +2650,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const Overlays = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_1__.lazy)(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_ffmpeg_ffmpeg_dist_esm_index_js-node_modules_ffmpeg_util_dist_esm_index_js"), __webpack_require__.e("node_modules_ffmpeg_ffmpeg_dist_esm_sync_recursive-src_components_Overlays_Overlays_js")]).then(() => (__webpack_require__(/*! ../Overlays/Overlays */ 3280))));
+
+
 function Interface() {
   const $ = (0,react_compiler_runtime__WEBPACK_IMPORTED_MODULE_0__.c)(7);
   const {
@@ -2662,8 +2664,8 @@ function Interface() {
   let t1;
   let t2;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
-    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
+    t1 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_Main_Main__WEBPACK_IMPORTED_MODULE_8__["default"], {});
+    t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_MobileNav_MobileNav__WEBPACK_IMPORTED_MODULE_9__["default"], {});
     $[0] = t1;
     $[1] = t2;
   } else {
@@ -2672,8 +2674,9 @@ function Interface() {
   }
   let t3;
   if ($[2] !== t0) {
-    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+    t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)("div", {
       id: "app-shell",
+      className: _Interface_module_css__WEBPACK_IMPORTED_MODULE_11__["default"].interface,
       inert: t0,
       children: [t1, t2]
     });
@@ -2684,9 +2687,9 @@ function Interface() {
   }
   let t4;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
-    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
-      fallback: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(Overlays, {})
+    t4 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(react__WEBPACK_IMPORTED_MODULE_1__.Suspense, {
+      fallback: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_LoadingSpinner_LoadingSpinner__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(Overlays, {})
     });
     $[4] = t4;
   } else {
@@ -2694,7 +2697,7 @@ function Interface() {
   }
   let t5;
   if ($[5] !== t3) {
-    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+    t5 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
       children: [t3, t4]
     });
     $[5] = t3;
@@ -7502,6 +7505,21 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ 3529
+/*!*******************************************************!*\
+  !*** ./src/components/Interface/Interface.module.css ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+// extracted by mini-css-extract-plugin
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"interface":"zJdr5XZe3s0fw004WrnU"});
+
+/***/ },
+
 /***/ 6074
 /*!*********************************************************!*\
   !*** ./src/components/LoadingSpinner/styles.module.css ***!
@@ -7761,4 +7779,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.980bf28e807d0af95d9e.js.map
+//# sourceMappingURL=main.5aea0e7576db22b28d70.js.map
