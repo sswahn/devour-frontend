@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import "./TypeToggle.css";
+import { useState } from "react"
+import "./TypeToggle.css"
 
 const CaptionIcon = () => (
   <svg
@@ -34,14 +34,14 @@ const TitleCardIcon = () => (
     <line x1="8" y1="7.8" x2="10" y2="10.8" />
     <line x1="13.5" y1="6.2" x2="15.5" y2="9.2" />
   </svg>
-);
+)
 
 const OPTIONS = [
   { id: "caption", label: "Caption", Icon: CaptionIcon },
   { id: "title-card", label: "Title Card", Icon: TitleCardIcon },
-];
+]
 
-export default function TypeToggle({ value, onChange, defaultValue = "caption" }) {
+function TypeToggle({ value, onChange, defaultValue = "caption" }) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const active = value !== undefined ? value : internalValue;
 
@@ -83,5 +83,7 @@ export default function TypeToggle({ value, onChange, defaultValue = "caption" }
         })}
       </div>
     </div>
-  );
+  )
 }
+
+export default TypeToggle
