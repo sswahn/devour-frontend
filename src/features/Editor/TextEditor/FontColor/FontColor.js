@@ -1,4 +1,4 @@
-import AngleDownIcon from '../../icons/AngleDownIcon/AngleDownIcon'
+import AngleDownIcon from '../../../../components/icons/AngleDownIcon/AngleDownIcon'
 import styles from './FontColor.module.css'
 
 function FontColor({ color, openDropdown }) {
