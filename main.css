@@ -651,10 +651,7 @@ its the element within as well, whose height and position need adjusting.
 /* Main */
 
 .ZYvmIXad4zI5lNYgAWld {
-  inset-inline: 0;
-  min-height: 100vh;
-  position: fixed;
-  top: 0;
+
 }
 
 @media (max-width: 500px) {
