@@ -14,7 +14,17 @@
   width: 112px;
 }
 
-.fontColor div:first-of-type {
+.colorPicker {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  background-color: transparent;
+  border: none;
+  
+  cursor: pointer;
+  padding: 0;
+  
   border-radius: 50%;
   height: 16px;
   width: 16px;
