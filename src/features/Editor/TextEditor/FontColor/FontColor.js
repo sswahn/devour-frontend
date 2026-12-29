@@ -10,7 +10,8 @@ function FontColor({ color, openDropdown }) {
 
   return (
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
-      <div style={{backgroundColor: color}}>&nbsp;</div>
+      {/* <div style={{backgroundColor: color}}>&nbsp;</div> */}
+      <input className={styles.colorPicker} type="color" value={color}>
       <span>{color}</span>
       <div>
         <AngleDownIcon size={12} />
