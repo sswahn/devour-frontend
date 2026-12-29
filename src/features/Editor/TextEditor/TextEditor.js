@@ -6,6 +6,7 @@ import TextAlign from './TextAlign/TextAlign'
 import FontSize from './FontSize/FontSize'
 import LineHeight from './LineHeight/LineHeight'
 import FontFamily from './FontFamily/FontFamily'
+import FontColor from './FontColor/FontColor'
 import ColorsToolbar from './ColorsToolbar/ColorsToolbar'
 import styles from './TextEditor.module.css'
 
@@ -85,6 +86,7 @@ function TextEditor({ text, style, setDraft }) {
         <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
         <LineHeight lineHeight={styles.lineHeight} setLineHeight={setStyle} />
         <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
+        <FontColor color={color} setFontColor={setStyle} />
       </div>
       <ColorsToolbar style={style} setStyle={setStyle} />
       <div>
