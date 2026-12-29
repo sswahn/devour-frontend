@@ -1,7 +1,12 @@
 /* Feed */
 
 .feed {
-  min-height: calc(100lvh - 56px);
+  top: 0;
+  
+  inset-line: 0;
+  position: fixed;
+  
+  overflow-y: scroll;
   scrollbar-width: none;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
