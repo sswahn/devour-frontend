@@ -8,8 +8,10 @@
 .colorsToolbar div {
   align-items: center;
   display: flex;
+  flex-direction: row;
   gap: 8px;
   margin-bottom: 8px;
+  width: 45%;
 
   border: 1px dashed red;
 }
