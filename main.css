@@ -586,8 +586,10 @@ dialog::backdrop {
 /* Feed */
 
 .FXju5x6KeXy0fnVXd9I2 {  
-  min-height: 100dvh;
-  
+  min-height: calc(100dvh - );
+  inset-inline: 0;
+  position: fixed;
+  top: 0;
 }
 
 /*!*************************************************************************************************!*\
