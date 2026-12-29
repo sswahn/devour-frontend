@@ -589,22 +589,6 @@ dialog::backdrop {
 .FXju5x6KeXy0fnVXd9I2 {  
   min-height: 100dvh;
   
-  /*
-  scroll-behavior: smooth;  
-  scroll-snap-type: y mandatory;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch; 
-
-  scrollbar-width: none; 
-  -ms-overflow-style: none; 
-
-  overflow-x: hidden;
-  overflow-y: auto;  
-  overscroll-behavior-y: contain;
-  
-  transform: translateZ(0);
-  will-change: scroll-position;
-  */
 }
 
 /*!*************************************************************************************************!*\
