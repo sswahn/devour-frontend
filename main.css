@@ -900,8 +900,11 @@ html {
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
+  
   scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;  
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+  
   overscroll-behavior-y: contain;
   scroll-padding-bottom: 56px;
   -webkit-overflow-scrolling: touch;
