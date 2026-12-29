@@ -17,7 +17,7 @@ function FontColor({ color, setColor }) {
   return (
     <button className={styles.fontColor} onClick={onClick} type="button" aria-label="Font color">
       {/* <div style={{backgroundColor: color}}>&nbsp;</div> */}
-      <input ref={inputRef} type="color" value={color} colorspace="display-p3" alpha="true" />
+      <input ref={inputRef} type="color" value={color} onChange={onChange} colorspace="display-p3" alpha="true" />
       <span>{color}</span>
       <div>
         <AngleDownIcon size={12} />
