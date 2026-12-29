@@ -587,7 +587,7 @@ dialog::backdrop {
 /* Feed */
 
 .FXju5x6KeXy0fnVXd9I2 {
-
+  margin-top: calc(-1 * env(safe-area-inset-top));
 }
 
 /*!*************************************************************************************************!*\
