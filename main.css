@@ -540,7 +540,7 @@ dialog::backdrop {
   display: block;
   max-width: 500px;
   margin: 0 auto 4px auto;
-  min-height: calc(100dvh - 56px);
+  min-height: calc(100dvh + env(safe-area-inset-top) - 56px);
   position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
