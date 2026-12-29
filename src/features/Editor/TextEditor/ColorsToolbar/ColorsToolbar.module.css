@@ -4,6 +4,10 @@
   margin-top: 8px;
 }
 
+.colorsToolbar label {
+  text-transform: capitalize;
+}
+
 
 .colorsToolbar div {
   align-items: center;
