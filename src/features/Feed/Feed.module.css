@@ -1,6 +1,8 @@
 /* Feed */
 
 .feed {  
-  min-height: 100dvh;
-  
+  min-height: calc(100dvh - );
+  inset-inline: 0;
+  position: fixed;
+  top: 0;
 }
