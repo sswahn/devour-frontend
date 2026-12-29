@@ -651,7 +651,7 @@ its the element within as well, whose height and position need adjusting.
 /* Main */
 
 .ZYvmIXad4zI5lNYgAWld {
-
+  min-height: 100dvh;
 }
 
 @media (max-width: 500px) {
