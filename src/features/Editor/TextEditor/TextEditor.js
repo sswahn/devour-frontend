@@ -1,7 +1,9 @@
 import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
 import TypeToggle from './TypeToggle/TypeToggle'
+import TimeRangeControl from './TimeRangeControl/TimeRangeControl'
 import Input from '../../../components/Input/Input'
+import TextArea from '../../../components/TextArea/TextArea'
 import FormatText from './FormatText/FormatText'
 import TextAlign from './TextAlign/TextAlign'
 import FontSize from './FontSize/FontSize'
@@ -11,7 +13,7 @@ import FontColor from './FontColor/FontColor'
 import ColorsToolbar from './ColorsToolbar/ColorsToolbar'
 import styles from './TextEditor.module.css'
 
-function TextEditor({ text, style, setDraft }) {
+function TextEditor({ draft, setDraft, duration, setTimeRange }) {
   const [errors, setErrors] = useState({})
   const inputRef = useRef(null)
   
@@ -67,10 +69,21 @@ function TextEditor({ text, style, setDraft }) {
 
   return (
     <section className={styles.textEditor}>
-      {/* choose caption or title card */}
+      <TypeToggle />
+      <TimeRangeControl start={draft.start} end={draft.end} duration={duration} setTimeRange={setTimeRange} />
       <div className={styles.count}>{text.length}/100</div>
       {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
-      <TypeToggle />
+      <TextArea
+        ref={inputRef}
+        id="text"
+        type="text"
+        label="Text"
+        value={text}
+        placeholder="Welcome back to the studio"
+        error={errors.text}
+        onChange={updateText} 
+      />
+      {/*
       <Input 
         ref={inputRef}
         id="text"
@@ -80,7 +93,7 @@ function TextEditor({ text, style, setDraft }) {
         placeholder="Welcome back to the studio"
         error={errors.text}
         onChange={updateText} 
-      />
+      /> */}
       {/* mic icon/button for speech to text */}
       <div className={styles.textToolbar}>
         <FormatText style={style} setStyle={setStyle} />
