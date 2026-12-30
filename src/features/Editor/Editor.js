@@ -12,7 +12,6 @@ import BottomNav from './BottomNav/BottomNav'
 import Video from './Video/Video'
 import VideoOverlay from './VideoOverlay/VideoOverlay'
 import VideoTimeline from './VideoTimeline/VideoTimeline'
-import TimeRangeControl from './TimeRangeControl/TimeRangeControl'
 import MusicMenu from './MusicMenu/MusicMenu'
 import SpotBlurMenu from './SpotBlurMenu/SpotBlurMenu'
 import CrankingMenu from './CrankingMenu/CrankingMenu'
@@ -196,7 +195,6 @@ function Editor({ openCamera, openPublisher }) {
      
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
-          <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <TextEditor draft={draft} setDraft={setDraft} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <div>
             {/* 
