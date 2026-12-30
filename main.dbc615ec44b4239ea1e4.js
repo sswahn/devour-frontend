@@ -2346,7 +2346,7 @@ function UserIcon(t0) {
   let t2;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t2 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-      d: "M399 384.2C376.9 345.8 335.4 320 288 320H224c-47.4 0-88.9 25.8-111 64.2c35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"
+      d: "M320 312C386.3 312 440 258.3 440 192C440 125.7 386.3 72 320 72C253.7 72 200 125.7 200 192C200 258.3 253.7 312 320 312zM290.3 368C191.8 368 112 447.8 112 546.3C112 562.7 125.3 576 141.7 576L498.3 576C514.7 576 528 562.7 528 546.3C528 447.8 448.2 368 349.7 368L290.3 368z"
     });
     $[0] = t2;
   } else {
@@ -2356,7 +2356,7 @@ function UserIcon(t0) {
   if ($[1] !== size) {
     t3 = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("svg", {
       xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 512 512",
+      viewBox: "0 0 640 640",
       width: size,
       height: size,
       "aria-hidden": "true",
@@ -7779,4 +7779,4 @@ __webpack_require__.r(__webpack_exports__);
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.5aea0e7576db22b28d70.js.map
+//# sourceMappingURL=main.dbc615ec44b4239ea1e4.js.map
