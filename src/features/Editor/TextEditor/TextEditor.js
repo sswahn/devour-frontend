@@ -78,7 +78,7 @@ function TextEditor({ draft, setDraft, duration, setTimeRange }) {
         id="text"
         type="text"
         label="Text"
-        value={text}
+        value={draft.text}
         placeholder="Welcome back to the studio"
         error={errors.text}
         onChange={updateText} 
