@@ -71,7 +71,7 @@ function TextEditor({ draft, setDraft, duration, setTimeRange }) {
     <section className={styles.textEditor}>
       <TypeToggle />
       <TimeRangeControl start={draft.start} end={draft.end} duration={duration} setTimeRange={setTimeRange} />
-      <div className={styles.count}>{text.length}/100</div>
+      <div className={styles.count}>{draft.text.length}/100</div>
       {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
       <TextArea
         ref={inputRef}
@@ -96,14 +96,14 @@ function TextEditor({ draft, setDraft, duration, setTimeRange }) {
       /> */}
       {/* mic icon/button for speech to text */}
       <div className={styles.textToolbar}>
-        <FormatText style={style} setStyle={setStyle} />
-        <TextAlign textAlign={style.textAlign} setTextAlign={setStyle} />
-        <FontSize fontSize={style.fontSize} setFontSize={setStyle} />
-        <LineHeight lineHeight={styles.lineHeight} setLineHeight={setStyle} />
-        <FontFamily fontFamily={style.fontFamily} setFontFamily={setStyle} />
-        <FontColor color={style.color} setColor={setStyle} />
+        <FormatText style={draft.style} setStyle={setStyle} />
+        <TextAlign textAlign={draft.style.textAlign} setTextAlign={setStyle} />
+        <FontSize fontSize={draft.style.fontSize} setFontSize={setStyle} />
+        <LineHeight lineHeight={draft.style.lineHeight} setLineHeight={setStyle} />
+        <FontFamily fontFamily={draft.style.fontFamily} setFontFamily={setStyle} />
+        <FontColor color={draft.style.color} setColor={setStyle} />
       </div>
-      <ColorsToolbar style={style} setStyle={setStyle} />
+      <ColorsToolbar style={draft.style} setStyle={setStyle} />
       <div>
            {/* 
                animations: [select (presets)]
