@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
+import TypeToggle from './TypeToggle/TypeToggle'
 import Input from '../../../components/Input/Input'
 import FormatText from './FormatText/FormatText'
 import TextAlign from './TextAlign/TextAlign'
@@ -69,6 +70,7 @@ function TextEditor({ text, style, setDraft }) {
       {/* choose caption or title card */}
       <div className={styles.count}>{text.length}/100</div>
       {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
+      <TypeToggle />
       <Input 
         ref={inputRef}
         id="text"
