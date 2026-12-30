@@ -142,6 +142,7 @@ function Editor({ openCamera, openPublisher }) {
     })
   }
 
+  // Where should this function live?
   const setTimeRange = ({ target: { id, value } }) => {
     setDraft(prev => ({ ...prev, [id]: Math.round(value * 100) / 100 })) // start/end
   }
@@ -166,11 +167,11 @@ function Editor({ openCamera, openPublisher }) {
       return
     }
     if (menuRef.current && !menuRef.current.contains(event.target)) {
-      // closeMenu()
+      // closeMenu() // will be using a submit button but it should still close on offClick?
     }
   }
 
-  useEffect(() => { // will be using a submit button
+  useEffect(() => { 
     document.addEventListener('click', offClickToClose)
     return () => {
       document.removeEventListener('click', offClickToClose)
@@ -196,7 +197,7 @@ function Editor({ openCamera, openPublisher }) {
       {activeMenu !== null && 
         <div ref={menuRef} className={styles.menu}>
           <TimeRangeControl start={draft.start} end={draft.end} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
-          <TextEditor text={draft.text} style={draft.style} setDraft={setDraft} />
+          <TextEditor draft={draft} setDraft={setDraft} duration={videoRef.current?.duration * 1_000_000} setTimeRange={setTimeRange} />
           <div>
             {/* 
                 fill: [palette]
