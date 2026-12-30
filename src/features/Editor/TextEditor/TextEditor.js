@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
 import { normalizeSegments, updateSegments, updateSegmentsForTextChange } from '../../../utilities/captionSegments'
-import TypeToggle from './TypeToggle/TypeToggle'
+import TypeToggle from '../TypeToggle/TypeToggle'
 import TimeRangeControl from './TimeRangeControl/TimeRangeControl'
 import Input from '../../../components/Input/Input'
 import TextArea from '../../../components/TextArea/TextArea'
