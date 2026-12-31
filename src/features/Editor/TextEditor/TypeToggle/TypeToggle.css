@@ -8,7 +8,7 @@
   border: 1px dashed red;
 }
 
-.type-toggle-row__label {
+.label {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
