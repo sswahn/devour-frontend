@@ -3,9 +3,8 @@
   align-items: center;
   gap: 16px;
   height: 32px;
+  margin-bottom: 8px;
   width: 100%;
-
-  border: 1px dashed red;
 }
 
 .label {
