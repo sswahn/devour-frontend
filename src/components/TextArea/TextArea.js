@@ -44,7 +44,7 @@ function TextArea({ id, label, value, inputMode = 'text', autoComplete, error, r
   
   return (
     <div className={styles.textArea}>
-      <label htmlFor={id}>{label}:{/* needs opt-in: required && <span>*</span> */}</label>
+      <label htmlFor={id}>{label}{/* needs opt-in: required && <span>*</span> */}</label>
       <textarea 
         ref={textAreaRef}
         id={id} 
