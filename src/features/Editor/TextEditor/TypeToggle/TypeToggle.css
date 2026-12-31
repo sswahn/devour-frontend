@@ -1,4 +1,4 @@
-.type-toggle-row {
+.typeToggle {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -20,7 +20,7 @@
   border: 1px dashed yellow;
 }
 
-.type-toggle {
+.toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   flex: 1;
