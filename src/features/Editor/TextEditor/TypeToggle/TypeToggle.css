@@ -4,6 +4,8 @@
   gap: 16px;
   height: 24px;
   width: 100%;
+
+  border: 1px dashed red;
 }
 
 .type-toggle-row__label {
@@ -14,6 +16,8 @@
   color: #a1a1aa;
   user-select: none;
   flex-shrink: 0;
+
+  border: 1px dashed yellow;
 }
 
 .type-toggle {
@@ -41,8 +45,9 @@
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease,
-    box-shadow 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+
+  border: 1px dashed orange;
 }
 
 .type-toggle__option:hover:not(.type-toggle__option--active) {
