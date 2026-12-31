@@ -1,5 +1,5 @@
 import { useState } from "react"
-import styles './TypeToggle.module.css'
+import styles from './TypeToggle.module.css'
 
 const CaptionIcon = () => (
   <svg
