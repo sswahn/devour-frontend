@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 24px;
+  height: 32px;
   width: 100%;
 
   border: 1px dashed red;
@@ -15,8 +15,9 @@
   text-transform: uppercase;
   color: #a1a1aa;
   user-select: none;
+  /*
   flex-shrink: 0;
-
+  */
   border: 1px dashed yellow;
 }
 
