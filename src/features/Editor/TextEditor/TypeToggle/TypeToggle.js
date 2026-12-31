@@ -1,5 +1,5 @@
 import { useState } from "react"
-import "./TypeToggle.css"
+import styles './TypeToggle.module.css'
 
 const CaptionIcon = () => (
   <svg
@@ -45,14 +45,14 @@ function TypeToggle({ value, onChange, defaultValue = "caption" }) {
   }
 
   return (
-    <div className="typeToggle">
-      <span id="toggle-label" className="label">Type</span>
-      <div className="toggle" role="radiogroup" aria-labelledby="toggle-label">
-        <button id="caption" className={`option ${isActive === 'caption' ? 'isActive' : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
+    <div className={styles.typeToggle}>
+      <span id="toggle-label" className={styles.label}>Type</span>
+      <div className={styles.toggle} role="radiogroup" aria-labelledby="toggle-label">
+        <button id="caption" className={`${styles.option} ${isActive === 'caption' ? styles.isActive : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
           <CaptionIcon />
           <span>Caption</span>
         </button>
-        <button id="title-card" className={`option ${isActive !== 'caption' ? 'isActive' : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
+        <button id="title-card" className={`${styles.option} ${isActive !== 'caption' ? styles.isActive : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
           <TitleCardIcon />
           <span>Title Card</span>
         </button>
