@@ -36,43 +36,28 @@ const TitleCardIcon = () => (
   </svg>
 )
 
-const OPTIONS = [
-  { id: "caption", label: "Caption", Icon: CaptionIcon },
-  { id: "title-card", label: "Title Card", Icon: TitleCardIcon },
-]
-
 function TypeToggle({ value, onChange, defaultValue = "caption" }) {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-  const active = value !== undefined ? value : internalValue;
+  const [isActive, setIsActive] = useState('caption')
 
-  const handleSelect = (nextValue) => {
-    if (value === undefined) {
-      setInternalValue(nextValue);
-    }
-    onChange?.(nextValue);
-  };
+  const onClick = ({ target: { id, value } }) => {
+    setIsActive(id)
+    onChange?.(value)
+  }
 
   return (
     <div className="type-toggle-row">
       <span className="type-toggle-row__label" id="type-toggle-label">
         TYPE
       </span>
-
       <div className="type-toggle" role="radiogroup" aria-labelledby="type-toggle-label">
-      { id: "caption", label: "Caption", Icon: CaptionIcon },
-  { id: "title-card", label: "Title Card", Icon: TitleCardIcon },
-        {OPTIONS.map(({ id, label, Icon }) => {
-          const isActive = active === id;
-          return (
-            <button className={`type-toggle__option ${isActive ? "type-toggle__option--active" : '' }`} onClick={() => handleSelect(id)} type="button" role="radio" aria-checked={isActive}
-  
-              
-            >
-              <Icon />
-              <span>{label}</span>
-            </button>
-          );
-        })}
+        <button id="caption" className={`type-toggle__option ${isActive === 'caption' ? "type-toggle__option--active" : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
+          <CaptionIcon />
+          <span>Caption</span>
+        </button>
+        <button id="title-card" className={`type-toggle__option ${isActive !== 'caption' ? "type-toggle__option--active" : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
+          <TitleCardIcon />
+          <span>Title Card</span>
+        </button>
       </div>
     </div>
   )
