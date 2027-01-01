@@ -71,7 +71,7 @@ function TextEditor({ draft, setDraft, duration, setTimeRange }) {
     <section className={styles.textEditor}>
       <TypeToggle />
       <TimeRangeControl start={draft.start} end={draft.end} duration={duration} setTimeRange={setTimeRange} />
-      <div>
+      <div style={{ position: 'relative' }}>
         <div className={styles.count}>{draft.text.length}/100</div>
         {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
         <TextArea
