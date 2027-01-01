@@ -53,6 +53,10 @@
   outline-offset: 2px;
 }
 
+.option span {
+  pointer-events: none;
+}
+
 .isActive {
   background: linear-gradient(180deg, #686df5 0%, #585ce5 100%);
   color: #ffffff;
