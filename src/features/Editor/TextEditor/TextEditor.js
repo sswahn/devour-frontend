@@ -71,18 +71,20 @@ function TextEditor({ draft, setDraft, duration, setTimeRange }) {
     <section className={styles.textEditor}>
       <TypeToggle />
       <TimeRangeControl start={draft.start} end={draft.end} duration={duration} setTimeRange={setTimeRange} />
-      <div className={styles.count}>{draft.text.length}/100</div>
-      {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
-      <TextArea
-        ref={inputRef}
-        id="text"
-        type="text"
-        label="Text"
-        value={draft.text}
-        placeholder="Welcome back to the studio"
-        error={errors.text}
-        onChange={updateText} 
-      />
+      <div>
+        <div className={styles.count}>{draft.text.length}/100</div>
+        {/* change to textarea, then possibly to dangerously editable div. also add speech to text button */}
+        <TextArea
+          ref={inputRef}
+          id="text"
+          type="text"
+          label="Text"
+          value={draft.text}
+          placeholder="Welcome back to the studio"
+          error={errors.text}
+          onChange={updateText} 
+        />
+      </div>
       {/*
       <Input 
         ref={inputRef}
