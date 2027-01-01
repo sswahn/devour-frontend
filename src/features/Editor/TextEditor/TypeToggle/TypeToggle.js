@@ -44,7 +44,7 @@ function TypeToggle({ value, onChange, defaultValue = "caption" }) {
 
   return (
     <div className={styles.typeToggle}>
-      <span id="toggle-label" className={styles.label}>Type</span>
+     {/* <span id="toggle-label" className={styles.label}>Type</span> */}
       <div className={styles.toggle} role="radiogroup" aria-labelledby="toggle-label">
         <button id="caption" className={`${styles.option} ${isActive === 'caption' ? styles.isActive : '' }`} onClick={onClick} type="button" role="radio" aria-checked={isActive}>
           <CaptionIcon />
